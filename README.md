@@ -39,7 +39,7 @@ powerlifting/
 │   └── epistemic_causal_kernels.cpp
 ├── scripts/                           # Worker-owned ETL, replication, R/Rcpp causal modeling & verification scripts
 ├── figures/                           # Multiplex & causal recommendation diagnostic plots
-└── paper/                             # Self-contained LaTeX + BibTeX arXiv preprint (main.tex -> main.pdf)
+└── paper/                             # LaTeX arXiv preprints: main.pdf (18p formal) & intuitive_overview.pdf (2p plain-English)
 ```
 
 > **Source & Privacy Integrity**: `data/chat.txt` MUST remain byte-for-byte unmodified (SHA-256: `403d2de003a7bae17074297418d22ffd20e1a0ea662af5af9a8db827234322cf`). Local PII lookup `data/lexicon/participant_pii_map.json` is gitignored (copy `data/lexicon/participant_pii_map.example.json` when running raw extraction on a fresh clone). Parent customizations under `../.agents/` are also strictly read-only.
@@ -56,7 +56,8 @@ powerlifting/
 | [`docs/movement_taxonomy_agent.md`](docs/movement_taxonomy_agent.md) | Repeatable movement-normalization subagent specification: text folding, orthographic repairs, athlete-specific contextual disambiguation, all 30 canonical movements, and `data/lexicon/` schema + validation gates. | `lexicon-normalizer` |
 | [`docs/multiplex_sufficiency_and_replicability.md`](docs/multiplex_sufficiency_and_replicability.md) | Mathematical specification of the 3-layer multiplex network (`squat`, `bench`, `deadlift`), weekly node/edge aggregation, sufficiency gates (`S1`–`S3`), Run A idempotency (`R1`), and Run A vs. Run B clean-room concordance (`R2`). | `multiplex-verifier`, `pipeline-extractor` |
 | [`docs/graph_model.md`](docs/graph_model.md) | Controlled multi-scale causal multiplex architecture in $\mathbb{K}(\mathsf{BorelStoch})$, 11-slice interventional foliar wiring, 5-stage Fisher-Rao & Left Kan Extension derivations, sequential $g$-computation ($do$-calculus), counterfactual policy optimization (`P0`–`P5`), receding-horizon weekly plan inference ($\psi_{ww}^{(\text{pop}\to\text{ind})}$), and scale-invariant zero-weight RPE policy extraction + disturbance-rejection bounds. | Causal Graph & General RPE Engine (`src/epistemic_causal_kernels.cpp`, `scripts/run_causal_graph_diagnostics.R`, `scripts/infer_optimal_weekly_plan.R`, `scripts/extract_general_rpe_plan.R`) |
-| [`paper/main.tex`](paper/main.tex) | Complete arXiv-style LaTeX + BibTeX technical manuscript (`paper/main.pdf`) presenting all five stages of the architecture, TikZ string diagrams, empirical validation tables, mathematical proofs, and pathology audit. | `latexmk -pdf main.tex` |
+| [`paper/main.tex`](paper/main.tex) | Complete 18-page arXiv-style LaTeX + BibTeX technical manuscript (`paper/main.pdf`) presenting all five stages of the architecture, TikZ string diagrams, empirical validation tables, mathematical proofs, and pathology audit. | `latexmk -pdf main.tex` |
+| [`paper/intuitive_overview.tex`](paper/intuitive_overview.tex) | Standalone 2-page arXiv-style plain-English companion paper (`paper/intuitive_overview.pdf`) explaining all five system stages with zero equations, paired with the actionable 5-day effort (RPE) blueprint and traffic-light readiness guide. | `latexmk -pdf intuitive_overview.tex` |
 
 ---
 

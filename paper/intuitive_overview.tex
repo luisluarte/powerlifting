@@ -1,0 +1,142 @@
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{arxiv}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,pdftitle={Turning Everyday Gym Chat Logs into Smart, Self-Adjusting Training Plans: An Intuitive Overview},pdfauthor={Author Name}]{hyperref}
+
+% Compact spacing for a strict 2-page executive arXiv brief
+\setlength{\parskip}{3.2pt}
+\makeatletter
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+                {-1.35ex \@plus -0.3ex \@minus -0.2ex}%
+                { 0.65ex \@plus  0.2ex}%
+                {\large\bf\raggedright}%
+}
+\makeatother
+
+\title{Turning Everyday Gym Chat Logs into Smart, Self-Adjusting Training Plans: An Intuitive Overview}
+\shorttitle{Turning Gym Chat Logs into Self-Adjusting Training Plans}
+
+\author{
+  Author Name \\
+  Department / Institution \\
+  \texttt{author@institution.edu}
+}
+
+\date{December 2026}
+
+\begin{document}
+\vspace{-0.16in}
+\maketitle
+\vspace{-0.05in}
+
+\begin{abstract}
+\noindent Serious lifters rarely record workouts in tidy spreadsheets. Instead, they text messy notes to a group chat---mixing gym slang, late-night batch recaps, copy-pasted date typos, on-the-fly weight cuts when tired, and skipped lifts when their lower back flares up. Simple trendlines and pre-printed kilogram programs misread this reality: they mistake smart light days for ineffective training, and they prescribe rigid weights that turn poor-sleep days into injury-prone grinders. This 2-page companion paper explains, in plain everyday language with zero equations, our five-step system that turns a raw 429-line WhatsApp chat into a verified logbook, separates true strength from temporary lower-back wear-and-tear, looks three weeks ahead to prevent spinal overload crashes, and distills a zero-kilogram effort-based weekly plan for any strength level.
+\end{abstract}
+
+\vspace{-4pt}
+\keywords{Strength Training \and Auto-Regulation \and Effort-Based Coaching (RPE) \and Fatigue Management \and Injury Prevention}
+\vspace{-2pt}
+
+\begin{figure}[!htb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, thick, align=center, font=\footnotesize, minimum height=0.98cm, inner sep=4pt},
+    b1/.style={box, fill=blue!8},
+    b2/.style={box, fill=orange!12},
+    b3/.style={box, fill=purple!9},
+    b4/.style={box, fill=teal!10},
+    b5/.style={box, fill=green!11},
+    arr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, thick, draw=black!75}
+]
+\node[b1] (s1) {\textbf{1. Clean the Chat}\\ Fix date typos \& slang;\\ 2 isolated builders agree 100\%};
+\node[b2, right=0.42cm of s1] (s2) {\textbf{2. Link the Three Lifts}\\ Squat, Bench \& Deadlift\\ share one lower back};
+\node[b3, right=0.42cm of s2] (s3) {\textbf{3. Strength vs.\ Fatigue}\\ Unmask true capacity\\ beneath daily tiredness};
+\node[b4, right=0.42cm of s3] (s4) {\textbf{4. Look 3 Weeks Ahead}\\ Swap spine-heavy lifts\\ before a Week-4 crash};
+\node[b5, right=0.42cm of s4] (s5) {\textbf{5. Effort Playbook}\\ Zero fixed kg: RPE,\\ \%-drops \& traffic lights};
+
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\end{tikzpicture}%
+}
+\vspace{-5pt}
+\caption{Five-step journey from unstructured group-chat workout messages to a self-adjusting weekly gym playbook.}
+\label{fig:intuitive_pipeline}
+\vspace{-6pt}
+\end{figure}
+
+\section{Step 1: Turning Messy Group-Chat Messages into a Trustworthy Logbook}
+Real workout chats are full of human quirks. Across five weeks of training (429 lines of Spanish WhatsApp messages), our tracked lifter once submitted four separate workouts in an eight-minute burst on Friday morning, twice left an old copy-pasted date header on a new session, used personal shorthand (\emph{``conve''} for conventional deadlift; \emph{``agarre medio''} for medium-grip bench), and once logged top-set numbers without naming the lift. Rather than letting an AI guess loosely---which yields different numbers on every run---we wrote strict reading rules that keep every original timestamp, flag date typos transparently, and strip all real names for privacy. To verify zero guesswork, two completely isolated software builders extracted the database independently without seeing each other's code or outputs. Both produced the exact same 21 chronological workouts, 30 canonical exercises (across 43 slang aliases), 117 exercise blocks, and 255 sets with 100.0\% agreement on every weight, rep count, and lift assignment.
+
+\section{Step 2: How Squat, Bench, and Deadlift Share One Lower Back}
+Most fitness apps track Squat, Bench Press, and Deadlift on separate charts. Our five-week log shows why that fails. From Week 1 to Week 3, all three lifts climbed steadily (+52.5 kg on Squat, +14.0 kg on Bench, and +12.7 kg on Deadlift estimated maxes) because lower-back load was paced carefully: mid-week sumo pulls stayed light, and heavy Friday deadlifts were paired with \emph{hip-belted squats}, which train the legs hard with almost zero spinal compression. In Week 4, four spinal stressors stacked together: heavier Monday squats (210 kg for 5), an extra heavy Wednesday pull (250 kg), heavier Friday deadlifts (255 kg for 5), and replacing hip-belted squats with barbell split squats (100 kg per leg on the back). Three days later in Week 5, lower-back pain forced Monday squats down by 40 kg, forced bench press into an unarched feet-up variation, and forced complete cancellation of deadlifts. Crucially, our system records a pain-skipped lift as an explicit warning signal---never as ``zero strength'' and never as a random blank cell.
+
+\section{Step 3: Untangling True Strength from Fatigue and ``Reverse Causation''}
+When a tired lifter walks into the gym, wisely cuts bar weight by 20\%, and puts up a modest set, a naive spreadsheet pairs ``lighter training'' with ``lower output'' and concludes that backing off \emph{caused} weakness! In truth, pre-existing fatigue caused both the smart weight reduction and the muted display. Separating slow-building muscle and nervous-system strength (lasting roughly a month) from fast-clearing tissue fatigue (clearing in about a week) shows that the athlete's true strength stayed intact in Week 5---it was merely hidden behind acute back fatigue. It also shows why \textbf{weekly averages lie}: cramming spinal stress into one brutal day causes disproportionately more joint strain and less usable strength than spreading the same weekly work across four moderate, spine-friendly sessions.
+
+\section{Step 4: Why a Smart Coach Must Look Three Weeks Ahead}
+Asking a computer to maximize gym performance \emph{just one week from now} backfires: because fatigue fades five times faster than strength fades, a short-sighted one-week planner ``cheats'' by prescribing an easy week---shedding tiredness to look fresh on Friday while adding almost zero real strength (+0.9 kg). Giving the planner a \textbf{three-week lookahead} (scored after a standard 7-day rest taper so under-training cannot masquerade as fitness) fixes this. Tested week-by-week without peeking ahead, the three-week planner sustains productive training (+9.5 kg capacity per window), swaps Week 4's spine-heavy accessories back to hip-belted and chest-supported variations \emph{before} back strain boils over (cutting Week 4's spinal stress spike by 84.1\%), prevents the Week-5 crash, and finishes Week 5 at a 743.1 kg virtual total (+6.4 kg ahead of the actual log; +41.9 kg vs.\ +37.7 kg across full five-week policy tests).
+
+\section{Step 5: A Universal Effort-Based (RPE) Playbook Without Fixed Kilograms}
+Pre-printed kilogram sheets (``Squat 205 kg'') only fit one lifter's current strength and break whenever poor sleep or work stress drops daily energy by 5\%. Using \textbf{Rating of Perceived Exertion (RPE)}---where RPE 7.0 means stopping with 3 clean reps left in reserve and RPE 8.0 means 2 reps left---plus \textbf{percentage drops} off that day's top set makes the plan self-scaling. Across 3,500 simulated five-week blocks with realistic daily energy swings (up to 8\%) and normal human effort-judging wobble (one-third of an RPE point), fixed-kilogram plans trigger 18.4 near-failure grinders per block, whereas our effort playbook cuts grinders by 96.5\% (to 0.6) and produces the exact same 8.83\% relative gain whether a lifter totals 430.2 kg, 717.0 kg, or 1,003.8 kg (0.00\% scale gap). Tables~\ref{tab:rpe_plan} and~\ref{tab:traffic_light} give the complete gym-floor guide.
+
+\begin{table}[!htb]
+\centering
+\caption{Universal 5-Day Zero-Weight Effort (RPE) and Spine-Smart Weekly Blueprint (RPE 7.0 = 3 reps in reserve).}
+\label{tab:rpe_plan}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Day} & \textbf{Lift Focus} & \textbf{Exercise Role \& Spine-Load Tier} & \textbf{Top Set Target} & \textbf{Backoff / Volume Work} \\
+\midrule
+\textbf{Mon} & Squat & Competition Squat (\emph{High Spine}) \textrightarrow{} Hip-Belted Squat (\emph{Minimal Spine}) & 1 set of 5 @ RPE 7.0 & 4 sets of 10 @ RPE 7.0 (Hip-Belted) \\
+\textbf{Mon} & Bench & Competition Bench (\emph{Low Spine}) + Close-Grip/Triceps Press & 1 set of 5 @ RPE 7.5 & 2\texttimes{}5 at -12\% from top set; 3\texttimes{}8 @ RPE 6.5 \\
+\textbf{Tue} & Bench + Back & Medium-Grip Bench + Feet-Up/Larsen Press + Supported Row & No heavy top set & 3\texttimes{}5 @ 6.5; 1\texttimes{}8 @ 7.0; Pulldown \& Row 3--4\texttimes{}10 @ 8--8.5 \\
+\textbf{Wed} & Hinge + Legs & Back-Extension Hinge + Machine Hack Squat + Leg Extensions & No barbell pull & 5\texttimes{}12 @ 8.0 (Hinge); 6\texttimes{}10 @ 7.0 (Machine); 6\texttimes{}10--12 @ 8--9.5 \\
+\textbf{Thu} & Bench + Delts & 2-Count Paused Bench (\emph{Moderate}) + Incline, Lat \& Side Delts & Crisp technique & 2\texttimes{}4 @ RPE 7.0 (Paused); Support 2--3\texttimes{}10--12 @ 8.0--9.0 \\
+\textbf{Fri} & Deadlift + Legs & Competition Deadlift (\emph{High Spine}) + Hip-Belted Squat \& Leg Curls & 1 set of 5 @ 6.5--7.0 & 3\texttimes{}5 at -10\% from top set; Belt Squat 5\texttimes{}10 @ 7.0; Curls 3\texttimes{}12 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-6pt}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Traffic-Light Readiness \& In-Session Auto-Regulation Rules (Check before warmups and during backoff sets).}
+\label{tab:traffic_light}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Readiness Signal} & \textbf{When It Applies} & \textbf{Immediate Gym-Floor Adjustment} \\
+\midrule
+\textbf{Green (Normal Go)} & Energy 5.5+/10 and zero joint/back pain & Run Table~\ref{tab:rpe_plan} as written; keep Friday squats hip-belted so lower back recovers. \\
+\textbf{Amber (Stiff Back)} & Lower-back freshness 4.2--5.4/10 or heavy soreness & Lower Squat/Deadlift top set by 0.5 RPE (cap @ 6.5), drop backoffs -14\%, cut 1 set. \\
+\textbf{Red (Back Flare-Up)} & Lower-back freshness below 4.2/10 or sharp stiffness & Cap Squat/Deadlift at 1\texttimes{}5 @ RPE 6.0, switch arched Bench to Feet-Up, trim sets -18\%. \\
+\textbf{Shoulder Caution} & Sore shoulder (below 4.5/10) with fresh legs/back & Add 2\texttimes{}15 light lateral raises, swap Bench to Medium-Grip @ 6.0; train Squat/Deadlift normally. \\
+\textbf{In-Session Drift Stop} & Backoff set feels 1+ RPE harder than expected & Rack the bar and end backoffs for that lift early; note the dip for next session. \\
+\bottomrule
+\end{tabularx}
+\vspace{-5pt}
+\end{table}
+
+\section{Practical Limits and When to Use Extra Caution}
+Models guide coaching rather than replacing platform judgment. First, recovery speeds here come from one experienced lifter's five-week block (21 workouts); multi-athlete studies are needed to tune recovery rates across ages and backgrounds. Second, complete beginners who misjudge reps-in-reserve by more than 1.5 reps should pair RPE with video bar-speed checks or periodic anchor sets. Third, because ultra-light sets (4+ reps in reserve) are hard to gauge by feel, backoff weights should always come from a 10\%--12\% drop off that day's top set rather than guessing low RPE numbers. Finally, super-heavyweight lifters handling extreme absolute loads may benefit from triggering Amber caution a half-step earlier.
+
+\end{document}
