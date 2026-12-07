@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "participants": {
+    "<RAW_WHATSAPP_ATHLETE_DISPLAY_NAME>": {
+      "participant_token": "P_ATHLETE",
+      "role": "athlete",
+      "is_tracked_athlete": true
+    },
+    "<RAW_WHATSAPP_COACH_DISPLAY_NAME>": {
+      "participant_token": "P_COACH",
+      "role": "coach",
+      "is_tracked_athlete": false
+    },
+    "<RAW_WHATSAPP_RESEARCHER_DISPLAY_NAME>": {
+      "participant_token": "P_RESEARCHER",
+      "role": "researcher",
+      "is_tracked_athlete": false
+    },
+    "__SYSTEM__": {
+      "participant_token": "P_SYSTEM",
+      "role": "system",
+      "is_tracked_athlete": false
+    }
+  }
+}

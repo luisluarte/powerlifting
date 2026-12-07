@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "powerlifting-log-mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "mcp<2",
+        "python3",
+        ".agents/mcp/powerlifting_log_mcp.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

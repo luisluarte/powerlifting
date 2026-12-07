@@ -1,0 +1,65 @@
+{
+  "chat_integrity_status": "PASS",
+  "chat_sha256": "403d2de003a7bae17074297418d22ffd20e1a0ea662af5af9a8db827234322cf",
+  "figures": [
+    "figures/multiplex_weekly_e1rm_tonnage.png",
+    "figures/multiplex_graph_w1_w5.png"
+  ],
+  "gates": {
+    "S1": {
+      "athlete_baseline_bodyweight_kg": 96,
+      "checked_at_utc": "2026-12-07T16:35:50Z",
+      "csv_1to1_parity": true,
+      "fk_violations": 0,
+      "message_count": 224,
+      "monotonic_inversions": 0,
+      "s11_typo_day_corrected": true,
+      "s21_typo_month_corrected": true,
+      "session_count": 21,
+      "status": "PASS",
+      "unresolved_timestamps": 0,
+      "week_count": 5
+    },
+    "S2": {
+      "checked_at_utc": "2026-12-07T16:35:50Z",
+      "coverage_pct": 100,
+      "invalid_layer_entries": 0,
+      "lift_entries_count": 117,
+      "mcp_lexicon_coverage_status": "PASS",
+      "movements_lexicon_count": 30,
+      "status": "PASS",
+      "unmapped_surfaces": 0
+    },
+    "S3": {
+      "checked_at_utc": "2026-12-07T16:35:50Z",
+      "e_inter_w5_sq_dl_mechanism": "lumbar_posterior_chain_pain",
+      "igraph_ecount": 27,
+      "igraph_vcount": 15,
+      "inter_layer_edges": 15,
+      "intra_layer_edges": 12,
+      "isolated_vertices": 0,
+      "status": "PASS",
+      "tidygraph_valid": true,
+      "w5_deadlift_intra_post_pain_flag": 1,
+      "w5_deadlift_peak_load_kg": null,
+      "w5_deadlift_status": "omitted_pain_adaptation",
+      "w5_deadlift_top_set_e1rm_kg": null,
+      "w5_squat_intra_post_pain_flag": 1,
+      "w5_squat_pre_readiness_score": 4.286,
+      "w5_squat_top_set_e1rm_kg": 198.33,
+      "weak_components": 1
+    }
+  },
+  "generated_at_utc": "2026-12-07T16:35:50Z",
+  "overall_status": "PASS",
+  "sqlite_checks": {
+    "csv_1to1_parity": true,
+    "csv_parity_errors": [],
+    "foreign_key_violations": 0,
+    "foreign_keys_enabled": true,
+    "integrity_check": "ok",
+    "missing_tables": [],
+    "non_strict_tables": [],
+    "pii_leak_in_participants": false
+  }
+}

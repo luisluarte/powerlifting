@@ -1,0 +1,44 @@
+normalized_surface,raw_surface_examples,canonical_movement_id,equipment_modifier,resolution_rule,evidence_lines
+remo con barra,Remo con barra,barbell_row,,exact_canonical,346
+belt squat,Belt squat,belt_squat,,exact_canonical,146|324
+biceps,Biceps,biceps_curl,,exact_canonical,172|288|390
+bulgaras,Bulgaras,bulgarian_split_squat,,exact_canonical,371
+bicep polea,Bicep polea,cable_biceps_curl,,exact_canonical,198
+remo en polea,Remo en polea,cable_row,,exact_canonical,170|196|297|389
+chin up,Chin up,chin_up,,exact_canonical,131|169
+close grip,Close grip,close_grip_bench_press,,exact_canonical,160|284
+close grip larsen,Close grip larsen,close_grip_larsen_bench_press,larsen,exact_canonical,342|387
+bench,Bench,competition_bench_press,,synonym_cluster,156|281
+bp,Bp,competition_bench_press,,synonym_cluster,121
+comp bench,Comp Bench,competition_bench_press,,exact_canonical,334
+conve,conve|Conve,competition_deadlift,,participant_intent_binding,145|323|369
+[headless],[headless],competition_squat,,headless_context_inference,279|280
+__headless_w3_d1__,__headless_w3_d1__,competition_squat,,headless_context_inference,279|280
+sq,SQ,competition_squat,,synonym_cluster,330
+squat,Squat|Squat:,competition_squat,,exact_canonical,108|153|331|380
+face pull,Face pull,face_pull,,exact_canonical,299
+banca feet up,Banca feet up,feet_up_bench_press,feet_up,exact_canonical,381
+hack sq,Hack sq,hack_squat,,synonym_cluster,138
+hack squat,Hack squat,hack_squat,,exact_canonical,180|306|353|394
+inclinado con mancuernas,Inclinado con mancuernas,incline_dumbbell_press,,exact_canonical,192|317|363
+jalon al pecho neutro,Jalon al pecho neutro,lat_pulldown_neutral,neutral_grip,exact_canonical,194
+jalon al pecho agarre neutro y cerrado,Jalon al pecho agarre neutro y cerrado,lat_pulldown_neutral_close,neutral_close_grip,exact_canonical,295
+jalon al pecho,Jalon al pecho,lat_pulldown_unspecified,,exact_canonical,344
+elev laterales,Elev laterales,lateral_raise,,synonym_cluster,319
+vuelos laterales,Vuelos laterales,lateral_raise,,exact_canonical,163|286
+cuad ext,Cuad ext,leg_extension_bilateral,,synonym_cluster,148|326
+ext de rodilla,Ext de rodilla,leg_extension_bilateral,,synonym_cluster,140|184|310|357
+extension de rodilla,Extension de rodilla,leg_extension_bilateral,,exact_canonical,375|399
+ext de rodilla unilateral,Ext de rodilla unilateral,leg_extension_unilateral,,synonym_cluster,139|182|308|355
+extension de rodilla unilateral,Extension de rodilla unilateral,leg_extension_unilateral,,exact_canonical,397
+lu raises,Lu raises,lu_raise,,exact_canonical,132
+agarre medio,Agarre medio,medium_grip_bench_press,,slot_load_disambiguation,178|293|340
+banca agarre medio,Banca agarre medio,medium_grip_bench_press,,exact_canonical,386
+banca mid grip,banca mid grip,medium_grip_bench_press,,synonym_cluster,130
+dominadas,Dominadas,pull_up,,synonym_cluster,388
+pull up,Pull up,pull_up,,exact_canonical,365
+rear delt flys,Rear delt fly’s,rear_delt_fly,,orthographic_repair,171
+isquio de pie,Isquio de pie|Esquio de pie,standing_leg_curl,,orthographic_repair,147|325|373
+sumo,Sumo beltless,sumo_deadlift,beltless,exact_canonical,137|176|304|350
+banca 2ct,Banca 2ct,two_count_pause_bench_press,2ct,exact_canonical,190|315|361
+hiper extension unilateral,Hiper extension unilateral bw,unilateral_back_extension,,exact_canonical,395

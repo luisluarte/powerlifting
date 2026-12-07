@@ -1,0 +1,811 @@
+\documentclass[10pt]{article}
+
+% Mathematics & Fonts (load amsmath/amsthm/mathtools prior to newtxmath to avoid symbol clashes)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{arxiv}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,multirow,enumitem}
+\usepackage{graphicx,subcaption,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdftitle={From Unstructured Messaging Logs to Scale-Invariant Causal Training Policies: A Multi-Scale Categorical Architecture over K(BorelStoch)},pdfauthor={Author Name}]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{appendix}{Appendix}{Appendices}
+
+% Theorem Environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Custom Mathematical Macros
+\newcommand{\BorelStoch}{\mathsf{BorelStoch}}
+\newcommand{\KBorel}{\mathbb{K}(\mathsf{BorelStoch})}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Lan}{\mathrm{Lan}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\doop}{\mathrm{do}}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\pop}{\mathrm{pop}}
+
+\title{From Unstructured Messaging Logs to Scale-Invariant Causal Training Policies: A Multi-Scale Categorical Architecture over $\KBorel$}
+\shorttitle{Scale-Invariant Causal Training Policies over $\KBorel$}
+
+\author{
+  Author Name \\
+  Department / Institution \\
+  \texttt{author@institution.edu}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Longitudinal athletic training records collected in naturalistic messaging environments exhibit severe structural noise, retrospective timestamp typos, participant-specific movement shorthand, Missing-Not-At-Random (MNAR) pain-induced session omissions, and time-varying confounding by indication due to athlete auto-regulation. We present an end-to-end five-stage computational architecture that transforms raw conversational logs into verified relational databases, multi-scale causal state-space graphs, and scale-invariant Rating of Perceived Exertion (RPE) weekly training policies. First, a pairwise-disjoint four-agent extraction and clean-room replication pipeline translates a 429-line Spanish WhatsApp group export into a nine-table \texttt{STRICT} SQLite database ($21$ monotonic sessions, $117$ prescriptions, $255$ atomic sets, $30$ canonical movements), achieving $100.0\%$ bit-level idempotency (\texttt{R1}) and $100.0\%$ numeric, layer, and movement concordance against an isolated clean-room implementation (\texttt{R2}, code similarity $0.1277$). Second, the database projects onto a three-layer weekly multiplex network (\texttt{squat}, \texttt{bench}, \texttt{deadlift}) encoding pain-induced lift omission explicitly without zero-strength imputation. Third, we formalize multi-scale neuromuscular adaptation and coupled axial-shear fatigue as a Controlled Lax Double Category of Statistical Bimorphic Lenses over $\KBorel$, verified across an 11-slice traced foliar string diagram and calibrated via damped Riemannian Natural Gradient descent ($\mathcal{F}_{\text{epist}} = 255.5965$, $\|\nabla_{\Theta}\mathcal{F}_{\text{epist}}\|_2 = 1.05\times 10^{-5}$, $\kappa(\mathbf{G}_{\text{Fisher}}) = 112.39$), satisfying all $11/11$ double-category pasting (\textbf{H1}), second-order Fisher--Rao curvature (\textbf{H2}), and profunctor sufficiency (\textbf{H3}) inequalities. Fourth, sequential $g$-computation ($\doop$-calculus) and receding-horizon Control-as-Inference ($H=3$ weeks) avoid single-week greedy taper degeneracy, cutting peak intra-week quadratic axial spikes by $84.1\%$ and increasing terminal Week-5 peaked virtual total by $+6.43\text{ kg}$ in non-anticipative rolling backtests. Finally, we prove analytically that parameterizing prescriptions in functional archetypes, four axial-shear tiers, target RPE, and percentage load-drop backoffs eliminates absolute strength scale ($0.00\times 10^0\%$ discrepancy across $430.2\text{--}1003.8\text{ kg}$ totals) while rejecting daily biological readiness volatility under realistic human RPE gauging noise ($\sigma_{\text{RPE}} = 0.35$).
+\end{abstract}
+
+\keywords{Applied Category Theory \and Markov Categories \and Information Geometry \and Causal Inference \and Sequential $g$-Computation \and Model Predictive Control \and Auto-Regulated Resistance Training}
+
+\section{Introduction}
+\label{sec:intro}
+
+Inferring optimal individualized intervention policies from real-world longitudinal behavioral logs requires solving five coupled methodological problems that are ordinarily treated in isolation:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Deterministic Extraction and Replicability from Subjective Free Text:} Naturalistic logs---such as athlete--coach WhatsApp threads---interleave multi-line workout reports, colloquial chatter, nested pasted transcripts, orthographic errors, implicit exercise headers, and retrospective copy-paste date typos. If extraction relies on unconstrained prompt heuristics, independent runs diverge, invalidating downstream inference.
+  \item \textbf{Informative Missingness and Structural Censoring:} When an athlete omits a scheduled primary lift due to acute lumbar or joint pain, treating the omitted week as Missing-Completely-At-Random (MCAR) discards the strongest nociceptive signal in the dataset, whereas imputing zero load introduces catastrophic downward bias.
+  \item \textbf{Multi-Scale Coarse-Graining Defects:} Coaches prescribe microcycles at weekly granularity ($W=5$ weeks), whereas physiological adaptation and tissue microtrauma accumulate at session granularity ($T=21$ sessions). Under concave neuromuscular saturation and convex axial-shear fatigue, mean-only weekly volume summaries suffer strictly positive Jensen curvature and conditional mutual information defects.
+  \item \textbf{Time-Varying Confounding by Indication:} Athletes continuously auto-regulate load based on pre-session readiness and pain ($R_t \to A_t$). Because latent tissue fatigue $F_t$ drives pre-session symptoms $R_t$, triggers protective volume reductions $A_t$, and directly suppresses realized strength expression $Y_t$, naive associational regressions attribute fatigue-masked performance drops to reduced volume (reverse causation).
+  \item \textbf{Scale Dependence and Open-Loop Volatility Sensitivity:} Prescribing fixed kilogram loads ($W_{\text{fixed}}$) ties recommendations to a single athlete's transient strength level and exposes the athlete to convex over-reaching grinders whenever daily biological readiness fluctuates below forecast.
+\end{enumerate}
+
+This paper presents a complete, formally verified architecture addressing all five stages within a single mathematical and software pipeline. \cref{fig:system_architecture} summarizes the end-to-end data flow, isolation boundaries, and mathematical operators.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.0cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, thick, align=center, font=\footnotesize, minimum height=1.05cm, inner sep=5pt},
+    src/.style={box, fill=gray!12},
+    etl/.style={box, fill=blue!8},
+    ver/.style={box, fill=amber!15},
+    cat/.style={box, fill=purple!9},
+    ctrl/.style={box, fill=green!10},
+    arr/.style={-{Stealth[length=2.3mm,width=1.7mm]}, thick, draw=black!75},
+    darr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, dashed, thick, draw=red!65!black}
+]
+\definecolor{amber}{RGB}{245,190,60}
+
+\node[src] (chat) {\textbf{Read-Only Source}\\ \texttt{data/chat.txt}\\ 429 lines, SHA-256 locked};
+\node[etl, right=0.85cm of chat] (lex) {\textbf{Stage 1a: Lexicon}\\ \texttt{lexicon-normalizer}\\ 30 movements, 43 aliases};
+
+\node[etl, above right=0.15cm and 0.95cm of lex] (runa) {\textbf{Stage 1b: Run A}\\ \texttt{pipeline-extractor}\\ 9 \texttt{STRICT} SQLite + CSVs};
+\node[etl, below right=0.15cm and 0.95cm of lex] (runb) {\textbf{Stage 1c: Clean-Room Run B}\\ \texttt{blind-replicator}\\ Zero Run A reads ($r=0.1277$)};
+
+\node[ver, right=4.7cm of lex] (mver) {\textbf{Stage 2: Multiplex Gate}\\ \texttt{multiplex-verifier}\\ Gates \texttt{S1--S3}, \texttt{R1--R2}};
+\node[cat, right=0.85cm of mver] (double) {\textbf{Stage 3: $\KBorel$}\\ \texttt{Rcpp} GH Quadrature Filter\\ Natural Gradient + \texttt{H1--H3}};
+\node[ctrl, right=0.85cm of double] (mpc) {\textbf{Stages 4--5: Causal Policy}\\ Sequential $g$-Computation\\ MPC \& Zero-kg RPE Playbook};
+
+\draw[arr] (chat) -- (lex);
+\draw[arr] (chat.north) |- (runa.west);
+\draw[arr] (chat.south) |- (runb.west);
+\draw[arr] (lex) -- (runa.west);
+\draw[arr] (lex) -- (runb.west);
+\draw[arr] (runa.east) -| (mver.north);
+\draw[arr] (runb.east) -| (mver.south);
+\coordinate (defect_top) at ([yshift=0.42cm]runa.north);
+\draw[darr] (mver.north) |- node[pos=0.72, above, font=\scriptsize, text=red!65!black] {Defect Routing} (defect_top) -- (runa.north);
+\draw[arr] (mver) -- (double);
+\draw[arr] (double) -- (mpc);
+
+\end{tikzpicture}%
+}
+\caption{End-to-end five-stage architecture. Clean-room worker \texttt{blind-replicator} (Run B) is isolated from Run A code and outputs, interacting solely with read-only \texttt{data/chat.txt}, \texttt{data/lexicon/*}, and specification documents before \texttt{multiplex-verifier} enforces sufficiency (\texttt{S1--S3}) and replicability (\texttt{R1--R2}) gates.}
+\label{fig:system_architecture}
+\end{figure}
+
+\subsection{Summary of Contributions}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Clean-Room Multi-Agent ETL Specification and Verification (\cref{sec:etl}):} We formalize deterministic WhatsApp message stitching, non-destructive timestamp plausibility auditing (\cref{alg:date_audit}), six-stage movement disambiguation, and a 12-form prescription grammar over nine \texttt{STRICT} relational tables, verified by clean-room dual-implementation concordance.
+  \item \textbf{Controlled Categorical Epistemic Architecture over $\KBorel$ (\cref{sec:multiplex,sec:double_category,sec:hypotheses}):} We couple micro-session dynamics ($T=21$, $\alpha=\ind$) to macro-weekly nomothetic laws ($W=5$, $\alpha=\pop$) via Statistical Bimorphic Lenses, verify an 11-slice controlled foliar string diagram (\cref{fig:foliar_diagram}) obeying the Markov Non-Sliding Rule, derive the exact second-order Fisher--Rao curvature bound for concave-fitness / convex-axial-fatigue kernels (\cref{thm:h2_bound}), and test Hypotheses \textbf{H1--H3}.
+  \item \textbf{Causal De-Confounding and Receding-Horizon Weekly Plan Synthesis (\cref{sec:causal,sec:mpc}):} Using Robins' sequential $g$-computation formula and an exact whitened bisection orthogonal KKT projector onto the intersection of biomechanical box bounds and a Kullback--Leibler positivity ball (\cref{alg:mpc_planner}), we demonstrate why $H=1$ untapered optimization degenerates into deloading whereas $H \ge 2$ receding-horizon control yields sustainable multi-week progression.
+  \item \textbf{Scale-Invariant Nomothetic RPE Blueprint and Disturbance-Rejection Proof (\cref{sec:rpe}):} We prove analytically (\cref{thm:scale_invariance}) and empirically ($0.00\times 10^0\%$ discrepancy across $430.2\text{--}1003.8\text{ kg}$ virtual totals) that functional archetype RPE + percentage-backoff prescriptions eliminate absolute 1RM scale while outperforming pre-calculated fixed-kilogram plans under daily biological readiness volatility (\cref{prop:jensen_rpe}).
+\end{itemize}
+
+\section{Deterministic Multi-Agent ETL, Movement Taxonomy, and Clean-Room Replicability}
+\label{sec:etl}
+
+\subsection{Source Corpus, Pseudonymization, and Envelope Grammar}
+The raw input corpus \texttt{data/chat.txt} consists of $429$ UTF-8 lines ($18{,}528$ bytes, SHA-256 \texttt{403d2de0...4322cf}), exported from a three-member Spanish-language WhatsApp training group spanning \texttt{2026-09-27} to \texttt{2026-12-07}. To enforce strict privacy isolation, raw sender identifiers are mapped outside the analytical database in an isolated lookup file (\texttt{participant\_pii\_map.json}) onto four pseudonymous tokens: \texttt{P\_ATHLETE} (the tracked competitive powerlifter, baseline bodyweight $96.0\text{ kg}$), \texttt{P\_COACH}, \texttt{P\_RESEARCHER}, and \texttt{P\_SYSTEM}. Zero raw names or handles enter SQLite or CSV tables.
+
+Multi-line messages are parsed via the top-level envelope regular expression
+\begin{equation}
+  \texttt{\^{}\textbackslash[(\textbackslash d\{1,2\}/\textbackslash d\{1,2\}/\textbackslash d\{2\}),\ (\textbackslash d\{1,2\}:\textbackslash d\{2\}:\textbackslash d\{2\}\textbackslash s[AP]M)\textbackslash]\textbackslash s(?:-\textbackslash s|([\^{}:]+):\textbackslash s)(.*)\$},
+\end{equation}
+which partitions the $429$ lines into $224$ lossless message records. Crucially, lines lacking the leading bracketed US-locale envelope---including a nested European-format transcript pasted inside lines 10--17 (\texttt{27/9/2026, 21:36 - ...})---are stitched deterministically into their parent envelope message rather than spawning spurious records. Partitioning excludes synthetic syntax demonstrations emitted by \texttt{P\_RESEARCHER} during setup (\texttt{2026-09-27}), coaching template prompts by \texttt{P\_COACH}, deleted placeholders (\texttt{Eliminaste este mensaje.}), omitted media notices, and external forwarded text, isolating \texttt{P\_ATHLETE}'s training logs (\texttt{2026-10-05} to \texttt{2026-11-04}), baseline anthropometrics (\texttt{Bw : 96.00}), and pre-session intent messages (\texttt{Hoy comp dl}). Same-evening fragmented log messages lacking a new explicit date header (\texttt{2026-10-05}, lines 108 and 121--123) merge into session \texttt{S\_01} (\texttt{date\_audit\_flag = 'merged\_evening\_messages'}).
+
+\subsection{Non-Destructive Timestamp Hierarchy and Plausibility Audit}
+Athletic logs frequently exhibit retrospective batch reporting: on \texttt{2026-10-30} between \texttt{11:38 AM} and \texttt{11:46 AM}, \texttt{P\_ATHLETE} submitted four separate sessions covering \texttt{26-10} through \texttt{29-10}, followed by \texttt{30-10} at \texttt{4:41 PM}. Relying solely on WhatsApp envelope timestamps collapses five microcycle days onto a single date. Conversely, blindly trusting explicit in-message \texttt{DD-MM} headers corrupts chronological monotonicity due to two human copy-paste anomalies present in the raw corpus:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Stale template day copy-paste (Line 302, \texttt{S\_11}):} Sent \texttt{2026-10-21} (one day after \texttt{20-10} and one day before \texttt{22-10}) with explicit header \texttt{14-10} copied from the prior Wednesday's identical exercise template.
+  \item \textbf{Month-rollover typo (Line 392, \texttt{S\_21}):} Sent \texttt{2026-11-04} (immediately after \texttt{02-11} and \texttt{03-11}) with explicit header \texttt{04-10} instead of \texttt{04-11}.
+\end{enumerate}
+
+\cref{alg:date_audit} resolves session dates non-destructively while preserving all five audit columns (\texttt{whatsapp\_timestamp\_iso}, \texttt{raw\_explicit\_date}, \texttt{resolved\_session\_date}, \texttt{date\_resolution\_source}, and \texttt{date\_audit\_flag}), yielding $21$ strictly monotonic sessions (\texttt{S\_01}--\texttt{S\_21}) across $5$ program weeks (\texttt{none}: $14$, \texttt{retrospective\_batch}: $4$, \texttt{merged\_evening\_messages}: $1$, \texttt{typo\_day\_corrected}: $1$, \texttt{typo\_month\_corrected}: $1$).
+
+\begin{algorithm}[htbp]
+\caption{Non-Destructive Timestamp Monotonicity and Envelope-Lag Plausibility Audit}
+\label{alg:date_audit}
+\begin{algorithmic}[1]
+\Require Ordered athlete log sessions $\{m_k\}_{k=1}^{21}$ with envelope date $d_{\text{wa}}(m_k)$ and optional raw header \texttt{DD-MM} $\mapsto d_{\text{exp}}(m_k)$
+\Ensure Monotonic sequence $\{d_{\text{res}}(m_k)\}_{k=1}^{21}$ and audit flags $\{\texttt{flag}_k\}_{k=1}^{21}$ with \texttt{raw\_explicit\_date} preserved verbatim
+\State $d_{\text{prev}} \gets -\infty$, $\mathcal{H}_{\text{seen}} \gets \varnothing$
+\For{$k = 1, \dots, 21$}
+  \If{$d_{\text{exp}}(m_k)$ is absent}
+    \State $d_{\text{res}}(m_k) \gets d_{\text{wa}}(m_k)$; $\texttt{flag}_k \gets \texttt{merged\_evening\_messages}$ if multi-fragment else \texttt{none}
+  \ElsIf{$\text{day}(d_{\text{exp}}) = \text{day}(d_{\text{wa}})$ \textbf{and} $\text{month}(d_{\text{exp}}) = \text{month}(d_{\text{wa}}) - 1$ \textbf{and} $d_{\text{prev}} \ge \text{first\_of\_month}(d_{\text{wa}})$}
+    \State $d_{\text{res}}(m_k) \gets d_{\text{wa}}(m_k)$; $\texttt{flag}_k \gets \texttt{typo\_month\_corrected}$ \Comment{Month-rollover typo (e.g., \texttt{04-10} on Nov 4)}
+  \ElsIf{$d_{\text{exp}}(m_k) \le d_{\text{prev}}$ \textbf{and} $d_{\text{exp}}(m_k) \in \mathcal{H}_{\text{seen}}$ \textbf{and} $(d_{\text{wa}}(m_k) - d_{\text{exp}}(m_k)) \ge 7\text{ days}$}
+    \State $d_{\text{res}}(m_k) \gets d_{\text{wa}}(m_k)$; $\texttt{flag}_k \gets \texttt{typo\_day\_corrected}$ \Comment{Stale copy-paste header (e.g., \texttt{14-10} on Oct 21)}
+  \Else
+    \State $d_{\text{res}}(m_k) \gets d_{\text{exp}}(m_k)$; $\texttt{flag}_k \gets \texttt{retrospective\_batch}$ if $(d_{\text{wa}} - d_{\text{exp}}) \ge 2\text{ days}$ else \texttt{none}
+  \EndIf
+  \State $\mathcal{H}_{\text{seen}} \gets \mathcal{H}_{\text{seen}} \cup \{d_{\text{res}}(m_k)\}$; $d_{\text{prev}} \gets d_{\text{res}}(m_k)$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Contextual Movement Disambiguation and 12-Form Prescription Grammar}
+Raw exercise surface strings undergo a six-stage normalization pipeline: (i) Unicode NFC and lowercase folding, (ii) diacritic stripping, (iii) apostrophe/punctuation normalization (\texttt{fly's} $\to$ \texttt{flys}), (iv) alphanumeric boundary repair (\texttt{ext3x@10} $\to$ \texttt{ext 3x@10}), (v) equipment/execution modifier extraction (\texttt{beltless}, \texttt{2ct}, \texttt{feet up}, \texttt{larsen}, \texttt{unilateral}, \texttt{cada pata}, \texttt{bw}), and (vi) orthographic repair (\texttt{Esquio de pie} $\to$ \texttt{standing\_leg\_curl}). Rather than applying generic gym heuristics, three participant-specific contextual inference rules bind shorthand aliases directly from discourse evidence:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Intent-to-session binding:} Cross-referencing line 366 (\texttt{Hoy comp dl} at \texttt{11:47 AM} on \texttt{2026-10-30}) with session \texttt{S\_18} (\texttt{Conve 255kg x5@7} at \texttt{4:41 PM}) proves that \texttt{conve} denotes \texttt{P\_ATHLETE}'s \texttt{competition\_deadlift}, whereas \texttt{sumo\_deadlift} (\texttt{Sumo beltless}) is a secondary \texttt{close\_variation}.
+  \item \textbf{Load-profile and microcycle-slot binding:} Standalone \texttt{Agarre medio} ($120\text{--}130\text{ kg}$, $3\times 5\text{--}4\times 6$, Tuesday slot) aligns with explicit \texttt{banca mid grip 120kg 3x5} (line 130) and \texttt{Banca agarre medio 120kg 3x5@6} (line 386), resolving unambiguously to \texttt{medium\_grip\_bench\_press} rather than a cable pull.
+  \item \textbf{Headless top-set slot inference:} Line 279 (\texttt{200x5@7} + \texttt{170 3x5} opening \texttt{Dia 1 semana 3} immediately above \texttt{Bench} and corroborated by post-session note \emph{``la squat se siente mejor''}) resolves to \texttt{competition\_squat} with \texttt{movement\_inferred\_from\_context = 1}.
+\end{itemize}
+
+Set prescriptions are parsed across 12 canonical syntactic forms (\cref{app:grammar}), covering compound \texttt{+} chains (\texttt{180x5 + 170 2x5}), space-separated single-set ramps (\texttt{120x4@6 125x4@7 130x4@8 120x4@6}), variable rep tuples (\texttt{80kg 3x@10 (12, 12, 11)}), unit conversions (\texttt{40lbs each arm} $\mapsto 18.14\text{ kg}$, \texttt{bw} $\mapsto 96.0\text{ kg}$), and explicit malformed-token rules (truncated \texttt{40x} on line 193 $\mapsto$ \texttt{sets=1, reps=NULL, parse\_warning\_flag='truncated\_reps'}; QWERTY-adjacent typo \texttt{Discos de 10 e sets @10} on line 164 corroborated by line 287 \texttt{Discos de 10 3 sets @10} $\mapsto$ \texttt{sets=3, parse\_warning\_flag='char\_typo\_inferred\_sets'}). Each prescription expands into atomic rows in \texttt{lift\_sets} ($255$ sets) with exact tonnage and Epley--RPE estimated 1RM \citep{epley1985poundage,helms2016application}:
+\begin{equation}
+\label{eq:epley_rpe}
+  \widehat{\mathrm{e1RM}}_{s} = W_{s}\left(1 + \frac{R_{s} + (10 - E_{s})}{30}\right),
+\end{equation}
+falling back to standard unadjusted Epley ($E_s = 10$) with \texttt{e1rm\_method = 'epley\_no\_rpe'} when RPE is unlogged.
+
+\subsection{Clean-Room Multi-Agent Verification (\texttt{R1} and \texttt{R2})}
+To test Objective 4 (whether the specification alone suffices for independent reproduction), execution enforced pairwise-disjoint file ownership across four autonomous workers: \texttt{lexicon-normalizer}, \texttt{pipeline-extractor} (Run A), \texttt{blind-replicator} (Run B, barred from reading Run A scripts or outputs), and read-only \texttt{multiplex-verifier}. Code comparison between \texttt{extract\_pipeline.py} and \texttt{replicate\_blind.py} confirmed genuine clean-room independence (\texttt{SequenceMatcher} similarity ratio $0.1277$, zero cross-imports). \cref{tab:replicability} reports the complete \texttt{R1} and \texttt{R2} audit results.
+
+\begin{table}[htbp]
+\centering
+\caption{Relational Schema Row Counts, Deterministic Idempotency (\texttt{R1}), and Clean-Room Concordance (\texttt{R2}).}
+\label{tab:replicability}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrllrr@{}}
+\toprule
+\textbf{\texttt{STRICT} SQLite Table} & \textbf{Run A} & \textbf{Run B} & \textbf{SHA-256 Prefix (\texttt{R1} Match)} & \textbf{Primary Concordance Metric} & \textbf{Threshold} & \textbf{Measured (\texttt{R2})} \\
+\midrule
+\texttt{participants} & $4$ & $4$ & \texttt{30d8de3dbe81...} ($100\%$) & Pseudonymous token \& BW parity & $100.0\%$ & $100.0\%$ \\
+\texttt{messages} & $224$ & $224$ & \texttt{950022a9c50c...} ($100\%$) & Envelope \& exclusion class parity & $100.0\%$ & $100.0\%$ \\
+\texttt{sessions} & $21$ & $21$ & \texttt{7d5401eca3b4...} ($100\%$) & Resolved monotonic session dates & $100.0\%$ & $100.0\%$ \\
+\texttt{movements\_lexicon} & $30$ & $30$ & \texttt{5160a5ae6144...} ($100\%$) & Surface coverage ($43$ aliases, $0$ unmapped) & $100.0\%$ & $100.0\%$ \\
+\texttt{lift\_entries} & $117$ & $117$ & \texttt{91f9054ef140...} ($100\%$) & \texttt{canonical\_movement\_id} \& layer & $\ge 98.0\%$ & $100.0\%$ \\
+\texttt{lift\_entries} (numeric) & $117$ & $117$ & \texttt{91f9054ef140...} ($100\%$) & \texttt{sets}, \texttt{reps}, \texttt{weight\_kg} ($\pm 0.05$) & $\ge 99.0\%$ & $100.0\%$ \\
+\texttt{lift\_sets} & $255$ & $255$ & \texttt{11981747dfb7...} ($100\%$) & Atomic \texttt{tonnage\_kg} \& \texttt{e1rm\_kg} & $\ge 99.0\%$ & $100.0\%$ \\
+\texttt{subjective\_annotations} & $62$ & $63$ & \texttt{566daca8d3d5...} ($100\%$) & Exact-key / aligned \texttt{scope\_type} & $\ge 95.0\%$ & $95.31\% / 100.0\%$ \\
+\texttt{multiplex\_weekly\_layers} & $15$ & $15$ & \texttt{5bac984b8bb1...} ($100\%$) & \texttt{layer\_status} \& weekly aggregates & $100.0\%$ & $100.0\%$ \\
+\texttt{multiplex\_cross\_layer\_edges} & $27$ & $27$ & \texttt{3fd0f0f8c014...} ($100\%$) & \texttt{coupling\_mechanism} \& edge count & $100.0\%$ & $100.0\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The sole row-count difference between Run A ($62$) and Run B ($63$) in \texttt{subjective\_annotations} arose from sub-clause splitting of line 152 (\emph{``neutro, sin molestias''}, scoped as \texttt{general\_pre} in both runs), yielding $61/64 = 95.3125\%$ strict exact-key concordance and $62/62 = 100.0\%$ aligned scope concordance. Both SQLite databases passed \texttt{PRAGMA integrity\_check = ok} and \texttt{PRAGMA foreign\_key\_check = 0} with zero PII leakage.
+
+\section{Three-Layer Multiplex Graph Projection and Informative Pain Censoring}
+\label{sec:multiplex}
+
+To audit analytical readiness for dynamical modeling (Objective 2), the relational database projects onto a three-layer multiplex network \citep{kivela2014multilayer} $\mathcal{G} = (\{V^{(\text{sq})}, V^{(\text{bp})}, V^{(\text{dl})}\}, E_{\text{intra}}, E_{\text{inter}})$ across program weeks $w \in \{1,\dots,5\}$ and lift partitions $\ell \in L_{\text{lift}} = \{\text{squat}, \text{bench}, \text{deadlift}\}$ (\cref{fig:multiplex_emp}). The projection satisfies all three sufficiency gates:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Gate \texttt{S1} (Chronology \& Referential Integrity):} $21$ monotonic sessions, $0$ unresolved dates, $0$ foreign-key violations.
+  \item \textbf{Gate \texttt{S2} (Lexicon \& Layer Assignment):} $100.0\%$ of the $117$ lift entries map onto $L_{\text{lift}}$ with deterministic secondary transfer weights $w_{\text{transfer}} \in [0, 0.35]$.
+  \item \textbf{Gate \texttt{S3} (Multiplex Connectivity \& Pain Omission):} Verified in R \texttt{igraph}/\texttt{tidygraph} with $|V| = 15$ vertices, $|E| = 27$ edges ($12$ directed intra-layer weekly plan transitions $e_{w\to w+1}^{(\ell)}$ and $15$ contemporaneous inter-layer couplings $e_w^{(\ell \leftrightarrow \ell')}$), $1$ weakly connected component, and $0$ isolated vertices.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.51\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/multiplex_graph_w1_w5.png}
+  \caption{Weekly 3-layer multiplex topology ($15$ nodes, $27$ edges).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.47\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/multiplex_weekly_e1rm_tonnage.png}
+  \caption{Weekly top-set e1RM and tonnage trajectories.}
+\end{subfigure}
+\caption{Empirical three-layer multiplex projection across Weeks 1--5. Notice the steady accumulation from $W_1$ to $W_4$ ($+52.5\text{ kg}$ squat e1RM, $+14.0\text{ kg}$ bench e1RM, $+12.7\text{ kg}$ deadlift e1RM) followed by Week 5's lumbar-pain regime shift (\texttt{W5\_deadlift = omitted\_pain\_adaptation}).}
+\label{fig:multiplex_emp}
+\end{figure}
+
+Inspection of the weekly trajectories in \cref{fig:multiplex_emp} exposes two critical empirical phenomena that motivate a controlled causal state-space formulation:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Cross-layer axial threshold breakdown ($W_3$ vs.\ $W_4 \to W_5$):} In $W_1$--$W_3$, Wednesday \texttt{sumo\_deadlift} remained strictly submaximal ($200\text{--}220\text{ kg}$, RPE $\le 6.0$) and Friday \texttt{competition\_deadlift} was paired with hip-loaded \texttt{belt\_squat} (zero spinal compression). In $W_4$, the athlete simultaneously escalated Monday \texttt{competition\_squat} ($210\text{ kg} \times 5$ @ $7.5$), added a heavy Wednesday \texttt{sumo\_deadlift} single ($250\text{ kg} \times 1$ @ $7.0$), escalated Friday \texttt{competition\_deadlift} ($255\text{ kg} \times 5$ @ $7.0$), and replaced \texttt{belt\_squat} with axially loaded \texttt{bulgarian\_split\_squat} ($100\text{ kg/leg}$). Seventy-two hours later (\texttt{S\_19}, \texttt{2026-11-02}), acute lumbar/hip pain forced squat down to $170\text{ kg} \times 5$ ($\widehat{\mathrm{e1RM}} = 198.33\text{ kg}$, $-64.17\text{ kg}$), forced bench into unarched \texttt{feet\_up\_bench\_press} ($120\text{ kg} \times 5$), and caused complete omission of primary and secondary deadlifts in $W_5$ (\texttt{layer\_status = 'omitted\_pain\_adaptation'}).
+  \item \textbf{Confounding by indication:} In $W_5$, reduced tonnage co-occurs with sharply lower realized e1RM because elevated lumbar fatigue $F_5$ caused \emph{both} the protective volume cut and performance masking.
+\end{enumerate}
+
+\section{Controlled Lax Double Category \texorpdfstring{$\KBorel$}{K(BorelStoch)} and Multi-Scale State-Space Kernels}
+\label{sec:double_category}
+
+\subsection{Measurable Database Spaces and Four Morphism Families}
+Working inside the Markov category $\BorelStoch$ of standard Borel spaces and measurable Markov kernels \citep{fritz2020synthetic}, we construct a Controlled Lax Double Category $\KBorel$ equipped with a traced monoidal feedback wire on the parameter manifold $U_{\Theta} \in \mathcal{M}_{\Theta} = \R^{10}$ \citep{joyal1996traced,smithe2022bayesian}:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Individual Micro-Session Objects ($\alpha = \ind$, $t \in \{1,\dots,21\}$):} $(\mathcal{D}_t^{(\ind)}, \Sigma_t^{(\ind)}) = \mathcal{Z}_t^{(\ind)} \times \mathcal{R}_t^{(\ind)} \times \mathcal{Y}_t^{(\ind)}$, where across $\ell \in \{\text{sq, bp, dl}\}$, $\mathcal{Z}_t^{(\ind)}$ encodes latent neuromuscular capacity $K_{t,\ell} \in \R$ (kg competition e1RM) and tissue/nociceptive fatigue $F_{t,\ell} \in \R_{\ge 0}$; $\mathcal{R}_t^{(\ind)}$ encodes pre-session readiness $R_{t,\ell}^{\text{ready}} \in [0,10]$; and $\mathcal{Y}_t^{(\ind)}$ encodes realized top-set e1RM $Y_{t,\ell}$, binary pain incidence $P_{t,\ell} \in \{0,1\}$, and MNAR pain-omission indicator $O_{t,\ell} \in \{0,1\}$.
+  \item \textbf{Nomothetic Macro-Weekly Objects ($\alpha = \pop$, $w \in \{1,\dots,5\}$):} $(\mathcal{D}_w^{(\pop)}, \Sigma_w^{(\pop)}) = (\R \times \R_{\ge 0} \times \R_{\ge 0})^3$, representing coarse-grained weekly physiological states regularized by sports-science Banister decay priors ($\tau_K > \tau_F$) \citep{banister1975systems,busso2003variable}. Together, the two strata form a $78$-node, $238$-morphism directed double graph (\cref{fig:double_cat_net}).
+  \item \textbf{Controllable Action Space ($\mathcal{A}_t$):} Each session-layer slot extracts normalized stimulus dose $D_{t,\ell}^{\text{eff}}$ ($1.0 \equiv 5\times 5 \text{ @ } 80\%\text{ 1RM} = 20$ relative rep-load units), competition specificity share $\rho_{t,\ell}^{\text{spec}} \in [0,1]$, and biomechanical axial-shear coefficient $\xi_{t,\ell}^{\text{axial}} \in [0,1]$:
+  \begin{equation}
+  \label{eq:deff}
+    D_{t,\ell}^{\text{eff}} = \sum_{s \in \mathcal{S}(t,\ell)} w_{\text{role}}(s)\,w_{\text{transfer}}(s)\,\frac{\text{reps}_s \cdot \text{weight\_kg}_s}{20.0\,K_{1,\ell}^{\text{anchor}}}\Big(0.55 + 0.45\,\sigma(\text{rpe}_s - 7.0)\Big), \qquad A_t^{\text{ax}} = \sum_{\ell' \in \{\text{sq,dl}\}} \xi_{t,\ell'}^{\text{axial}} D_{t,\ell'}^{\text{eff}},
+  \end{equation}
+  where $\sigma(z) = (1 + e^{-z})^{-1}$, and $\xi^{\text{axial}}$ separates free-weight spinal shear (\texttt{competition\_squat} $=1.00$, \texttt{competition\_deadlift} $=1.00$, \texttt{sumo\_deadlift} $=0.85$, \texttt{bulgarian\_split\_squat} $=0.65$) from supported or hip-belted/unarched variations (\texttt{hack\_squat} $=0.40$, \texttt{competition\_bench\_press} $=0.25$, \texttt{close\_grip\_larsen} $=0.08$, \texttt{belt\_squat} $=0.05$, \texttt{feet\_up\_bench\_press} $=0.05$, isolations $=0.00$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/causal_double_category_network.png}
+\caption{Instantiated $78$-node, $238$-morphism Lax Double Category $\KBorel$ coupling $T=21$ micro-session nodes ($\alpha=\ind$, circles) across Squat, Bench, and Deadlift (with red cross-layer axial shear bridges) to $W=5$ weekly nomothetic nodes ($\alpha=\pop$, squares) via vertical Statistical Bimorphic Lenses $(\phi_{ww}, \psi_{ww})$.}
+\label{fig:double_cat_net}
+\end{figure}
+
+For inter-session elapsed days $\Delta\tau_t > 0$, detraining floor $K_{\ell}^{\text{det}} = 0.955 K_{1,\ell}^{\text{anchor}}$, and decay factors $r_K(\Delta\tau_t) = e^{-\Delta\tau_t/\tau_K}$, $r_F(\Delta\tau_t) = e^{-\Delta\tau_t/\tau_F}$, the controlled individual transition kernel $f_{t\to t+1}^{(\ind)}: (\mathcal{D}_t^{(\ind)} \otimes \mathcal{A}_t) \otimes U_{\Theta} \to \mathcal{D}_{t+1}^{(\ind)}$ is parameterized using $C^\infty$ softplus projection $\varsigma_\beta(x) = \beta^{-1}\ln(1 + e^{\beta x})$ ($\beta=12$):
+\begin{align}
+  K_{t+1,\ell} \mid (K_{t,\ell}, A_t; \Theta) &\sim \mathcal{N}\!\left(K_{\ell}^{\text{det}} + r_K(\Delta\tau_t)(K_{t,\ell} - K_{\ell}^{\text{det}}) + g_{K,\ell}\ln\!\Big(1 + D_{t,\ell}^{\text{eff}}\psi_{\text{spec}}(\rho_{t,\ell}^{\text{spec}})\Big), \; \sigma_K^2 \Delta\tau_t\right), \label{eq:k_trans}\\
+  F_{t+1,\ell} \mid (F_t, A_t; \Theta) &\sim \mathcal{N}_+\!\left(\varsigma_{12}\!\Big(r_F(\Delta\tau_t)F_{t,\ell} + g_F D_{t,\ell}^{\text{eff}} + \Omega_{t,\ell}^{\text{ax}}(F_t, A_t)\Big) + 0.03, \; \sigma_F^2 \Delta\tau_t\right), \label{eq:f_trans}
+\end{align}
+where $\psi_{\text{spec}}(\rho)$ models Specificity and Variation complementarity, and $\Omega_{t,\ell}^{\text{ax}}$ encodes quadratic lumbar axial-shear overload plus lumbar-to-arched-bench spillover:
+\begin{equation}
+\label{eq:axial_overload}
+  \Omega_{t,\ell}^{\text{ax}}(F_t, A_t) =
+  \begin{cases}
+    c_{\text{ax}}\left(A_t^{\text{ax}}\right)^2 + c_{\text{int}}\,\frac{F_{t,\text{sq}} + F_{t,\text{dl}}}{2}\,A_t^{\text{ax}}, & \ell \in \{\text{sq, dl}\}, \\[4pt]
+    0.60\,c_{\text{int}}\,\xi_{t,\text{bp}}^{\text{axial}}\,F_{t,\text{dl}}, & \ell = \text{bp}.
+  \end{cases}
+\end{equation}
+Active or pain-omitted exposures emit pre-session readiness $R_{t,\ell}^{\text{ready}} \sim \mathcal{N}(6.3 - 0.90 F_{t,\ell}, \sigma_R^2)$, binary pain incidence $\Prob(P_{t,\ell}=1 \mid F_{t,\ell}, A_t) = \sigma(\alpha_0 + \alpha_1 F_{t,\ell} + 0.45\alpha_1 \xi_{t,\ell}^{\text{axial}} D_{t,\ell}^{\text{eff}})$, MNAR pain-omission censoring $\Prob(O_{t,\ell}=1 \mid F_{t,\ell}) = \sigma(\alpha_0 - 1.35 + \alpha_1 F_{t,\ell})$, and (when $O_{t,\ell}=0$) observed top-set e1RM $Y_{t,\ell} \sim \mathcal{N}(K_{t,\ell} - \beta_\ell F_{t,\ell} - \delta_{\text{var},\ell}(1 - \rho_{t,\ell}^{\text{spec}}), \sigma_{Y,\ell}^2)$ with $\beta_\ell = \beta_F (K_{1,\ell}^{\text{anchor}}/200)$.
+
+\subsection{Master Free Energy Equation and Verified 11-Slice Foliar String Diagram}
+Quantitative 2-cells in $\KBorel$ measure failure of lax functoriality and cross-level commutation via Kullback--Leibler divergence \citep{baez2011characterization}. The Total Epistemic Free Energy decomposes as
+\begin{equation}
+\label{eq:master_fe}
+  \mathcal{F}_{\text{epist}}(\mathbb{K}) = \mathcal{F}_{\text{intra}}^{(\ind)} + \mathcal{F}_{\text{intra}}^{(\pop)} + \mathcal{F}_{\text{inter}}(\mathbf{\Phi}, \mathbf{\Psi}) + \underbrace{\mathcal{F}_{\text{trans}} + \mathcal{F}_{\text{square}} + \mathcal{F}_{\text{profunctor}}}_{\mathcal{F}_{\text{comm}}}.
+\end{equation}
+At stationary equilibrium ($\nabla_{\Theta}\mathcal{F}_{\text{epist}} = 0$), variational minimization with respect to the weekly nomothetic law yields the precision-weighted exponential-family barycenter between direct macro-prior law $p_{w+1\mid w}^{(\pop)}$ and the Left Kan Extension $\Lan_{\phi_{ww}}(\phi_{w+1} \circ f_{w\to w+1}^{(\ind)})$ (\cref{app:proofs}):
+\begin{equation}
+\label{eq:kan_barycenter}
+  f_{w\to w+1}^{(\pop)*}\!\left(y \mid x_w\right) \propto \left[p_{w+1\mid w}^{(\pop)}(y \mid x_w)\right]^{\frac{w_w^{(\pop)}}{w_w^{(\pop)} + \lambda_{\text{comm}}}} \left[\Lan_{\phi_{ww}}\!\left(\phi_{w+1} \circ f_{w\to w+1}^{(\ind)}\right)(y \mid x_w)\right]^{\frac{\lambda_{\text{comm}}}{w_w^{(\pop)} + \lambda_{\text{comm}}}}.
+\end{equation}
+
+To guarantee categorical well-posedness under causal intervention $\doop_{\pi}$, every wire split in the local foliar evaluator $\mathcal{E}_{w,w+1}^{\doop(\pi)}$ (\cref{fig:foliar_diagram}) is mediated by an explicit comonoid copy $\Delta_X: X \to X \otimes X$ placed \emph{strictly downstream} of stochastic kernels, enforcing the \textbf{Markov Non-Sliding Rule} $\Delta_Y \circ k \neq (k \otimes k) \circ \Delta_X$ \citep{fritz2020synthetic}. Automated wire-tracing across all 11 sequential slices verified sequential type equality $\mathrm{cod}(s_m) = \mathrm{dom}(s_{m+1})$, monoidal arity conservation, and trace closure on $U_{\Theta}$ with zero errors.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    box/.style={rectangle, draw=black!80, thick, fill=blue!6, minimum height=0.62cm, inner sep=3.5pt, align=center},
+    pol/.style={rectangle, draw=green!55!black, thick, fill=green!10, minimum height=0.62cm, inner sep=3.5pt, align=center},
+    eval/.style={rectangle, draw=purple!65!black, thick, fill=purple!9, minimum height=1.55cm, inner sep=4pt, align=center},
+    copy/.style={circle, draw=black, fill=black, inner sep=1.3pt},
+    wire/.style={-{Stealth[length=1.8mm,width=1.3mm]}, semithick, draw=black!80},
+    twire/.style={-{Stealth[length=1.8mm,width=1.3mm]}, semithick, draw=purple!70!black, dashed}
+]
+% Entry wires
+\node (in_ind) at (0, 1.8) {$\mathcal{D}_w^{(\ind)}$};
+\node (in_pop) at (0, 0.2) {$\mathcal{D}_w^{(\pop)}$};
+\node (in_th)  at (0,-1.0) {$U_{\Theta}$};
+
+% Slice 1: Initial copy
+\node[copy] (c_ind) at (1.1, 1.8) {};
+\draw[wire] (in_ind) -- (c_ind);
+
+% Slice 3: do_pi
+\node[pol] (dopi) at (2.7, 2.55) {$\doop_{\pi}$};
+\draw[wire] (c_ind) |- (dopi.west);
+
+% Slice 4: Delta_A_w (downstream of stochastic policy!)
+\node[copy] (c_aw) at (4.1, 2.55) {};
+\draw[wire] (dopi.east) -- node[above] {$\mathcal{A}_w$} (c_aw);
+
+% Slice 6: M_stage1
+\node[box] (phi_w) at (6.0, 2.55) {$\phi_{ww}^{(\ind\to\pop)}$};
+\node[box] (f_ind) at (6.0, 1.45) {$f_{w\to w+1}^{(\ind)}$};
+\node[box] (f_pop1) at (6.0, 0.20) {$f_{w\to w+1}^{(\pop)}$};
+
+\draw[wire] (c_ind) -- (f_ind.west);
+\draw[wire] (c_ind) to[out=25,in=180] (phi_w.west);
+\draw[wire] (in_pop) -- (f_pop1.west);
+\draw[wire] (c_aw) to[out=-45,in=155] (f_ind.north west);
+\draw[wire] (c_aw) to[out=-60,in=155] (f_pop1.north west);
+
+% Slice 7: Post-transition comonoid copies (Markov Non-Sliding compliance)
+\node[copy] (c_jind) at (7.6, 1.45) {};
+\node[copy] (c_jpop) at (7.6, 0.20) {};
+\draw[wire] (f_ind.east) -- node[above] {$\mathcal{D}_{w+1}^{(\ind)}$} (c_jind);
+\draw[wire] (f_pop1.east) -- node[above] {$\mathcal{D}_{w+1}^{(\pop)}$} (c_jpop);
+
+% Slice 9: M_stage2
+\node[box] (f_pop2) at (9.6, 2.55) {$f_{w\to w+1}^{(\pop)}$};
+\node[box] (phi_w1) at (9.6, 1.75) {$\phi_{w+1}^{(\ind\to\pop)}$};
+\node[box] (psi_w1) at (9.6,-0.15) {$\psi_{w+1}^{(\pop\to\ind)}$};
+
+\draw[wire] (phi_w.east) -- node[above] {$\mathcal{D}_w^{(\pop)}$} (f_pop2.west);
+\draw[wire] (c_aw) to[out=18,in=145] (f_pop2.north west);
+\draw[wire] (c_jind) |- (phi_w1.west);
+\draw[wire] (c_jpop) |- (psi_w1.west);
+
+% Slice 11: Local Evaluator
+\node[eval] (floc) at (12.4, 1.25) {$\mathcal{F}_{\text{local,causal}}^{(w,w+1)}$};
+\draw[wire] (f_pop2.east) -| ([yshift=0.55cm]floc.west);
+\draw[wire] (phi_w1.east) -- ([yshift=0.50cm]floc.west);
+\draw[wire] (c_jind) to[out=-12,in=180] ([yshift=0.05cm]floc.west);
+\draw[wire] (c_jpop) to[out=18,in=180] ([yshift=-0.25cm]floc.west);
+\draw[wire] (psi_w1.east) -| ([yshift=-0.55cm]floc.west);
+
+\node (out_r) at (14.3, 1.25) {$\R_{\ge 0}$};
+\draw[wire] (floc.east) -- (out_r);
+
+% Traced wire U_Theta feedback loop
+\node[copy] (c_th) at (1.5,-1.05) {};
+\draw[twire] (in_th) -- (c_th);
+\draw[twire] (c_th) -- (11.2,-1.05) -| (floc.south);
+\draw[twire] (floc.south east) -- (13.6,-1.50) -- (0.4,-1.50) -- (0.4,-1.0) -- (in_th);
+\node[text=purple!70!black] at (7.0,-1.32) {Traced Theory Feedback Wire $\Tr^{U_{\Theta}}$ ($\Delta_{U_{\Theta}}^{(7)}$ routed to parametric boxes)};
+\end{tikzpicture}%
+}
+\caption{Simplified schematic of the verified 11-slice controlled foliar string diagram $\mathcal{E}_{w,w+1}^{\doop(\pi)}$. Solid dots denote explicit comonoid duplications $\Delta$, placed strictly downstream of $\doop_\pi$, $f_{w\to w+1}^{(\ind)}$, and $f_{w\to w+1}^{(\pop)}$ in compliance with the Markov Non-Sliding Rule.}
+\label{fig:foliar_diagram}
+\end{figure}
+
+\subsection{Gauss--Hermite Filtering and Riemannian Natural Gradient Calibration}
+Because \texttt{W5\_deadlift} exhibits non-Gaussian Bernoulli pain-omission censoring coupled to continuous latent $(K_{t,\ell}, F_{t,\ell})$, linear Kalman updates fail at censoring boundaries. We implement a two-dimensional Golub--Welsch Gauss--Hermite quadrature filter \citep{golub1969calculation} in C++ (\texttt{RcppArmadillo}, $Q=21$ nodes per dimension) combined with three-dimensional quadrature ($21^3 = 9{,}261$ nodes per weekly transition) for the cross-level square defect $\mathcal{F}_{\text{square}}$. Calibration over $\Theta \in \R^{10}$ follows Levenberg--Marquardt damped Riemannian Natural Gradient descent \citep{amari1998natural,amari2016information}, $\Theta^{(k+1)} = \Theta^{(k)} - \eta_k (\mathbf{G}_{\text{Fisher}}(\Theta^{(k)}) + \epsilon \mathbf{I})^{-1}\nabla_{\Theta}\mathcal{F}_{\text{epist}}(\Theta^{(k)})$, followed by BFGS stationary polish. \cref{tab:calibration} and \cref{fig:filtered_states} present the calibrated free-energy components, manifold conditioning, and filtered trajectories.
+
+\begin{table}[htbp]
+\centering
+\caption{Epistemic Free Energy Decomposition, Fisher Conditioning, and Calibrated Physiological Parameters.}
+\label{tab:calibration}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lr@{\hspace{1.4em}}lrrl@{}}
+\toprule
+\textbf{Diagnostic / Energy Component} & \textbf{Measured Value} & \textbf{Parameter} & \textbf{Prior} & \textbf{MAP $\hat{\Theta}$} & \textbf{Physical Interpretation} \\
+\midrule
+$\mathcal{F}_{\text{epist}}(\mathbb{K})$ (Total Free Energy) & $255.5965$ & $\tau_K$ (days) & $35.000$ & $33.714$ & Neuromuscular capacity decay time \\
+$\mathcal{F}_{\text{intra}}^{(\ind)}$ ($\text{NLL}=239.316, \text{KL}_0=7.565$) & $246.8807$ & $\tau_F$ (days) & $7.500$ & $6.106$ & Tissue/nociceptive recovery time \\
+$\mathcal{F}_{\text{intra}}^{(\pop)}$ (Weekly nomothetic energy) & $1.3335$ & $g_{K,\text{lower}}$ (kg) & $6.500$ & $8.443$ & Squat/Deadlift log-dose gain scale \\
+$\mathcal{F}_{\text{inter}}(\mathbf{\Phi},\mathbf{\Psi})$ (Vertical lens energy) & $1.6055$ & $g_{K,\text{bench}}$ (kg) & $3.200$ & $3.093$ & Bench Press log-dose gain scale \\
+$\mathcal{F}_{\text{trans}}$ (Multi-week CK transitivity) & $0.4371$ & $g_F$ & $0.380$ & $0.234$ & Linear session fatigue rate \\
+$\mathcal{F}_{\text{square}}$ ($\lambda_{\text{comm}} = 1.0$) & $5.3391$ & $c_{\text{ax}}$ & $0.340$ & $0.311$ & Quadratic axial-shear overload coeff. \\
+$\mathcal{F}_{\text{profunctor}}$ (Augmented lens $\phi^{\text{aug}}$) & $0.000602$ & $c_{\text{int}}$ & $0.220$ & $0.198$ & Fatigue $\times$ axial load \& arch spillover \\
+$\|\nabla_{\Theta}\mathcal{F}_{\text{epist}}(\hat{\Theta})\|_2$ & $1.047 \times 10^{-5}$ & $\beta_F$ (kg) & $11.000$ & $27.494$ & Fatigue masking scale (at $200\text{ kg}$) \\
+$\kappa(\mathbf{G}_{\text{Fisher}})$ ($\lambda_{\min}=6.58, \lambda_{\max}=739.2$) & $112.3902$ & $\alpha_0$ (logit) & $-2.300$ & $-2.539$ & Baseline pain log-odds intercept \\
+$|\mathcal{F}_{\text{epist}}(Q=31) - \mathcal{F}_{\text{epist}}(Q=21)|$ & $2.846 \times 10^{-4}$ & $\alpha_1$ & $1.150$ & $1.146$ & Fatigue-to-pain/omission hazard slope \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/latent_capacity_vs_fatigue_trajectories.png}
+\caption{Gauss--Hermite filtered posterior neuromuscular capacity $K_{t,\ell}$ ($\pm 1\text{ SD}$ shaded band) versus fatigue-masked realized potential $K_{t,\ell} - \beta_\ell F_{t,\ell}$ (dashed) and observed session top-set e1RMs across \texttt{S\_01}--\texttt{S\_21}. Red crosses denote pain or MNAR pain-omission events. Notice how true Squat and Deadlift neuromuscular capacity remains preserved near $265\text{ kg}$ and $329\text{ kg}$ in Week 5 while acute axial fatigue masks realized expression.}
+\label{fig:filtered_states}
+\end{figure}
+
+\section{Quantitative Double-Category Falsification Gates (\texttt{H1--H3})}
+\label{sec:hypotheses}
+
+To verify that multi-scale coarse-graining from sessions to weeks behaves coherently and to quantify what information a weekly plan must retain, we evaluate three falsifiable structural hypotheses (\cref{app:proofs} gives full derivations).
+
+\begin{theorem}[Second-Order Fisher--Rao Curvature Lower Bound --- Hypothesis \textbf{H2}]
+\label{thm:h2_bound}
+Let $X_w = (K, F, A_{\mathrm{ax}})^\top$ have intra-week micro-distribution mean $\bar{X}_w = (\bar{K}, \bar{F}, \bar{A}_{\mathrm{ax}})^\top$ and diagonal covariance $\Sigma_w^{(\ind)} = \mathrm{diag}(\mathrm{Var}_K, \mathrm{Var}_F, \mathrm{Var}_A) \succ 0$, and let the weekly transition drift be $\mu(X) = (r_K K + g_K \ln(1 + A_{\mathrm{ax}}), \; r_F F + g_F A_{\mathrm{ax}} + c_{\mathrm{ax}} A_{\mathrm{ax}}^2 + c_{\mathrm{int}} F A_{\mathrm{ax}})^\top$ with conditional Gaussian noise $\Sigma_{w+1\mid w} = \mathrm{diag}(\sigma_K^2, \sigma_F^2) \succ 0$. Under mean-only coarse-graining $\phi_{ww}^{\mathrm{mean}}(X_w) = \bar{X}_w$, the cross-level vertical square 2-cell defect $\mathcal{F}_{\mathrm{square}}^{(w,w+1)} = \E_{X_w}[\DKL(\mathcal{N}(\mu(X_w), \Sigma_{w+1\mid w}) \Vert \mathcal{N}(\mu(\bar{X}_w), \Sigma_{w+1\mid w}))]$ satisfies
+\begin{align}
+\label{eq:h2_exact}
+  \mathcal{F}_{\mathrm{square}}^{(w,w+1)} \ge \mathcal{B}_{\mathrm{FR}}^{(w,w+1)} &= \underbrace{\frac{r_K^2 \mathrm{Var}_K}{2\sigma_K^2} + \frac{g_K^2 \mathrm{Var}_A}{2\sigma_K^2(\bar{A}_{\mathrm{ax}}+1)^2} + \frac{(r_F + c_{\mathrm{int}}\bar{A}_{\mathrm{ax}})^2\mathrm{Var}_F}{2\sigma_F^2} + \frac{(g_F + 2c_{\mathrm{ax}}\bar{A}_{\mathrm{ax}} + c_{\mathrm{int}}\bar{F})^2\mathrm{Var}_A}{2\sigma_F^2}}_{\mathrm{First\text{-}Order\ Jacobian\ Variance\ Propagation}\;\frac{1}{2}\Tr(\Sigma_{w+1\mid w}^{-1} J_\mu \Sigma_w^{(\ind)} J_\mu^\top)} \nonumber\\
+  &\quad + \underbrace{\frac{g_K^2\,\mathrm{Var}_A^2}{8\sigma_K^2(\bar{A}_{\mathrm{ax}}+1)^4} + \frac{c_{\mathrm{ax}}^2\,\mathrm{Var}_A^2}{2\sigma_F^2}}_{\mathclap{\mathrm{Second\text{-}Order\ Jensen/Hessian\ Curvature\ Floor}\;\frac{1}{8}\|\Tr(\nabla^2\mu\,\Sigma_w^{(\ind)})\|_{\Sigma_{w+1\mid w}^{-1}}^2}}\;.
+\end{align}
+\end{theorem}
+
+\cref{eq:h2_exact} proves a domain-critical result: whenever intra-week axial load variance $\mathrm{Var}_A > 0$ (concentrating spinal shear into acute session spikes rather than distributing stimulus smoothly across variations), concave adaptation loses expected gain while convex fatigue accumulates super-linearly, creating a strictly positive $\mathcal{O}(\mathrm{Var}_A^2)$ coarse-graining defect. Complementarily, \textbf{H1} tests metric sub-additivity across two-week pasted squares ($\sqrt{\mathcal{F}_{\text{square}}^{(w,w+2)}} \le \sqrt{\mathcal{F}_{\text{square}}^{(w,w+1)}} + \sqrt{\mathcal{F}_{\text{square}}^{(w+1,w+2)}}$), and \textbf{H3} compares the off-diagonal profunctor conditional mutual information defect $\mathcal{F}_{\text{profunctor}}^{(w,w+1)} = I(X_w^{(\ind)}; X_{w+1}^{(\pop)} \mid \phi_{ww}(X_w^{(\ind)}))$ between a naive state-only weekly summary $\phi_{ww}^{\text{naive}}$ and an axial-variance-augmented summary $\phi_{ww}^{\text{aug}}$ retaining $(\bar{A}_{\text{ax}}, \mathrm{Var}_w(A_{\text{ax}}))$. \cref{tab:hypotheses} confirms that all $11/11$ empirical inequalities pass, with $\mathcal{F}_{\text{square}}$ peaking in \texttt{W4->W5} ($2.1775$) precisely during Week 4's axial overload spike.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical Verification of Double-Category Hypotheses \textbf{H1}, \textbf{H2}, and \textbf{H3} at $\hat{\Theta}$.}
+\label{tab:hypotheses}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Hypothesis} & \textbf{Transition Block} & \textbf{LHS Value} & \textbf{RHS Bound} & \textbf{Signed Margin} & \textbf{Gate} \\
+\midrule
+\textbf{H1} (Double-Category Pasting Law: $\text{LHS} \le \text{RHS}$) & \texttt{W1->W3\_via\_W2} & $0.8555$ & $1.8267$ & $+0.9712$ & \texttt{PASS} \\
+\textbf{H1} (Double-Category Pasting Law) & \texttt{W2->W4\_via\_W3} & $1.0412$ & $2.0779$ & $+1.0366$ & \texttt{PASS} \\
+\textbf{H1} (Double-Category Pasting Law) & \texttt{W3->W5\_via\_W4} & $1.5477$ & $2.6951$ & $+1.1474$ & \texttt{PASS} \\
+\midrule
+\textbf{H2} (Fisher--Rao Curvature Floor: $\text{LHS} \ge \text{RHS}$) & \texttt{W1->W2} & $0.9377$ & $0.9347$ & $+0.0030$ & \texttt{PASS} \\
+\textbf{H2} (Fisher--Rao Curvature Floor) & \texttt{W2->W3} & $0.7369$ & $0.7354$ & $+0.0014$ & \texttt{PASS} \\
+\textbf{H2} (Fisher--Rao Curvature Floor) & \texttt{W3->W4} & $1.4871$ & $1.4808$ & $+0.0063$ & \texttt{PASS} \\
+\textbf{H2} (Fisher--Rao Curvature Floor --- Peak Axial Spike) & \texttt{W4->W5} & $2.1775$ & $2.1660$ & $+0.0115$ & \texttt{PASS} \\
+\midrule
+\textbf{H3} (Profunctor Sufficiency: $\mathcal{F}_{\text{prof}}(\phi^{\text{aug}}) < \mathcal{F}_{\text{prof}}(\phi^{\text{naive}})$) & \texttt{W1->W2} & $0.00022$ & $0.3504$ & $+0.3501$ ($-99.94\%$) & \texttt{PASS} \\
+\textbf{H3} (Profunctor Sufficiency) & \texttt{W2->W3} & $0.00015$ & $0.1891$ & $+0.1889$ ($-99.92\%$) & \texttt{PASS} \\
+\textbf{H3} (Profunctor Sufficiency) & \texttt{W3->W4} & $0.00033$ & $0.5321$ & $+0.5318$ ($-99.94\%$) & \texttt{PASS} \\
+\textbf{H3} (Profunctor Sufficiency) & \texttt{W4->W5} & $0.00050$ & $0.7360$ & $+0.7355$ ($-99.93\%$) & \texttt{PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Causal Identification (\texorpdfstring{$\doop$}{do}-Calculus) and Counterfactual Policy Ranking}
+\label{sec:causal}
+
+In observational athletic logs, past prescriptions $A_{t-1}$ generate latent fatigue $F_t$, which drives pre-session symptoms $R_t$ that govern current auto-regulated prescriptions $A_t$ ($A_{t-1} \to \mathcal{Z}_t \to R_t \to A_t \to \mathcal{Z}_{t+1}$) while $\mathcal{Z}_t$ simultaneously affects $Y_t$. Under sequential exchangeability given filtered state history and positivity within an empirical Kullback--Leibler trust region $\bar{D}_{\mathrm{KL}}(\pi \Vert \pi_{\text{obs}}) \le \delta_{\text{trust}} = 0.50\text{ nats}$, the interventional trajectory distribution under candidate coaching policy $\doop(A_{1:T} = \pi)$ is identified by Robins' sequential $g$-computation formula \citep{robins1986new,pearl2009causality,hernan2020causal}:
+\begin{align}
+\label{eq:g_formula}
+  p\!\left(\mathcal{Z}_{1:T+1}, Y_{1:T}, P_{1:T}, O_{1:T} \;\middle|\; \doop(A_{1:T}=\pi), \hat{\Theta}\right) &= p(\mathcal{Z}_1 \mid \hat{\Theta})\prod_{t=1}^{T} p(R_t \mid \mathcal{Z}_t)\,\pi_t(A_t \mid R_t) \nonumber\\
+  &\quad \times p(Y_t, P_t, O_t \mid \mathcal{Z}_t, A_t)\,f_{t\to t+1}^{(\ind)}(\mathcal{Z}_{t+1} \mid \mathcal{Z}_t, A_t).
+\end{align}
+
+To prevent conflating chronic under-training (carrying low acute fatigue on day 31) with genuine strength adaptation, every policy undergoes an identical standardized 7-day post-block passive competition taper ($\Delta\tau_{\text{taper}} = 7\text{ d}, A_{\text{taper}} = 0$) before scoring risk-adjusted utility $\mathcal{J}(\pi) = \E[\sum_\ell \Delta Y_{\text{peaked},\ell}^{\text{comp}} - \lambda_{\text{pain}}\sum_{t,\ell}(P_{t,\ell} + 2 O_{t,\ell})]$ ($\lambda_{\text{pain}} = 5.0$, $3{,}000$ Monte Carlo trajectories). \cref{tab:counterfactual_policies} and \cref{fig:policy_frontier} compare six counterfactual regimes:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item \texttt{P0\_factual\_observed}: Actual 21-session prescriptions recorded in \texttt{powerlifting.sqlite}.
+  \item \texttt{P1\_linear\_axial\_overload}: Unchecked $+7\%$/wk axial barbell escalation ($\xi \ge 0.85$; out-of-trust negative control).
+  \item \texttt{P2\_axial\_sparing\_variation\_swap}: Preserves $100\%$ of \texttt{P0}'s lower-body stimulus while keeping Wednesday \texttt{sumo\_deadlift} submaximal (removing $W_4$'s $250\text{ kg}$ single) and retaining hip-belted \texttt{belt\_squat} ($\xi=0.05$) instead of $100\text{ kg}$ \texttt{bulgarian\_split\_squat} ($\xi=0.65$) on Friday.
+  \item \texttt{P3b\_concentrated\_comp\_bench}: Concentrates weekly Bench volume into $2$ high-RPE competition-only sessions instead of \texttt{P0}'s $4\times$/wk submaximal variation distribution (\texttt{Comp} + \texttt{Medium Grip} + \texttt{2ct Pause} + \texttt{Larsen}).
+  \item \texttt{P4\_closed\_loop\_trust\_optimal}: Combines \texttt{P2}'s axial-sparing lower-body allocation and \texttt{P0}'s $4\times$/wk submaximal Bench structure with closed-loop readiness gating whenever joint Squat+Deadlift fatigue exceeds $0.95$.
+  \item \texttt{P5\_chronic\_40pct\_deload}: Uniform $-40\%$ volume reduction across all sessions (under-training control).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Sequential $g$-Computation Counterfactual Policy Evaluation ($3{,}000$ Rollouts, Standardized 7-Day Taper).}
+\label{tab:counterfactual_policies}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrcr@{}}
+\toprule
+\textbf{Policy Regime} & \textbf{SQ $\Delta$kg} & \textbf{BP $\Delta$kg} & \textbf{DL $\Delta$kg} & \textbf{Peaked $\Delta$kg} & \textbf{Untap.\ $\Delta$kg} & \textbf{Cap.\ $\Delta K$} & $\E[\text{Pain}]$ & $\E[\text{Omit}]$ & $\bar{D}_{\mathrm{KL}} \le 0.5$ & \textbf{Utility $\mathcal{J}$} \\
+\midrule
+\texttt{P4\_closed\_loop\_trust\_optimal} & $+21.27$ & $+13.96$ & $+6.68$ & $\mathbf{+41.92}$ & $\mathbf{+45.25}$ & $+55.67$ & $6.85$ & $1.87$ & $0.111$ (\checkmark) & $\mathbf{-11.06}$ \\
+\texttt{P5\_chronic\_40pct\_deload} & $+14.14$ & $+10.33$ & $+4.18$ & $+28.65$ & $+43.86$ & $+29.74$ & $5.54$ & $1.52$ & $0.091$ (\checkmark) & $-14.22$ \\
+\texttt{P2\_axial\_sparing\_variation\_swap} & $+20.55$ & $+14.04$ & $+5.70$ & $+40.30$ & $+39.33$ & $\mathbf{+56.19}$ & $7.48$ & $2.04$ & $0.040$ (\checkmark) & $-17.51$ \\
+\texttt{P0\_factual\_observed} & $+19.25$ & $+13.93$ & $+4.54$ & $+37.73$ & $+32.58$ & $+55.33$ & $7.70$ & $2.11$ & $0.000$ (\checkmark) & $-21.84$ \\
+\texttt{P3b\_concentrated\_comp\_bench} & $+19.25$ & $+9.78$ & $+4.54$ & $+33.57$ & $+27.96$ & $+49.90$ & $7.85$ & $2.13$ & $0.150$ (\checkmark) & $-27.03$ \\
+\texttt{P1\_linear\_axial\_overload} & $-43.73$ & $+12.96$ & $-57.69$ & $-88.45$ & $-429.31$ & $+96.94$ & $23.00$ & $15.52$ & $0.766$ ($\times$) & $-358.64$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/counterfactual_recommendation_frontier.png}
+\caption{Causal counterfactual policy frontier inside the positivity trust region ($\bar{D}_{\mathrm{KL}} \le 0.50\text{ nats}$). Bubble area reflects underlying neuromuscular capacity gain $\Delta K$; dotted crosshairs mark factual baseline \texttt{P0}.}
+\label{fig:policy_frontier}
+\end{figure}
+
+Three causal findings emerge from \cref{tab:counterfactual_policies} and remain invariant across a four-order-of-magnitude sweep of commutation stiffness $\lambda_{\text{comm}} \in \{0.01, 0.1, 1.0, 10.0, 100.0\}$ (where \texttt{P4} ranks first at every $\lambda_{\text{comm}}$ with $\kappa(\mathbf{G}_{\text{Fisher}}) \in [41.87, 118.87]$): (i) \texttt{P4} improves peaked virtual total by $+4.19\text{ kg}$ ($+12.66\text{ kg}$ untapered) over \texttt{P0} while lowering pain and omission hazard; (ii) concentrating Bench volume into $2\times$/wk high-RPE competition sessions (\texttt{P3b}) loses $-4.16\text{ kg}$ peaked Bench e1RM relative to $4\times$/wk submaximal variation distribution due to concave single-session log-dose saturation; and (iii) chronic $-40\%$ deloading (\texttt{P5}) sacrifices $-46.6\%$ of neuromuscular capacity ($\Delta K = +29.74$ vs.\ $+55.67\text{ kg}$), losing $-13.27\text{ kg}$ post-taper total.
+
+\section{Receding-Horizon Weekly Plan Inference and Top-Down Barbell Decoding}
+\label{sec:mpc}
+
+\subsection{Control-as-Inference Expected Free Energy and Exact KKT Projection}
+To synthesize optimal weekly training plans from any initial state belief $b_{w,0}(\mathcal{Z}_{w,0})$ (assimilated with Monday pre-week readiness $R_{w,\text{pre}}$ via 2D Gauss--Hermite Bayes updating), we formulate weekly planning as variational Control-as-Inference \citep{toussaint2009robot,levine2018reinforcement,friston2015active} over the 9 empirically active day--layer slots $\mathcal{S}_{\text{active}}$ of the 5-day microcycle (\texttt{Mon: SQ+BP}, \texttt{Tue: BP+DL\_pull}, \texttt{Wed: DL+SQ}, \texttt{Thu: BP}, \texttt{Fri: DL+SQ}, inter-day intervals $\Delta\tau = (1,1,1,1,3)\text{ d}$). Let $\mathbf{u}_w = (\mathbf{D}_w^{\text{eff}}, \boldsymbol{\xi}_w^{\text{axial}}) \in \R^{18}$ denote the continuous slot control vector with empirical habit prior $\mathcal{N}(\mathbf{u}_{\text{hab}}, \mathrm{diag}(\boldsymbol{\sigma}_{\text{hab}}^2))$. Because $\tau_F = 6.11\text{ d} < \tau_K = 33.71\text{ d}$, optimizing a greedy 1-week untapered objective ($H=1$, no post-horizon taper) induces acute deloading to shed fast fatigue. Minimizing the $H$-week receding-horizon Expected Causal Free Energy $\mathcal{G}_H(\mathbf{u}_w)$ ($H=3$ weeks + 7-day evaluation taper):
+\begin{equation}
+\label{eq:efe_mpc}
+  \min_{\mathbf{u}_w \in [\mathbf{u}_{\min}, \mathbf{u}_{\max}]} \mathcal{G}_H(\mathbf{u}_w) = -\E_{p(\cdot \mid b_{w,0}^+, \doop(\mathbf{u}_w), \hat{\Theta})}\!\left[\sum_\ell \Delta Y_{w+H,\ell}^{\text{peaked}} - \lambda_{\text{pain}}\sum_{h,d,\ell}(p_{\text{pain}} + 2p_{\text{omit}})\right] + \tau_{\text{KL}}\DKL(\mathbf{u}_w \Vert \mathbf{u}_{\text{hab}})
+\end{equation}
+subject to $\DKL(\mathbf{u}_w \Vert \mathbf{u}_{\text{hab}}) = \frac{1}{36}\|(\mathbf{u}_w - \mathbf{u}_{\text{hab}}) \oslash \boldsymbol{\sigma}_{\text{hab}}\|_2^2 \le \delta_{\text{trust}} = 0.50\text{ nats}$ balances capacity accumulation against multi-week hazard. In whitened coordinates $\mathbf{z} = (\mathbf{u}_w - \mathbf{u}_{\text{hab}}) \oslash \boldsymbol{\sigma}_{\text{hab}}$, the feasible set is $\mathcal{F}_z = [\mathbf{z}_{\min}, \mathbf{z}_{\max}] \cap \mathbb{B}_2(\mathbf{0}, \sqrt{36\,\delta_{\text{trust}}})$ with $\mathbf{z}_{\min} \le \mathbf{0} \le \mathbf{z}_{\max}$. \cref{alg:mpc_planner} combines Cross-Entropy warm-starting, damped Natural Policy Gradient steps, and exact scalar bisection orthogonal projection onto $\mathcal{F}_z$ (\cref{app:proofs}), achieving projected KKT stationarity $\|\Pi_{\mathcal{F}_z}(\mathbf{z}^* - \alpha\nabla_{\mathbf{z}}\mathcal{G}_H(\mathbf{z}^*)) - \mathbf{z}^*\|_2/\alpha \le 2.85 \times 10^{-4}$ and control Fisher conditioning $\kappa(\mathbf{G}_{\mathcal{U}}) \in [18.92, 19.39]$.
+
+\begin{algorithm}[htbp]
+\caption{Receding-Horizon Weekly Plan Inference and Top-Down Barbell Decoder ($\psi_{ww}^{(\pop\to\ind)}$)}
+\label{alg:mpc_planner}
+\begin{algorithmic}[1]
+\Require Prior week belief $b_{w,0}$, pre-week readiness $R_{w,\text{pre}}$, calibrated $\hat{\Theta}$, horizon $H=3$, trust radius $R = \sqrt{36\,\delta_{\text{trust}}}$
+\Ensure Optimal slot vector $\mathbf{u}_w^*$, discrete \texttt{Mon--Fri} barbell prescriptions $\Pi_w^*$, round-trip error $\mathcal{D}_{\text{lens}}(\mathbf{u}_w^*)$
+\State $b_{w,0}^+ \gets \textsc{AssimilateReadinessGH}(b_{w,0}, R_{w,\text{pre}}, \hat{\Theta}, Q=21)$
+\State $\mathbf{u}^{(0)} \gets \textsc{CEMTrustRegionSearch}(\mathcal{G}_H, b_{w,0}^+, M=300, I_{\text{CEM}}=3)$
+\For{$k = 0, \dots, K_{\max}-1$}
+  \State Assemble control gradient $\nabla_{\mathbf{u}}\mathcal{G}_H(\mathbf{u}^{(k)})$ and control Fisher matrix $\mathbf{G}_{\mathcal{U}}(\mathbf{u}^{(k)}) = J_{\text{traj}}^\top W J_{\text{traj}} + \frac{\tau_{\text{KL}}}{18}\Sigma_{\text{hab}}^{-1}$
+  \State Update $\mathbf{u}^{(k+1)}$ via line-searched Riemannian step projected onto $\mathcal{F}_z$ by exact bisection $\mathbf{z}(\lambda) = \mathrm{clamp}(\mathbf{z}_0/(1+\lambda), \mathbf{z}_{\min}, \mathbf{z}_{\max})$
+  \If{$\|\Pi_{\mathcal{F}_z}(\mathbf{z}^{(k+1)} - \alpha\nabla_{\mathbf{z}}\mathcal{G}_H) - \mathbf{z}^{(k+1)}\|_2/\alpha < 10^{-5}$} \textbf{break} \EndIf
+\EndFor
+\State Decode $\Pi_w^* \gets \psi_{ww}^{(\pop\to\ind)}(\mathbf{u}_w^*, b_{w,0}^+)$ via $2.5\text{ kg}$-rounded inverse Epley--RPE (\cref{eq:epley_rpe}) and audit $\mathrm{RMSE}(\phi_{ww}(\Pi_w^*), \mathbf{u}_w^*)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Horizon Audit, Rolling Non-Anticipative Backtest, and Prospective Week-6 Synthesis}
+\cref{tab:mpc_results} (top) confirms empirically that $H=1$ untapered optimization collapses weekly stimulus to $3.6896$ ($\Delta K = +0.92\text{ kg}$), whereas $H=3$ receding-horizon control allocates $5.4871$ ($\Delta K = +9.45\text{ kg}$, $\text{KKT} = 1.55\times 10^{-5}$). In a strictly non-anticipative rolling backtest across Weeks 1--5 (\cref{tab:mpc_results} bottom and \cref{fig:mpc_plots}a)---where each week's plan $\Pi_w^*$ is inferred using \emph{only} pre-week-$w$ state beliefs---the planner cuts Week 4's quadratic axial spike index by $-84.1\%$ ($1.2784 \to 0.2039$), avoids Week 5's $-10.91\text{ kg}$ crash, and finishes Week 5 at $743.05\text{ kg}$ peaked virtual total ($+6.43\text{ kg}$ over factual $736.62\text{ kg}$). Decoding prospective Week 6 across three readiness regimes (\cref{fig:mpc_plots}b; \cref{app:week6}) achieves round-trip dose reconstruction $\mathrm{RMSE} \in [0.0397, 0.0458] < 0.08$, automatically shifting arched \texttt{competition\_bench\_press} ($140\text{ kg}$) to unarched \texttt{feet\_up\_bench\_press} ($115\text{ kg}$) under lumbar stiffness (Regime B) and inserting \texttt{lu\_raise} primers + \texttt{medium\_grip\_bench\_press} ($110\text{ kg}$) while maintaining full Squat/Deadlift loads under isolated shoulder soreness (Regime C).
+
+\begin{table}[htbp]
+\centering
+\caption{Horizon Sensitivity Audit (Top) and Non-Anticipative Rolling Backtest \texttt{W1*..W5*} vs.\ Factual \texttt{W1..W5} (Bottom).}
+\label{tab:mpc_results}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Horizon Configuration} & $H$ & \textbf{Taper} & \textbf{Weekly Dose} & \textbf{W1 $\Delta K$ (kg)} & \textbf{Horizon $\Delta$kg} & \textbf{W6 Pain} & $\bar{D}_{\mathrm{KL}}$ & \textbf{KKT Norm} & $\kappa(\mathbf{G}_{\mathcal{U}})$ \\
+\midrule
+\texttt{H1\_greedy\_untapered} & $1$ & $0$ & $3.6896$ & $+0.92$ & $-0.78$ & $1.066$ & $0.5000$ & $3.38\times 10^{-3}$ & $18.92$ \\
+\texttt{H1\_tapered} & $1$ & $1$ & $5.4863$ & $+8.80$ & $+2.94$ & $1.137$ & $0.5000$ & $4.84\times 10^{-5}$ & $19.02$ \\
+\texttt{H2\_receding\_tapered} & $2$ & $1$ & $5.6879$ & $+10.07$ & $+2.89$ & $1.146$ & $0.4946$ & $6.03\times 10^{-5}$ & $19.20$ \\
+\texttt{H3\_receding\_tapered} & $3$ & $1$ & $\mathbf{5.4871}$ & $\mathbf{+9.45}$ & $\mathbf{+4.28}$ & $1.138$ & $\mathbf{0.4053}$ & $\mathbf{1.55\times 10^{-5}}$ & $19.24$ \\
+\texttt{H4\_receding\_tapered} & $4$ & $1$ & $5.1626$ & $+8.13$ & $+5.74$ & $1.125$ & $0.3128$ & $5.30\times 10^{-5}$ & $19.19$ \\
+\midrule
+\textbf{Rolling Week} & \textbf{Fact.\ Dose} & \textbf{MPC Dose} & \textbf{Fact.\ $\sum(A^{\text{ax}})^2$} & \textbf{MPC $\sum(A^{\text{ax}})^2$} & \textbf{Fact.\ Pain} & \textbf{MPC Pain} & \textbf{Fact.\ Total} & \textbf{MPC Total} & $\Delta$ \textbf{Total} \\
+\midrule
+Week 1 & $3.7027$ & $5.3479$ & $0.7077$ & $0.2260$ & $1.2569$ & $1.3838$ & $708.01$ & $707.57$ & $-0.45$ \\
+Week 2 & $4.8523$ & $5.3681$ & $0.5768$ & $0.2107$ & $1.3196$ & $1.3549$ & $726.73$ & $719.21$ & $-7.52$ \\
+Week 3 & $5.4821$ & $5.3729$ & $0.9886$ & $0.2056$ & $1.3654$ & $1.3550$ & $735.62$ & $728.80$ & $-6.82$ \\
+Week 4 (Axial Spike) & $5.8759$ & $5.3739$ & $\mathbf{1.2784}$ & $\mathbf{0.2039}$ & $\mathbf{1.6233}$ & $\mathbf{1.3568}$ & $747.53$ & $736.65$ & $-10.88$ \\
+Week 5 (Outcome) & $2.9732$ & $5.3740$ & $0.2916$ & $0.2033$ & $1.2166$ & $1.3578$ & $\mathbf{736.62}$ & $\mathbf{743.05}$ & $\mathbf{+6.43}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/rolling_mpc_vs_factual_w1_w5.png}
+  \caption{Non-anticipative rolling MPC vs.\ factual Weeks 1--5.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.50\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/weekly_plan_w6_regime_prescriptions.png}
+  \caption{Decoded Week-6 barbell plans across Regimes A, B, and C.}
+\end{subfigure}
+\caption{Receding-horizon weekly plan inference ($H=3$) in retrospective rolling validation (left) and prospective Week-6 readiness adaptation (right).}
+\label{fig:mpc_plots}
+\end{figure}
+
+\section{Scale-Invariant Nomothetic RPE Blueprint and Disturbance-Rejection Analysis}
+\label{sec:rpe}
+
+\subsection{Analytical Scale-Invariance and Stochastic Disturbance Rejection}
+While \cref{alg:mpc_planner} generates exact kilogram prescriptions for an athlete of known baseline capacity, fixed kilogram tables neither generalize across athletes of differing strength levels ($\alpha = \pop$) nor adapt intra-session when daily biological readiness fluctuates \citep{tuchscherer2008reactive,zourdos2016novel,helms2018rpe}. We lift weekly planning into a completely weight-free representation over functional movement archetypes, four axial-shear tiers (\texttt{Tier 1}: $\xi \in [0.85,1.00]$; \texttt{Tier 2}: $[0.20,0.45]$; \texttt{Tier 3}: $[0.05,0.12]$; \texttt{Tier 4}: $[0.00,0.05]$), target RPE caps $E^*$, and percentage load-drop backoffs $\delta_{\text{drop}} \in [0, 0.15]$.
+
+\begin{theorem}[Analytical Scale-Invariance of Epley--RPE Prescriptions]
+\label{thm:scale_invariance}
+Let an athlete of arbitrary strength scale $\kappa > 0$ have baseline anchor capacity $K_{1,\ell}(\kappa) = \kappa K_{1,\ell}^{(0)}$, homologous adaptation and masking scales $g_{K,\ell}(\kappa) = \kappa g_{K,\ell}^{(0)}$, $\beta_\ell(\kappa) = \kappa \beta_\ell^{(0)}$, $\sigma_K(\kappa) = \kappa \sigma_K^{(0)}$, and day-$d$ available movement strength $Y_{d,a}^{\mathrm{avail}}(\kappa) = \gamma_{\mathrm{mv}}(a)(K_{d,\ell}(\kappa) - \beta_\ell(\kappa)F_{d,\ell})$. Under any zero-weight RPE and percentage-backoff prescription $\pi_{\mathrm{RPE}} = (a, S_{\mathrm{top}}, R_{\mathrm{top}}, E_{\mathrm{top}}, S_{\mathrm{bo}}, R_{\mathrm{bo}}, \delta_{\mathrm{drop}})$, the selected loads $W_{\mathrm{top}}(\kappa) = \iota(R_{\mathrm{top}}, E_{\mathrm{top}}) Y_{d,a}^{\mathrm{avail}}(\kappa)$ and $W_{\mathrm{bo}}(\kappa) = (1 - \delta_{\mathrm{drop}}) W_{\mathrm{top}}(\kappa)$ with $\iota(R,E) = \frac{30}{40 + R - E}$ induce normalized stimulus dose
+\begin{equation}
+\label{eq:scale_free_dose}
+  d_{\mathrm{set}}(a, R, E; \tilde{r}_{d,\ell}) = \frac{w_{\mathrm{role}}(a)\,\gamma_{\mathrm{mv}}(a)\,\tilde{r}_{d,\ell}}{20.0}\,R\,\iota(R,E)\Big(0.55 + 0.45\,\sigma(E - 7.0)\Big), \qquad \tilde{r}_{d,\ell} = \frac{K_{d,\ell}(\kappa) - \beta_\ell(\kappa)F_{d,\ell}}{K_{1,\ell}(\kappa)},
+\end{equation}
+satisfying $\frac{\partial d_{\mathrm{set}}}{\partial \kappa} \equiv 0$. By induction over $t = 1,\dots,T$, fatigue distributions $F_{t,\ell}$, pain/omission probabilities $\Prob(P_{t,\ell}=1), \Prob(O_{t,\ell}=1)$, and relative percentage strength gains $\Delta Y_{T+1,\ell}^{\mathrm{peaked}}(\kappa)/K_{1,\ell}(\kappa)$ are strictly invariant to $\kappa$.
+\end{theorem}
+
+\begin{proposition}[Disturbance-Rejection Advantage over Open-Loop Fixed-Kilogram Plans]
+\label[proposition]{prop:jensen_rpe}
+Suppose daily available strength fluctuates via $Y_{d,\ell}^{\mathrm{true}} = \hat{Y}_{d,\ell}\exp(\zeta_{d,\ell} - \frac{1}{2}\sigma_{\mathrm{day}}^2)$ with $\zeta_{d,\ell} \sim \mathcal{N}(0, \sigma_{\mathrm{day}}^2)$. An open-loop fixed-weight prescription $W_{\mathrm{fixed}} = \iota(R, E^*)\hat{Y}_{d,\ell}$ induces random relative intensity $\tilde{\iota}_{\mathrm{kg}} = \iota(R, E^*)\exp(-\zeta_{d,\ell} + \frac{1}{2}\sigma_{\mathrm{day}}^2)$ with $\E[\tilde{\iota}_{\mathrm{kg}}] = \iota(R, E^*)e^{\sigma_{\mathrm{day}}^2} > \iota(R, E^*)$ and $\mathrm{Var}(\tilde{\iota}_{\mathrm{kg}}/\iota) = e^{2\sigma_{\mathrm{day}}^2}(e^{\sigma_{\mathrm{day}}^2} - 1) = \sigma_{\mathrm{day}}^2 + \mathcal{O}(\sigma_{\mathrm{day}}^4)$. Under an RPE prescription with human gauging noise $\eta_{\mathrm{RPE}} \sim \mathcal{N}(0, \sigma_{\mathrm{RPE}}^2)$, $\mathrm{Var}(\tilde{\iota}_{\mathrm{RPE}}/\iota) = \left(\frac{\iota(R,E^*)\,\sigma_{\mathrm{RPE}}}{30}\right)^2 + \mathcal{O}(\sigma_{\mathrm{RPE}}^4)$, strictly reducing intensity variance and convex grinding/axial-fatigue risk whenever $\sigma_{\mathrm{day}} > \frac{\iota(R,E^*)\,\sigma_{\mathrm{RPE}}}{30}$ (e.g., $\sigma_{\mathrm{day}} > 0.93\%$ at $\iota = 0.80, \sigma_{\mathrm{RPE}} = 0.35$).
+\end{proposition}
+
+\subsection{Universal Zero-Weight RPE Template, Auto-Regulation Rules, and Volatility Benchmark}
+Solving the ergodic stationary control problem ($\text{KKT} = 1.32\times 10^{-5}$) and projecting onto dimensionless RPE archetypes yields the zero-weight 5-day blueprint in \cref{tab:general_rpe_template} (\cref{fig:rpe_plots}a, round-trip dose $\mathrm{RMSE} = 0.0306 < 0.06$), paired with five state-contingent readiness rules derived from a $5\times 5$ readiness grid sweep (\cref{tab:autoreg_rules}): Green ($\ge 5.5/10$: base template), Amber Axial ($4.2\text{--}5.4/10$: $-0.5$ RPE cap, $-14\%$ drop, $-1$ backoff set), Red Axial ($<4.2/10$ or lumbar pain: $1\times 5 \text{ @ } 6.0$ cap, swap arched Bench and Squat backoffs to \texttt{Tier 3} hip-belted/unarched), Red Upper ($<4.5/10$ or shoulder pain: \texttt{Tier 4} \texttt{Lu Raise} primer + \texttt{Medium-Grip/Larsen @ 6.0} while Squat/Deadlift continue normal progression), and intra-session $+1.0$ RPE drift auto-stop.
+
+\begin{table}[htbp]
+\centering
+\caption{Extracted Universal Zero-Weight 5-Day Functional Archetype RPE and Percentage-Backoff Template.}
+\label{tab:general_rpe_template}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllllr@{}}
+\toprule
+\textbf{Day} & \textbf{Layer} & \textbf{Functional Movement Archetype} & \textbf{Axial Tier ($\xi$)} & \textbf{Top Set} & \textbf{Working / Backoff Scheme} & \textbf{$\%$ Daily e1RM} \\
+\midrule
+Mon & \texttt{squat} & Primary Comp.\ Squat (Top Exposure) & Tier 1 ($1.00$) & \texttt{1x5 @ RPE 7.0} & Transition to Tier-3 volume below & $78.9\%$ \\
+Mon & \texttt{squat} & Hip-Belted / Unloaded Squat Volume & Tier 3 ($0.05$) & None & \texttt{4x10 @ RPE 7.0} & $69.8\%$ \\
+Mon & \texttt{bench} & Primary Competition Bench Press & Tier 2 ($0.25$) & \texttt{1x5 @ RPE 7.5} & \texttt{2x5 @ -12\% drop (RPE <= 6.0)} & $80.0\% / 70.4\%$ \\
+Mon & \texttt{bench} & Triceps / Lockout Press Variation & Tier 2 ($0.20$) & None & \texttt{3x8 @ RPE 6.5} & $72.3\%$ \\
+Tue & \texttt{bench} & Submaximal Grip-Modified Press & Tier 2 ($0.20$) & None & \texttt{3x5 @ RPE 6.5} & $77.9\%$ \\
+Tue & \texttt{bench} & Leg-Drive-Free Larsen / Feet-Up Press & Tier 3 ($0.08$) & None & \texttt{1x8 @ RPE 7.0} & $73.2\%$ \\
+Tue & \texttt{bench} & Vertical Pull Antagonist & Tier 3 ($0.05$) & None & \texttt{3x8--10 @ RPE 8.0} & $71.4\%$ \\
+Tue & \texttt{deadlift} & Supported Horizontal Upper-Back Row & Tier 3 ($0.10$) & None & \texttt{4x10--12 @ RPE 8.5} & $72.3\%$ \\
+Wed & \texttt{deadlift} & Axial-Unloaded Posterior Chain Hinge & Tier 2 ($0.45$) & None & \texttt{5x12 @ RPE 8.0} & $68.2\%$ \\
+Wed & \texttt{squat} & Back-Supported Machine Squat Pattern & Tier 2 ($0.40$) & None & \texttt{6x10 @ RPE 7.0} & $69.8\%$ \\
+Wed & \texttt{squat} & Zero-Axial Quad Isolation (Uni + Bi) & Tier 4 ($0.00$) & None & \texttt{3x10/leg @ 8.0 + 3x10--12 @ 9.5} & $71.4\text{--}72.3\%$ \\
+Thu & \texttt{bench} & Extended-Pause Specificity Bench & Tier 2 ($0.20$) & None & \texttt{2x4 @ RPE 7.0} & $81.1\%$ \\
+Thu & \texttt{bench} & Incline Press + Lat \& Medial Delt & Tier 3 ($0.08$) & None & \texttt{3x10 @ 8.0 + 2x10 @ 8.5 + 3x11 @ 9.0} & $71.4\%$ \\
+Fri & \texttt{deadlift} & Primary Competition Deadlift & Tier 1 ($1.00$) & \texttt{1x5 @ 6.5--7.0} & \texttt{3x5 @ -10\% drop (RPE <= 6.0)} & $77.9\% / 70.1\%$ \\
+Fri & \texttt{deadlift} & Zero-Axial Distal Hamstring Curl & Tier 4 ($0.05$) & None & \texttt{3x10--12 @ RPE 8.5--9.0} & $69.0\%$ \\
+Fri & \texttt{squat} & Hip-Belted Squat (Post-Deadlift Slot) & Tier 3 ($0.05$) & None & \texttt{5x10--12 @ RPE 7.0} & $68.2\%$ \\
+Fri & \texttt{squat} & Zero-Axial Bilateral Quad Finisher & Tier 4 ($0.00$) & None & \texttt{3x12 @ RPE 9.0} & $69.8\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{State-Contingent Readiness Auto-Regulation Rules Extracted from $5\times 5$ Readiness Grid Sweep.}
+\label{tab:autoreg_rules}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+\textbf{Rule} & \textbf{Readiness / Intra-Session Trigger} & \textbf{RPE Cap \& Backoff Adjustment} & \textbf{Axial-Shear Tier \& Archetype Swap} \\
+\midrule
+\texttt{R1\_GREEN} & Readiness $\ge 5.5/10$, pain $=0$ & Base \cref{tab:general_rpe_template} targets ($\le @7.5$ top, $-10\text{--}12\%$ drop) & Keep Fri Squat in Tier 3 (\texttt{Belt Squat}) \& Tue Row in Tier 3 \\
+\texttt{R2\_AMBER\_AX} & Axial readiness $\in [4.2, 5.4]$ or DOMS $5\text{--}6$ & Cap Primary SQ/DL at $@6.5$; widen drop to $-14\%$; $-1$ set & Strict $@6.0$ cap on Wed Hinge (zero singles) or Tier-2 BW Hinge \\
+\texttt{R3\_RED\_AX} & Axial readiness $< 4.2$ or lumbar pain $=1$ & Cap SQ/DL top set at \texttt{1x5 @ 6.0}; trim slot dose $-18\%$ & Swap Mon Arched Bench Tier 2 $\to$ Tier 3 (\texttt{Feet-Up/Larsen}); Tier-3 SQ \\
+\texttt{R4\_UPPER} & Upper readiness $< 4.5$ or shoulder pain $=1$ & Cap all presses at $@6.0$ straight sets; full SQ/DL progression & Prepend Tier-4 \texttt{Lu Raise 2x15}; swap Comp Bench $\to$ \texttt{Medium-Grip/Larsen} \\
+\texttt{R5\_DRIFT} & Backoff RPE drifts $\ge +1.0$ above target & Terminate remaining backoff sets immediately (auto-stop) & Log readiness drift for next-session Bayesian belief update \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\cref{tab:rpe_benchmark} and \cref{fig:rpe_plots}b report the scale-invariance audit across $\kappa \in \{0.6, 1.0, 1.4\}$ ($430.2, 717.0, 1003.8\text{ kg}$ baseline totals) and the paired common-random-numbers volatility benchmark ($3{,}500$ five-week rollouts per point, injecting human RPE gauging noise $\sigma_{\text{RPE}} = 0.35$). Relative percentage gains and pain expectations match to eight decimal places ($0.00\times 10^0\%$ discrepancy) across all strength scales. As daily readiness volatility increases from $0\%$ to $8\%$, \texttt{Fixed\_KG\_OpenLoop} suffers a $2.38\times$ surge in over-reaching grinders ($7.74 \to 18.41$ slots at realized RPE $\ge 8.8$) and negative risk-adjusted utility ($-1.0636\%$), whereas \texttt{Autoregulated\_General\_RPE} cuts grinders by $-96.5\%$ ($0.642$ slots), lowers pain incidence ($6.6764$), and maintains positive utility ($+0.7653\%$).
+
+\begin{table}[htbp]
+\centering
+\caption{Scale-Invariance Audit ($\kappa \in \{0.6, 1.0, 1.4\}$ at $\sigma_{\text{day}}=5\%$) and Paired Volatility Benchmark ($\sigma_{\text{RPE}} = 0.35$).}
+\label{tab:rpe_benchmark}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Experiment / Volatility} & \textbf{Prescription Paradigm} & \textbf{Base Total} & \textbf{Gain (kg)} & \textbf{Gain ($\%$)} & $\E[\text{Pain}]$ & \textbf{Grinders ($\ge 8.8$)} & \textbf{Utility ($\%$)} \\
+\midrule
+Scale $\kappa = 0.6$ ($\sigma_{\text{day}}=5\%$) & \texttt{Autoregulated\_General\_RPE} & $430.2\text{ kg}$ & $+37.97$ & $+8.825359\%$ & $6.796027$ & $0.708$ & $+0.754891\%$ \\
+Scale $\kappa = 1.0$ ($\sigma_{\text{day}}=5\%$) & \texttt{Autoregulated\_General\_RPE} & $717.0\text{ kg}$ & $+63.28$ & $+8.825359\%$ & $6.796027$ & $0.708$ & $+0.754891\%$ \\
+Scale $\kappa = 1.4$ ($\sigma_{\text{day}}=5\%$) & \texttt{Autoregulated\_General\_RPE} & $1003.8\text{ kg}$ & $+88.59$ & $+8.825359\%$ & $6.796027$ & $0.708$ & $+0.754891\%$ \\
+\midrule
+Volatility $\sigma_{\text{day}} = 0.0\%$ & \texttt{Fixed\_KG\_OpenLoop} & $717.0\text{ kg}$ & $+63.61$ & $+8.8714\%$ & $7.3891$ & $7.743$ & $+0.0870\%$ \\
+Volatility $\sigma_{\text{day}} = 0.0\%$ & \texttt{Static\_RPE\_PctBackoff} & $717.0\text{ kg}$ & $+65.03$ & $+9.0695\%$ & $7.1277$ & $0.972$ & $+0.6101\%$ \\
+Volatility $\sigma_{\text{day}} = 0.0\%$ & \texttt{Autoregulated\_General\_RPE} & $717.0\text{ kg}$ & $+64.81$ & $+9.0390\%$ & $7.0933$ & $0.964$ & $\mathbf{+0.6205\%}$ \\
+Volatility $\sigma_{\text{day}} = 4.0\%$ & \texttt{Fixed\_KG\_OpenLoop} & $717.0\text{ kg}$ & $+61.96$ & $+8.6420\%$ & $7.6962$ & $13.735$ & $-0.5194\%$ \\
+Volatility $\sigma_{\text{day}} = 4.0\%$ & \texttt{Static\_RPE\_PctBackoff} & $717.0\text{ kg}$ & $+65.03$ & $+9.0695\%$ & $7.1277$ & $0.972$ & $+0.6101\%$ \\
+Volatility $\sigma_{\text{day}} = 4.0\%$ & \texttt{Autoregulated\_General\_RPE} & $717.0\text{ kg}$ & $+63.58$ & $+8.8674\%$ & $\mathbf{6.8480}$ & $\mathbf{0.749}$ & $\mathbf{+0.7364\%}$ \\
+Volatility $\sigma_{\text{day}} = 8.0\%$ & \texttt{Fixed\_KG\_OpenLoop} & $717.0\text{ kg}$ & $+58.73$ & $+8.1916\%$ & $7.7756$ & $18.414$ & $-1.0636\%$ \\
+Volatility $\sigma_{\text{day}} = 8.0\%$ & \texttt{Static\_RPE\_PctBackoff} & $717.0\text{ kg}$ & $+65.03$ & $+9.0695\%$ & $7.1277$ & $0.972$ & $+0.6101\%$ \\
+Volatility $\sigma_{\text{day}} = 8.0\%$ & \texttt{Autoregulated\_General\_RPE} & $717.0\text{ kg}$ & $+62.36$ & $+8.6968\%$ & $\mathbf{6.6764}$ & $\mathbf{0.642}$ & $\mathbf{+0.7653\%}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.53\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/general_rpe_weekly_blueprint.png}
+  \caption{Zero-weight 5-day functional RPE \& axial-tier blueprint.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/rpe_vs_fixed_kg_volatility_benchmark.png}
+  \caption{Paired Monte Carlo volatility sweep ($\sigma_{\text{day}} \in [0\%, 8\%]$).}
+\end{subfigure}
+\caption{Extracted scale-invariant weekly RPE blueprint (left) and stochastic disturbance-rejection benchmark against pre-calculated fixed-kilogram plans under human RPE gauging noise $\sigma_{\text{RPE}} = 0.35$ (right).}
+\label{fig:rpe_plots}
+\end{figure}
+
+\section{Pathology, Identifiability, and Boundary Limitations Audit}
+\label{sec:pathology}
+
+To prevent over-interpretation of single-cohort dynamical estimates, we document five explicit boundary conditions and structural limitations:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Small-Sample Fisher Conditioning and Hierarchical Prior Dependence ($N=1, T=21$):} While $\mathbf{G}_{\text{Fisher}}(\hat{\Theta})$ is positive-definite across $\lambda_{\text{comm}} \in [0.01, 100.0]$ ($\kappa \in [41.87, 118.87]$), identifiability on $21$ sessions relies on structured anatomical sparsity (zero direct Squat$\to$Bench mechanical fatigue transfer; shared lumbar bridge) and informative Banister priors ($\sigma_{\ln\tau} = 0.22$). Letting prior precision $\Sigma_0^{-1} \to \mathbf{0}$ introduces collinear trade-offs between neuromuscular gain $g_K$ and fatigue masking $\beta_F$. Multi-athlete longitudinal cohorts ($N \gg 1$) are required to estimate empirical population covariances without literature priors.
+  \item \textbf{Commutation Stiffness Limits ($\lambda_{\text{comm}} \to 0$ vs.\ $\lambda_{\text{comm}} \to \infty$):} At $\lambda_{\text{comm}} = 0.01$, micro-session likelihood dominates ($\mathcal{F}_{\text{intra}}^{(\ind)} = 247.06$); at $\lambda_{\text{comm}} = 100.0$, enforcing rigid weekly commutation suppresses intra-week variance ($\mathcal{F}_{\text{square}} = 196.42$) at the cost of degrading micro-session fit by $\Delta \mathcal{F}_{\text{intra}}^{(\ind)} = +21.18$.
+  \item \textbf{Quadrature Regularity and Out-of-Support Extrapolation:} Replacing $C^0$ kinked truncation $\max(0, F)$ with $C^\infty$ softplus projection reduced Gauss--Hermite quadrature error $|\mathcal{F}_{\text{epist}}(Q=31) - \mathcal{F}_{\text{epist}}(Q=21)|$ from $0.2035$ to $2.85\times 10^{-4}$ ($1.11\text{ ppm}$). However, out-of-trust policies ($\bar{D}_{\mathrm{KL}} > 0.50$, e.g., \texttt{P1}) extrapolate quadratic fatigue curvature outside observed dose support and serve only as falsification controls.
+  \item \textbf{RPE Gauging Noise Crossover and Sub-Threshold Curvilinearity:} By \cref{prop:jensen_rpe}, RPE auto-regulation loses its variance advantage if novice athlete RPE miscalibration satisfies $\sigma_{\text{RPE}} > 30\,\iota^{-1}\sqrt{\sigma_{\text{day}}^2 + \sigma_{\text{drift}}^2}$ ($\sigma_{\text{RPE}} \gtrsim 1.8\text{ RPE}$), requiring bar-velocity or periodic top-set anchors. Furthermore, linear Epley ($1/30$ per RIR) compresses reserve below $@6.5$; thus $-10\%$ to $-12\%$ backoff drops must be calculated as percentage drops from that day's realized top set rather than subjective RPE guessing below $@6.0$.
+  \item \textbf{Homologous Scaling Boundary:} Exact scale-invariance (\cref{thm:scale_invariance}) assumes recovery time constant $\tau_F = 6.11\text{ d}$ is independent of absolute load $\kappa$. Super-heavyweight lifters handling extreme absolute spinal loads may exhibit slower systemic connective-tissue recovery ($\partial\tau_F/\partial\kappa > 0$), warranting $+0.3$-point earlier Amber/Red readiness thresholds.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have demonstrated a complete, auditable pipeline bridging noisy conversational training logs and scale-invariant causal control policies. Enforcing clean-room multi-agent isolation guarantees deterministic relational extraction from subjective text; formalizing multi-scale physiological dynamics in $\KBorel$ quantifies exact session-to-week Jensen curvature and sufficiency bounds (\textbf{H1--H3}); sequential $g$-computation and receding-horizon Control-as-Inference de-confound athlete auto-regulation while preventing greedy taper collapse; and lifting prescriptions into functional archetypes, axial-shear tiers, target RPE, and percentage backoffs yields a portable nomothetic blueprint that rejects daily biological readiness volatility with zero fixed-weight dependencies.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\newpage
+\appendix
+\crefalias{section}{appendix}
+
+\section{12-Form Prescription BNF Grammar and Malformed-Token Rules}
+\label{app:grammar}
+
+Every exercise block inside an athlete training message in \texttt{data/chat.txt} is parsed deterministically against 12 ordered syntactic productions before expanding to atomic rows in \texttt{lift\_sets}:
+\begin{align*}
+  \langle\text{block}\rangle &::= \langle\text{header}\rangle\;\langle\text{prescriptions}\rangle \;\mid\; \langle\text{implicit\_slot\_prescriptions}\rangle \\
+  \langle\text{prescriptions}\rangle &::= \langle\text{rx}\rangle \;(\text{``\texttt{+}''} \mid \text{``\texttt{,}''} \mid \text{``\texttt{\textbackslash n}''} \mid \text{``\texttt{ }''})\;\langle\text{prescriptions}\rangle \;\mid\; \langle\text{rx}\rangle
+\end{align*}
+The 12 canonical prescription forms $\langle\text{rx}\rangle$ comprise: (F1) single top set \texttt{W x R [@E]} (\texttt{190x5@7}); (F2) load-first multi-set \texttt{W[kg] SxR [@E]} (\texttt{170 3x5}, \texttt{220kg 3x5 @6}); (F3) scheme-first prepositional load \texttt{SxR con W[kg] [@E]} (\texttt{4x10 con 150 @7}); (F4) scheme-first trailing load \texttt{SxR Wkg [@E]} (\texttt{3x10 70kg}); (F5) parenthetical variable rep tuple \texttt{Wkg Sx[@E] (r1,r2,...)} (\texttt{80kg 3x@10 (12, 12, 11)}); (F6) inline comma rep tuple \texttt{Sx r1,r2,r3 [@E] Wkg} (\texttt{3x 12,13,12 @10 80kg}); (F7) target rep-range plus realized tuple \texttt{WxRmin-Rmax@E (r1,r2,r3)} (\texttt{80x10-12@10 (12,11,11)}); (F8) bodyweight plus external load \texttt{Wkg SxR + bw SxR} (\texttt{10kg 2x8 + bw 2x8}); (F9) explicit bodyweight tuple \texttt{Sxbw r1,r2,r3 [@E]} (\texttt{3xbw 12,10,10 @9}); (F10) imperial unilateral load \texttt{Wlbs each arm @E \textbackslash n r1,r2,r3} ($1\text{ lb} = 0.45359237\text{ kg}$); (F11) plate/set count \texttt{Discos de W S sets @E} (with line 164 \texttt{e sets} $\mapsto S=3$ flagged \texttt{char\_typo\_inferred\_sets}); and (F12) unloaded mobility header (\texttt{Lu raises} $\mapsto$ \texttt{sets=NULL, reps=NULL, load\_semantics='unloaded'}). Truncated tokens (\texttt{40x} on line 193) emit \texttt{sets=1, reps=NULL, parse\_warning\_flag='truncated\_reps'} without inventing rep counts.
+
+\section{Mathematical Proofs of Stationary Barycenter, Fisher--Rao Floor, and Exact Bisection KKT Projection}
+\label{app:proofs}
+
+\subsection{Proof of Stationary Left Kan Extension Barycenter (\texorpdfstring{\cref{eq:kan_barycenter}}{Eq. 8})}
+Consider minimizing the cross-level divergence functional over normalized conditional densities $\int f^{(\pop)}(y\mid x_w)\,dy = 1$ in exponential-family natural coordinates (or reverse-KL M-projection onto the log-linear pooling family):
+\begin{align*}
+  \mathcal{L}\!\left[f^{(\pop)}\right] &= w_w^{(\pop)} \DKL\!\left(f^{(\pop)}(\cdot\mid x_w) \;\middle\Vert\; p_{w+1\mid w}^{(\pop)}(\cdot\mid x_w)\right) + \lambda_{\text{comm}} \DKL\!\left(f^{(\pop)}(\cdot\mid x_w) \;\middle\Vert\; q_{\Lan}(\cdot\mid x_w)\right) \\
+  &\quad + \zeta(x_w)\!\left(\int f^{(\pop)}(y\mid x_w)\,dy - 1\right),
+\end{align*}
+where $q_{\Lan} = \Lan_{\phi_{ww}}(\phi_{w+1} \circ f_{w\to w+1}^{(\ind)})$. Taking the functional derivative $\delta\mathcal{L}/\delta f^{(\pop)}(y\mid x_w) = 0$ gives
+\begin{equation*}
+  \left(w_w^{(\pop)} + \lambda_{\text{comm}}\right)\!\left(\ln f^{(\pop)*}(y\mid x_w) + 1\right) - w_w^{(\pop)}\ln p_{w+1\mid w}^{(\pop)}(y\mid x_w) - \lambda_{\text{comm}}\ln q_{\Lan}(y\mid x_w) + \zeta(x_w) = 0.
+\end{equation*}
+Dividing by $w_w^{(\pop)} + \lambda_{\text{comm}}$ and exponentiating yields \cref{eq:kan_barycenter} with $\alpha_w = w_w^{(\pop)}/(w_w^{(\pop)} + \lambda_{\text{comm}})$. As $\lambda_{\text{comm}} \to 0^+$, $\alpha_w \to 1$ ($f^{(\pop)*} \to p_{w+1\mid w}^{(\pop)}$); as $\lambda_{\text{comm}} \to \infty$, $\alpha_w \to 0$ ($f^{(\pop)*} \to q_{\Lan}$). \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:h2_bound}}{Theorem 5.1} (Hypothesis \textbf{H2} Curvature Bound)}
+For any realization $X \sim \mathcal{N}(\bar{X}_w, \Sigma_w^{(\ind)})$ with $\Sigma_{w+1\mid w} = \mathrm{diag}(\sigma_K^2, \sigma_F^2)$, the conditional Gaussian KL divergence is exact:
+\begin{equation*}
+  \DKL\!\left(\mathcal{N}(\mu(X), \Sigma_{w+1\mid w}) \;\middle\Vert\; \mathcal{N}(\mu(\bar{X}_w), \Sigma_{w+1\mid w})\right) = \frac{1}{2}\big(\mu(X) - \mu(\bar{X}_w)\big)^\top \Sigma_{w+1\mid w}^{-1}\big(\mu(X) - \mu(\bar{X}_w)\big).
+\end{equation*}
+Let $U = \mu(X) - \mu(\bar{X}_w)$. For any square-integrable vector $U$, $\E[U^\top \Sigma_{w+1\mid w}^{-1} U] = \|\E[U]\|_{\Sigma_{w+1\mid w}^{-1}}^2 + \Tr(\Sigma_{w+1\mid w}^{-1}\mathrm{Cov}(U))$. Expanding $\mu(X)$ around $\bar{X}_w$ with $\delta X = X - \bar{X}_w \sim \mathcal{N}(0, \Sigma_w^{(\ind)})$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item For quadratic $\mu_2(K,F,A) = r_F F + g_F A + c_{\text{ax}}A^2 + c_{\text{int}}FA$, the Taylor expansion terminates at second order: $U_2 = J_{\mu_2}\delta X + \frac{1}{2}\delta X^\top H_{\mu_2}\delta X$. By Gaussian odd-moment symmetry, $\E[U_2] = \frac{1}{2}\Tr(H_{\mu_2}\Sigma_w^{(\ind)}) = c_{\text{ax}}\mathrm{Var}_A$, and $\mathrm{Cov}(J_{\mu_2}\delta X, \delta X^\top H_{\mu_2}\delta X) = 0$, so $\mathrm{Var}(U_2) = J_{\mu_2}\Sigma_w^{(\ind)}J_{\mu_2}^\top + \frac{1}{2}\Tr((H_{\mu_2}\Sigma_w^{(\ind)})^2) \ge J_{\mu_2}\Sigma_w^{(\ind)}J_{\mu_2}^\top$.
+  \item For $\mu_1(K,A) = r_K K + g_K\ln(1+A)$ on interior Gaussian support, $\partial_A \mu_1 = g_K/(1+\bar{A}) > 0$, $\partial_A^2\mu_1 = -g_K/(1+\bar{A})^2 < 0$, and $\partial_A^3\mu_1 = +2g_K/(1+\bar{A})^3 > 0$; because $\partial_A\mu_1 \cdot \partial_A^3\mu_1 > 0$, the fourth-order cross-covariance $\E[(J_{\mu_1}\delta X)(\frac{1}{6}\partial_A^3\mu_1 \delta A^3)] = \frac{1}{2}\partial_A\mu_1 \partial_A^3\mu_1 \mathrm{Var}_A^2 > 0$ reinforces $\mathrm{Var}(U_1) \ge J_{\mu_1}\Sigma_w^{(\ind)}J_{\mu_1}^\top$, while $|\E[U_1]| \ge \frac{1}{2}|\Tr(H_{\mu_1}\Sigma_w^{(\ind)})|$ up to $\mathcal{O}(\mathrm{Var}_A^2)$.
+\end{itemize}
+Substituting $J_\mu(\bar{X}_w)$ and $H_{\mu_1}, H_{\mu_2}$ yields \cref{eq:h2_exact}, verified symbolically via \texttt{SymPy}. \qed
+
+\subsection{Exact Orthogonal Projection onto Box \texorpdfstring{$\cap$}{Intersect} Euclidean Trust Ball}
+\begin{lemma}
+\label[lemma]{lem:box_ball_proj}
+Let $\mathcal{F}_z = \{\mathbf{z} \in \R^p : \mathbf{z}_{\min} \le \mathbf{z} \le \mathbf{z}_{\max}, \; \|\mathbf{z}\|_2 \le R\}$ with $\mathbf{z}_{\min} \le \mathbf{0} \le \mathbf{z}_{\max}$ and $R > 0$. For any $\mathbf{z}_0 \in \R^p$, let $\mathbf{y}(\lambda) = \mathrm{clamp}(\mathbf{z}_0/(1+\lambda), \mathbf{z}_{\min}, \mathbf{z}_{\max})$ for $\lambda \ge 0$. If $\|\mathbf{y}(0)\|_2 \le R$, then $\Pi_{\mathcal{F}_z}(\mathbf{z}_0) = \mathbf{y}(0)$; otherwise there exists a unique $\lambda^* > 0$ such that $\|\mathbf{y}(\lambda^*)\|_2 = R$, and $\Pi_{\mathcal{F}_z}(\mathbf{z}_0) = \mathbf{y}(\lambda^*)$.
+\end{lemma}
+\begin{proof}
+Consider the strictly convex program $\min_{\mathbf{z} \in [\mathbf{z}_{\min},\mathbf{z}_{\max}]} \frac{1}{2}\|\mathbf{z} - \mathbf{z}_0\|_2^2$ subject to $\frac{1}{2}(\|\mathbf{z}\|_2^2 - R^2) \le 0$. Slater's condition holds at $\mathbf{z}=\mathbf{0}$ since $\mathbf{z}_{\min} \le \mathbf{0} \le \mathbf{z}_{\max}$ and $R > 0$. For dual multiplier $\lambda \ge 0$, the Lagrangian separates coordinate-wise as $\sum_{j=1}^p [\frac{1}{2}(z_j - z_{0,j})^2 + \frac{\lambda}{2}z_j^2] = \frac{1+\lambda}{2}\sum_{j=1}^p (z_j - \frac{z_{0,j}}{1+\lambda})^2 + \text{const}$, whose unique box-constrained minimizer is $y_j(\lambda) = \mathrm{clamp}(z_{0,j}/(1+\lambda), z_{\min,j}, z_{\max,j})$. Because $z_{\min,j} \le 0 \le z_{\max,j}$, $|y_j(\lambda)|$ is continuous, non-increasing in $\lambda$, strictly decreasing whenever $y_j(\lambda) \neq 0$, and $\lim_{\lambda\to\infty}\|\mathbf{y}(\lambda)\|_2 = 0 < R$. Complementary slackness completes the proof.
+\end{proof}
+
+\section{Prospective Week-6 Regime Summary and \texorpdfstring{$5\times 5$}{5x5} Readiness Grid Sweep}
+\label{app:week6}
+
+\cref{tab:app_w6_regimes} summarizes the Bayesian assimilated pre-week fatigue states, target versus decoded weekly stimulus doses, weekly working set allocations, quadratic axial-shear indices, KKT stationarity norms, and round-trip lens reconstruction errors across the three prospective Week-6 readiness regimes plotted in \cref{fig:mpc_plots}b. Across the $5\times 5$ pre-session readiness sweep (\texttt{general\_rpe\_readiness\_grid\_sweep.csv}, $R_{\text{axial}}, R_{\text{upper}} \in \{2.5, 4.0, 5.2, 6.8, 8.2\}$), all $25/25$ solves converged inside $\bar{D}_{\mathrm{KL}} \le 0.50\text{ nats}$ with optimal Monday Squat axial shear dropping monotonically from $\xi_{1,\text{sq}}^* = 0.562$ at $R_{\text{axial}} = 8.2$ down to $\xi_{1,\text{sq}}^* = 0.220$ (lower box bound, triggering \texttt{Tier 3} hip-belted substitution) at $R_{\text{axial}} = 2.5$, while Monday Bench shear decouples selectively under low $R_{\text{upper}}$ or severe lumbar spillover.
+
+\begin{table}[htbp]
+\centering
+\caption{Prospective Week-6 Readiness Regimes: Bayesian Assimilation, KKT Diagnostics, and Lens Coherence.}
+\label{tab:app_w6_regimes}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Prospective Week-6 Regime} & \textbf{Assimilated $F$ (SQ/BP/DL)} & \textbf{Target $D$} & \textbf{Decoded $D$} & \textbf{Sets (SQ/BP/DL)} & \textbf{Axial $\sum(A^{\text{ax}})^2$} & $\bar{D}_{\mathrm{KL}}$ & \textbf{KKT Norm} & \textbf{Dose RMSE} \\
+\midrule
+\texttt{Regime\_A\_Baseline\_Recovered} & $0.44 / 0.32 / 0.32$ & $5.4871$ & $5.3732$ & $25 / 23 / 18$ & $0.2367$ & $0.4053$ & $1.55\times 10^{-5}$ & $0.0458$ \\
+\texttt{Regime\_B\_Lingering\_Lumbar} & $1.11 / 0.32 / 0.92$ & $5.3661$ & $5.5105$ & $26 / 25 / 18$ & $0.1521$ & $0.5000$ & $2.85\times 10^{-4}$ & $0.0397$ \\
+\texttt{Regime\_C\_Acute\_Shoulder} & $0.42 / 0.96 / 0.30$ & $5.3593$ & $5.3955$ & $25 / 28 / 18$ & $0.2382$ & $0.4160$ & $1.48\times 10^{-5}$ & $0.0430$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\end{document}

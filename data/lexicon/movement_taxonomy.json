@@ -1,0 +1,447 @@
+{
+  "movements": {
+    "barbell_row": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        346
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.35,
+      "movement_category": "horizontal_pull",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "belt_squat": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        146,
+        324
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "squat_pattern",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "squat",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "biceps_curl": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "per_hand",
+      "evidence_lines": [
+        172,
+        288,
+        390
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "elbow_flexion",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "bulgarian_split_squat": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "per_leg",
+      "evidence_lines": [
+        371
+      ],
+      "is_unilateral": 1,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "squat_pattern",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "squat",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "cable_biceps_curl": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "per_hand",
+      "evidence_lines": [
+        198
+      ],
+      "is_unilateral": 1,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "elbow_flexion",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "cable_row": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        170,
+        196,
+        297,
+        389
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.25,
+      "movement_category": "horizontal_pull",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "chin_up": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "added_to_bw",
+      "evidence_lines": [
+        131,
+        169
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "vertical_pull",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "close_grip_bench_press": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        160,
+        284
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "horizontal_press",
+      "movement_type": "close_variation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "close_grip_larsen_bench_press": {
+      "default_equipment_modifier": "larsen",
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        342,
+        387
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "horizontal_press",
+      "movement_type": "close_variation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "competition_bench_press": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        121,
+        156,
+        281,
+        334
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "horizontal_press",
+      "movement_type": "competition_lift",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "competition_deadlift": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        145,
+        323,
+        366,
+        369
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.25,
+      "movement_category": "hinge_pattern",
+      "movement_type": "competition_lift",
+      "primary_multiplex_layer": "deadlift",
+      "secondary_multiplex_layer": "squat"
+    },
+    "competition_squat": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        108,
+        153,
+        279,
+        280,
+        331,
+        380
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "squat_pattern",
+      "movement_type": "competition_lift",
+      "primary_multiplex_layer": "squat",
+      "secondary_multiplex_layer": null
+    },
+    "face_pull": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "unspecified",
+      "evidence_lines": [
+        299
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "shoulder_isolation",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "feet_up_bench_press": {
+      "default_equipment_modifier": "feet_up",
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        381
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "horizontal_press",
+      "movement_type": "close_variation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "hack_squat": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        138,
+        180,
+        306,
+        353,
+        394
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "squat_pattern",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "squat",
+      "secondary_multiplex_layer": null
+    },
+    "incline_dumbbell_press": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "per_hand",
+      "evidence_lines": [
+        192,
+        317,
+        363
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "horizontal_press",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "lat_pulldown_neutral": {
+      "default_equipment_modifier": "neutral_grip",
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        194
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "vertical_pull",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "lat_pulldown_neutral_close": {
+      "default_equipment_modifier": "neutral_close_grip",
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        295
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "vertical_pull",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "lat_pulldown_unspecified": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        344
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "vertical_pull",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "lateral_raise": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "per_hand",
+      "evidence_lines": [
+        163,
+        286,
+        319
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "shoulder_isolation",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "leg_extension_bilateral": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        140,
+        148,
+        184,
+        310,
+        326,
+        357,
+        375,
+        399
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "quad_isolation",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "squat",
+      "secondary_multiplex_layer": null
+    },
+    "leg_extension_unilateral": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "per_leg",
+      "evidence_lines": [
+        139,
+        182,
+        308,
+        355,
+        397
+      ],
+      "is_unilateral": 1,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "quad_isolation",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "squat",
+      "secondary_multiplex_layer": null
+    },
+    "lu_raise": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "unloaded",
+      "evidence_lines": [
+        132
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "mobility_warmup",
+      "movement_type": "mobility",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "medium_grip_bench_press": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        130,
+        178,
+        293,
+        340,
+        386
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "horizontal_press",
+      "movement_type": "close_variation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "pull_up": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "bodyweight",
+      "evidence_lines": [
+        365,
+        388
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "vertical_pull",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": "deadlift"
+    },
+    "rear_delt_fly": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "unspecified",
+      "evidence_lines": [
+        171
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "shoulder_isolation",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "standing_leg_curl": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "per_leg",
+      "evidence_lines": [
+        147,
+        325,
+        373
+      ],
+      "is_unilateral": 1,
+      "layer_transfer_weight": 0.15,
+      "movement_category": "hamstring_isolation",
+      "movement_type": "isolation",
+      "primary_multiplex_layer": "deadlift",
+      "secondary_multiplex_layer": "squat"
+    },
+    "sumo_deadlift": {
+      "default_equipment_modifier": "beltless",
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        137,
+        176,
+        304,
+        350
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.25,
+      "movement_category": "hinge_pattern",
+      "movement_type": "close_variation",
+      "primary_multiplex_layer": "deadlift",
+      "secondary_multiplex_layer": "squat"
+    },
+    "two_count_pause_bench_press": {
+      "default_equipment_modifier": "2ct",
+      "default_load_semantics": "total_barbell",
+      "evidence_lines": [
+        190,
+        315,
+        361
+      ],
+      "is_unilateral": 0,
+      "layer_transfer_weight": 0.0,
+      "movement_category": "horizontal_press",
+      "movement_type": "close_variation",
+      "primary_multiplex_layer": "bench",
+      "secondary_multiplex_layer": null
+    },
+    "unilateral_back_extension": {
+      "default_equipment_modifier": null,
+      "default_load_semantics": "bodyweight",
+      "evidence_lines": [
+        395
+      ],
+      "is_unilateral": 1,
+      "layer_transfer_weight": 0.2,
+      "movement_category": "posterior_chain_accessory",
+      "movement_type": "accessory",
+      "primary_multiplex_layer": "deadlift",
+      "secondary_multiplex_layer": "squat"
+    }
+  },
+  "schema_version": "1.0.0",
+  "source_chat_sha256": "403d2de003a7bae17074297418d22ffd20e1a0ea662af5af9a8db827234322cf"
+}

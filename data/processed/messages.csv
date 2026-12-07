@@ -1,0 +1,430 @@
+message_id,line_start,line_end,whatsapp_timestamp_iso,participant_token,message_class,is_extracted_to_log,exclusion_reason,raw_text
+M_0001,1,1,,P_SYSTEM,system_event,0,system_preamble,"Los mensajes y las llamadas están cifrados de extremo a extremo. Nadie fuera de este chat, ni siquiera WhatsApp, puede leerlos ni escucharlos."
+M_0002,2,2,2026-09-27T21:36:52,P_SYSTEM,system_event,0,system_event,"Los mensajes y las llamadas están cifrados de extremo a extremo. Nadie fuera de este chat, ni siquiera WhatsApp, puede leerlos ni escucharlos. Toca para obtener más información."
+M_0003,3,3,2026-09-27T21:36:52,P_SYSTEM,system_event,0,system_event,Nashiet creó el grupo
+M_0004,4,4,2026-09-27T21:36:53,P_SYSTEM,system_event,0,system_event,Nashiet añadió a Tú
+M_0005,5,5,2026-09-27T21:37:07,P_RESEARCHER,banter,0,non_athlete_sender,Hola
+M_0006,6,6,2026-09-27T21:37:08,P_RESEARCHER,banter,0,non_athlete_sender,8===D
+M_0007,7,7,2026-09-27T21:37:10,P_COACH,banter,0,non_athlete_sender,@EGR🦍 8=========D~~~~
+M_0008,8,8,2026-09-27T21:38:11,P_COACH,banter,0,non_athlete_sender,d;alksjD;Laksjd;ALSKDJa
+M_0009,9,9,2026-09-27T21:38:25,P_RESEARCHER,banter,0,non_athlete_sender,Ola
+M_0010,10,17,2026-09-27T21:40:00,P_COACH,banter,0,non_athlete_sender,"27/9/2026, 21:36 - Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas en este chat pueden leerlos, escucharlos o compartirlos. Más información
+27/9/2026, 21:36 - Creaste este grupo
+27/9/2026, 21:36 - Se añadió a Emilio y Luxín Sensei.
+27/9/2026, 21:36 - Ignacio: Hola
+27/9/2026, 21:37 - Ignacio: 8===D
+27/9/2026, 21:37 - Luxín Sensei: @Emilio 8=========D~~~~
+27/9/2026, 21:38 - Luxín Sensei: d;alksjD;Laksjd;ALSKDJa
+27/9/2026, 21:38 - Ignacio: Ola"
+M_0011,18,18,2026-09-27T21:40:31,P_ATHLETE,banter,0,banter,8==========D
+M_0012,19,19,2026-09-27T21:40:38,P_COACH,banter,0,non_athlete_sender,[Reenviado] Ola
+M_0013,20,20,2026-09-27T21:41:09,P_ATHLETE,banter,0,banter,K s
+M_0014,21,21,2026-09-27T21:41:20,P_RESEARCHER,synthetic_demo,0,synthetic_demo,"Sesión 1, semana 1 me duele la rodilla un 10"
+M_0015,22,22,2026-09-27T21:41:20,P_COACH,banter,0,non_athlete_sender,callao mjn
+M_0016,23,23,2026-09-27T21:41:42,P_COACH,synthetic_demo,0,synthetic_demo,"sq 100x10, sq 300 z10"
+M_0017,24,27,2026-09-27T21:42:23,P_COACH,synthetic_demo,0,synthetic_demo,"#1
+sq 
+bp
+dl"
+M_0018,28,30,2026-09-27T21:42:32,P_COACH,synthetic_demo,0,synthetic_demo,"#1
+;laskjfds;dlfkjas;ldfkj
+la;ksdjf;lksdjf"
+M_0019,31,31,2026-09-27T21:43:06,P_COACH,synthetic_demo,0,synthetic_demo,w1 -> fuerte sq
+M_0020,32,32,2026-09-27T21:43:11,P_COACH,synthetic_demo,0,synthetic_demo,w2 -> fuerte en dl
+M_0021,33,33,2026-09-27T21:43:25,P_COACH,synthetic_demo,0,synthetic_demo,w3 -> alpaca mode
+M_0022,34,34,2026-09-27T21:43:30,P_COACH,synthetic_demo,0,synthetic_demo,...
+M_0023,35,37,2026-09-27T21:43:49,P_COACH,synthetic_demo,0,synthetic_demo,"dl1 -> fuerte en sq
+...
+dl2 -> fuerte en dl"
+M_0024,38,38,2026-09-27T21:49:01,P_RESEARCHER,instruction,0,instruction,"5 sentadillas aire, 5 lagartijas del 1 al 5"
+M_0025,39,39,2026-09-27T21:50:05,P_RESEARCHER,instruction,0,instruction,+ sensación
+M_0026,40,40,2026-09-28T11:33:58,P_ATHLETE,banter,0,banter,Yapo luis
+M_0027,41,41,2026-09-28T11:34:01,P_ATHLETE,banter,0,banter,Mandar pivot
+M_0028,42,42,2026-09-28T11:34:08,P_RESEARCHER,banter,0,non_athlete_sender,JAJSJSJSJ
+M_0029,43,43,2026-09-28T11:34:30,P_COACH,banter,0,non_athlete_sender,"Oe shuek no me cagui el exp, aqui callao y responder a don alpak no+"
+M_0030,44,44,2026-09-28T11:34:44,P_ATHLETE,media_omitted,0,media_omitted,<sticker omitido>
+M_0031,45,45,2026-09-28T11:34:56,P_RESEARCHER,banter,0,non_athlete_sender,Puede salir el novel de powerlifting de aquí emiliano
+M_0032,46,46,2026-09-28T11:35:03,P_ATHLETE,banter,0,banter,Te creo
+M_0033,47,47,2026-09-28T11:35:26,P_RESEARCHER,banter,0,non_athlete_sender,Dps shrek saca marketing
+M_0034,48,48,2026-09-28T11:35:32,P_RESEARCHER,banter,0,non_athlete_sender,Cobramos 100 el mes
+M_0035,49,49,2026-09-28T11:35:39,P_RESEARCHER,banter,0,non_athlete_sender,Por coaching elite
+M_0036,50,50,2026-09-28T11:35:44,P_RESEARCHER,banter,0,non_athlete_sender,S
+M_0037,51,51,2026-09-28T11:35:53,P_ATHLETE,banter,0,banter,Teni que meterle whisper para que saque dato directo de audios y ers d10s
+M_0038,52,52,2026-09-28T11:36:25,P_COACH,banter,0,non_athlete_sender,"Sera multimodal, pero para armar la wea usaremos el chat de wasap"
+M_0039,53,53,2026-09-28T11:36:39,P_COACH,banter,0,non_athlete_sender,Que la alpaca te expliqure
+M_0040,54,54,2026-09-28T11:36:52,P_COACH,banter,0,non_athlete_sender,Pero es basicamrnte respinder en lenguaje natural
+M_0041,55,55,2026-09-28T11:37:02,P_COACH,banter,0,non_athlete_sender,Y yo capturare eso
+M_0042,56,56,2026-09-28T11:38:28,P_ATHLETE,banter,0,banter,Lo imagine
+M_0043,57,57,2026-09-28T11:38:47,P_ATHLETE,banter,0,banter,Nl cuadra pa esto el meme nuevo de jev?
+M_0044,58,58,2026-09-28T11:41:57,P_COACH,banter,0,non_athlete_sender,Jev es basicamentr un algoritmo de particion en lenguaje natural
+M_0045,59,59,2026-09-28T11:42:03,P_COACH,banter,0,non_athlete_sender,Vamos a hacer algo similar
+M_0046,60,60,2026-09-28T11:42:43,P_COACH,banter,0,non_athlete_sender,Pero el algoritmo de base es en base a estados latentes (hidden markov model over partially observable markov decision process si quieres ver cual exactamente)
+M_0047,61,61,2026-09-28T11:43:23,P_ATHLETE,anthropometric,1,,Bw : 96.00
+M_0048,62,62,2026-09-28T11:43:34,P_COACH,banter,0,non_athlete_sender,Entonces es hidden markov model -> long short term memory neural network -> llm -> coach
+M_0049,63,63,2026-09-28T11:44:06,P_COACH,banter,0,non_athlete_sender,Es como darle un mcp con esteroides a un llm
+M_0050,64,64,2026-09-28T11:45:11,P_ATHLETE,banter,0,banter,Al coach le llega un informe echo x llm ?
+M_0051,65,65,2026-09-28T11:45:14,P_COACH,banter,0,non_athlete_sender,"Cuando todos los wns van en auto electrico, luuis va con un v16 a diesel"
+M_0052,66,66,2026-09-28T11:45:35,P_COACH,banter,0,non_athlete_sender,Yup y modifica detalles
+M_0053,67,67,2026-09-28T11:45:50,P_COACH,banter,0,non_athlete_sender,Le llega un reporte semanal y un razonamiento del siguiente plan
+M_0054,68,68,2026-09-28T11:46:53,P_ATHLETE,banter,0,banter,Vrutal
+M_0055,69,69,2026-09-28T11:47:36,P_ATHLETE,banter,0,banter,Que tan potente tiene que ser el llm?
+M_0056,70,70,2026-09-28T11:47:57,P_COACH,banter,0,non_athlete_sender,"Minimo, voy a usar gemini pk tengo cuenta"
+M_0057,71,71,2026-09-28T11:48:07,P_COACH,banter,0,non_athlete_sender,Pero si anda voy a destilar el model en qwen
+M_0058,72,72,2026-09-28T11:48:15,P_COACH,banter,0,non_athlete_sender,Pa que corra en cpu
+M_0059,73,73,2026-09-28T11:48:43,P_COACH,banter,0,non_athlete_sender,Basicamente agarrai un llm y lo hacea chiquito y especialista en una tarea
+M_0060,74,74,2026-09-28T11:49:15,P_COACH,banter,0,non_athlete_sender,Ahi voy a intentar copiar una tecnixa que usa deepseek
+M_0061,75,75,2026-09-28T11:49:27,P_COACH,banter,0,non_athlete_sender,Para reduxir los token y tienpo de inferencia
+M_0062,76,76,2026-09-28T11:49:42,P_COACH,banter,0,non_athlete_sender,Usando look up tables
+M_0063,77,77,2026-09-28T11:49:58,P_COACH,banter,0,non_athlete_sender,Deberiai meterte a este proyecto shuek
+M_0064,78,78,2026-09-28T11:50:10,P_ATHLETE,banter,0,banter,Invitar
+M_0065,79,79,2026-09-28T11:50:21,P_COACH,banter,0,non_athlete_sender,Te paso tokens si necesitas
+M_0066,80,80,2026-09-28T11:50:22,P_RESEARCHER,banter,0,non_athlete_sender,Nbo proyect
+M_0067,81,81,2026-09-28T11:50:31,P_ATHLETE,banter,0,banter,D k tienes
+M_0068,82,82,2026-09-28T11:50:40,P_COACH,banter,0,non_athlete_sender,Tengo gemini ultra
+M_0069,83,83,2026-09-28T11:50:50,P_COACH,banter,0,non_athlete_sender,Asi que gemini gpt y claude
+M_0070,84,84,2026-09-28T11:51:05,P_ATHLETE,banter,0,banter,Me toy pagando claude y tengo gemini pro gratis aun
+M_0071,85,85,2026-09-28T11:51:22,P_ATHLETE,banter,0,banter,De claude hasta el 4.6 o no?
+M_0072,86,86,2026-09-28T11:51:24,P_COACH,banter,0,non_athlete_sender,En antigravity la wea de agentes si
+M_0073,87,87,2026-09-28T11:51:33,P_COACH,banter,0,non_athlete_sender,Opus
+M_0074,88,88,2026-09-28T11:52:19,P_ATHLETE,banter,0,banter,Yo uso harto antigravity pa tareas pajeras
+M_0075,89,89,2026-09-28T11:52:25,P_COACH,banter,0,non_athlete_sender,Yo tengo tiempo cada 1 semana
+M_0076,90,90,2026-09-28T11:52:31,P_ATHLETE,banter,0,banter,Ahora el 3.8 anda reweno
+M_0077,91,91,2026-09-28T11:52:41,P_COACH,banter,0,non_athlete_sender,Si tu podi hacer todas las tareas entremedio
+M_0078,92,92,2026-09-28T11:52:49,P_COACH,banter,0,non_athlete_sender,Podriamos avanzar harto wn
+M_0079,93,93,2026-09-28T11:52:56,P_ATHLETE,banter,0,banter,S
+M_0080,94,94,2026-09-28T11:53:08,P_COACH,banter,0,non_athlete_sender,La dificultad de esta wea no es tanta
+M_0081,95,95,2026-09-28T11:53:13,P_COACH,banter,0,non_athlete_sender,Pero hay que probar
+M_0082,96,96,2026-09-28T11:53:21,P_ATHLETE,banter,0,banter,Teni documentacion para ponerme al dia?
+M_0083,97,97,2026-09-28T11:53:56,P_COACH,banter,0,non_athlete_sender,Tengo la formalizacion en una hoja de papel
+M_0084,98,98,2026-09-28T11:54:05,P_COACH,banter,0,non_athlete_sender,Old chol
+M_0085,99,99,2026-09-28T11:54:28,P_COACH,banter,0,non_athlete_sender,La voy a scanear y la subo aqui
+M_0086,100,100,2026-09-28T11:54:43,P_COACH,banter,0,non_athlete_sender,"Si la entiendes, tamo al otro lado"
+M_0087,101,101,2026-09-28T11:55:06,P_ATHLETE,banter,0,banter,Yaya
+M_0088,102,102,2026-09-28T11:57:03,P_ATHLETE,banter,0,banter,Funciona con repo ya o que tienes armado?
+M_0089,103,103,2026-09-28T11:58:19,P_COACH,banter,0,non_athlete_sender,Solo mente shuek
+M_0090,104,104,2026-09-28T11:59:06,P_COACH,banter,0,non_athlete_sender,Te mando audio pa darte la idra principal
+M_0091,105,105,2026-09-28T15:14:19,P_ATHLETE,media_omitted,0,media_omitted,<imagen omitida> On it
+M_0092,106,106,2026-09-28T15:44:31,P_COACH,banter,0,non_athlete_sender,pulento wn
+M_0093,107,107,2026-10-05T10:30:47,P_ATHLETE,banter,0,banter,Ira tocando entrenar digo yo
+M_0094,108,108,2026-10-05T21:43:24,P_ATHLETE,training_fragment,1,,Squat 180x5 + 170 2x5
+M_0095,109,109,2026-10-05T21:43:28,P_ATHLETE,banter,0,banter,Asi me lee o no luigi
+M_0096,110,110,2026-10-05T21:45:32,P_COACH,instruction,0,instruction,"eso esta perfect ahora faltaria el como te sentias antes y despues del entreno, haciendo un par de squat bw y pushup bw"
+M_0097,111,111,2026-10-05T21:48:39,P_RESEARCHER,instruction,0,instruction,"5 sentadillas aire, 5 lagartijas del 1 al 5"
+M_0098,112,112,2026-10-05T21:48:40,P_RESEARCHER,instruction,0,instruction,@EGR🦍
+M_0099,113,113,2026-10-05T21:49:07,P_RESEARCHER,instruction,0,instruction,+ sensación general igual vdd @Luis Luarte
+M_0100,114,114,2026-10-05T21:49:15,P_COACH,banter,0,non_athlete_sender,s
+M_0101,115,115,2026-10-05T21:49:29,P_RESEARCHER,banter,0,non_athlete_sender,Sex
+M_0102,116,116,2026-10-05T21:49:35,P_RESEARCHER,banter,0,non_athlete_sender,Luis está pasando wn
+M_0103,117,117,2026-10-05T21:49:44,P_RESEARCHER,banter,0,non_athlete_sender,Está sucediendo
+M_0104,118,118,2026-10-05T21:52:44,P_ATHLETE,banter,0,banter,Dejar tareas luigi
+M_0105,119,119,2026-10-05T23:12:58,P_COACH,banter,0,non_athlete_sender,que esta pasando?
+M_0106,120,120,2026-10-05T23:13:16,P_COACH,banter,0,non_athlete_sender,hacer la data primero peruano
+M_0107,121,121,2026-10-05T23:14:36,P_ATHLETE,training_fragment,1,,Bp 140x5 + 120 3x5
+M_0108,122,122,2026-10-05T23:14:56,P_ATHLETE,training_fragment,1,,Incomodidad en el hombro
+M_0109,123,123,2026-10-05T23:15:03,P_ATHLETE,training_fragment,1,,Tieso como palo
+M_0110,124,124,2026-10-05T23:15:16,P_RESEARCHER,banter,0,non_athlete_sender,Trata de dejarte como su formato
+M_0111,125,125,2026-10-05T23:15:36,P_RESEARCHER,banter,0,non_athlete_sender,Así mandas todo en una
+M_0112,126,126,2026-10-05T23:15:42,P_RESEARCHER,banter,0,non_athlete_sender,Dps creamos otro chat solo pa eso
+M_0113,127,133,2026-10-07T08:19:46,P_ATHLETE,training_log,1,,"06-10
+Sensaciones previas: tieso, dolor en el hombro/pec superior 
+Entreno: 
+banca mid grip 120kg 3x5
+Chin up 10kg 2x8 + bw 2x8
+Lu raises 
+Sensaciones post: desaparecio el dolor con movilidad y ejercicios de hombro (lu raises, rot de hombro con bandita pre bp )"
+M_0114,134,141,2026-10-07T21:31:24,P_ATHLETE,training_log,1,,"07-10
+Sensaciones previas: cansaito, doms en la cadena posterior, mas al lado izquierdo
+Entreno:
+Sumo beltless 220kg 3x5 @6
+Hack sq 90kg 3x10 @6
+Ext de rodilla unilateral 20kg 2x10
+Ext de rodilla 80kg 3x@10 (12, 12, 11)
+sensaciones post: bien, manejando volumen e intensidad pa que no duela nada en ejecución"
+M_0115,142,149,2026-10-09T20:02:22,P_ATHLETE,training_log,1,,"09-10
+Sensaciones previas: doms en 3/10 de cadena posterior
+Air sq bien
+Entreno: conve 245x5@7 + 225 2x5 @6
+Belt squat 4x10 con 150 @7
+Isquio de pie 3x10 con 20 @9
+Cuad ext3x@10 90 kg (11,10,10)
+Sensaxiones post: quiero ser el n1"
+M_0116,150,166,2026-10-13T01:49:59,P_ATHLETE,training_log,1,,"12-10
+Dia 1 semana 2
+Previas: neutro, sin molestias
+Squat 
+190x5@7 (menos en vola)
+170 3x5 
+Bench
+140x5@7
+145x5@8.5
+120 3x5@6
+Close grip
+110 2x8
+105x8
+Vuelos laterales
+Discos de 10 e sets @10
+Intra y Post: senti un pinchazito en la rodilla, en las algunas reps no todas de squat
+Despues bien"
+M_0117,167,173,2026-10-14T20:57:10,P_ATHLETE,training_log,1,,"13-10
+Previas:cansaito, me mande siestita express antes
+Chin up 20 x6@8.5, 15 2x6@8
+Remo en polea 80x10-12@10 (12,11,11)
+Rear delt fly’s 3x10@10 
+Biceps 5 sets @10
+Post: apurao a estudiar"
+M_0118,174,186,2026-10-14T21:29:12,P_ATHLETE,training_log,1,,"14-10
+Previas : doms y cansancio (4/10)
+Sumo beltless
+220 3x5 @6
+Agarre medio
+120 4x6@6
+Hack squat 
+100 3x10@7
+Ext de rodilla unilateral
+20kg x 10, 25kgx10
+Ext de rodilla
+3x 12,13,12 @10  80kg
+Post: menos doms, no dolor en la rodilla, si “tension”"
+M_0119,187,187,2026-10-15T14:17:41,P_ATHLETE,deleted,0,deleted_message,Eliminaste este mensaje.
+M_0120,188,199,2026-10-15T15:30:35,P_ATHLETE,training_log,1,,"15-10
+Previas: piola doms 2/10
+Banca 2ct 
+120x4@6 125x4@7 130x4@8 120x4@6
+Inclinado con mancuernas 
+40x10@9 40x8@9 40x
+Jalon al pecho neutro
+80x11 80x8 80x9
+Remo en polea 
+80x7@10 70x9@10 70x8@10
+Bicep polea 40lbs each arm @10
+12,12,10"
+M_0121,200,200,2026-10-18T14:43:32,P_COACH,banter,0,non_athlete_sender,hola semenes
+M_0122,201,201,2026-10-18T15:10:10,P_RESEARCHER,banter,0,non_athlete_sender,Aloo
+M_0123,202,202,2026-10-18T15:10:32,P_COACH,banter,0,non_athlete_sender,como estan para reu de esta wea la prox semana?
+M_0124,203,203,2026-10-18T15:10:43,P_RESEARCHER,banter,0,non_athlete_sender,Sexo
+M_0125,204,204,2026-10-18T15:24:34,P_ATHLETE,banter,0,banter,Estoy
+M_0126,205,205,2026-10-18T15:24:54,P_COACH,banter,0,non_athlete_sender,"ok, en la semana coordinamos entonces"
+M_0127,206,206,2026-10-19T12:56:34,P_ATHLETE,banter,0,banter,9:30 hoy ignasio puedes¿
+M_0128,207,207,2026-10-19T12:57:01,P_RESEARCHER,banter,0,non_athlete_sender,Cuando quiere luis
+M_0129,208,208,2026-10-19T12:57:45,P_COACH,banter,0,non_athlete_sender,9:30
+M_0130,209,209,2026-10-19T13:01:25,P_ATHLETE,banter,0,banter,Estoy hype
+M_0131,210,210,2026-10-19T13:02:51,P_RESEARCHER,banter,0,non_athlete_sender,Salgo a las 9 del work
+M_0132,211,211,2026-10-19T13:03:08,P_RESEARCHER,banter,0,non_athlete_sender,A las 10  puede cer
+M_0133,212,212,2026-10-19T13:05:25,P_ATHLETE,media_omitted,0,media_omitted,<sticker omitido>
+M_0134,213,213,2026-10-19T13:05:33,P_COACH,banter,0,non_athlete_sender,si
+M_0135,214,214,2026-10-19T13:17:41,P_COACH,banter,0,non_athlete_sender,<GIF omitido>
+M_0136,215,215,2026-10-19T13:58:36,P_RESEARCHER,banter,0,non_athlete_sender,Ks ????
+M_0137,216,216,2026-10-19T13:58:52,P_RESEARCHER,banter,0,non_athlete_sender,@EGR🦍 tendrás q ser marketing atope
+M_0138,217,217,2026-10-19T13:59:20,P_ATHLETE,banter,0,banter,Already building
+M_0139,218,218,2026-10-19T14:00:05,P_RESEARCHER,banter,0,non_athlete_sender,Dps en noviembre me saco la pinga con 100 gl
+M_0140,219,219,2026-10-19T14:00:16,P_RESEARCHER,banter,0,non_athlete_sender,Decimos q fué gracias a esto
+M_0141,220,220,2026-10-19T14:00:17,P_RESEARCHER,banter,0,non_athlete_sender,Sss
+M_0142,221,221,2026-10-19T14:00:31,P_ATHLETE,banter,0,banter,Ssss
+M_0143,222,222,2026-10-19T15:49:58,P_RESEARCHER,banter,0,non_athlete_sender,Luxo me dejé llevar
+M_0144,223,223,2026-10-19T15:50:15,P_RESEARCHER,banter,0,non_athlete_sender,<video omitido>
+M_0145,224,224,2026-10-19T16:01:09,P_ATHLETE,banter,0,banter,Sex
+M_0146,225,242,2026-10-19T18:39:07,P_ATHLETE,forwarded_external,0,forwarded_external,"[Reenviado] Estimados:
+
+Junto con saludar y esperando que se encuentren bien, nos dirigimos a ustedes como club representante del atleta Emilio Gálvez, en el marco de la revisión del Torneo Aniversario Bunker Gym de Push Pull realizado el 17 de octubre de 2026.
+
+Hemos recibido antecedentes publicados en redes sociales (se adjuntan capturas) que podrían indicar la participación del atleta en dicho evento en funciones de apoyo a otro competidor.
+
+Por ello, solicitamos confirmar:
+
+1. Si el atleta participó en el evento y en qué rol (atleta, coach, handler, staff u otro).
+2. Si la cuenta de Instagram @saint.mliano pertenece al atleta.
+
+Les recordamos que, según las definiciones del Anexo 2 del Compendio de Protocolos, Lineamientos y Normas de Participación en Torneos Nacionales e Internacionales de la Federación Chilena de Powerlifting, se consideran participantes los atletas, entrenadores/handlers, jueces y encargados de eventos deportivos.
+
+Agradeceremos su respuesta a fin de contar con toda la información antes de tomar cualquier determinación.
+
+Se despide atentamente,
+
+Comisión Técnica FECHIPO"
+M_0147,243,243,2026-10-19T18:39:29,P_ATHLETE,banter,0,banter,Luis mueve hilos con los judios pa que no me baneen
+M_0148,244,244,2026-10-19T19:03:19,P_COACH,banter,0,non_athlete_sender,Que wea hiciste ql
+M_0149,245,245,2026-10-19T19:03:51,P_ATHLETE,banter,0,banter,Acompañe a un amigo a una caga de torneo que se supone estaba aprobado por la comision tecnica de fechipo
+M_0150,246,246,2026-10-19T19:04:38,P_RESEARCHER,banter,0,non_athlete_sender,Ooooooh
+M_0151,247,247,2026-10-19T19:04:43,P_RESEARCHER,banter,0,non_athlete_sender,No wei emilio wn
+M_0152,248,248,2026-10-19T19:05:12,P_COACH,banter,0,non_athlete_sender,Dejame adivinar
+M_0153,249,249,2026-10-19T19:05:18,P_COACH,banter,0,non_athlete_sender,Le hiciste de spottee
+M_0154,250,250,2026-10-19T19:13:44,P_RESEARCHER,banter,0,non_athlete_sender,Oye wn
+M_0155,251,251,2026-10-19T19:13:51,P_RESEARCHER,banter,0,non_athlete_sender,Y el matifly
+M_0156,252,252,2026-10-19T19:13:53,P_RESEARCHER,banter,0,non_athlete_sender,XD
+M_0157,253,253,2026-10-19T19:14:04,P_RESEARCHER,banter,0,non_athlete_sender,@EGR🦍
+M_0158,254,254,2026-10-19T19:41:50,P_ATHLETE,banter,0,banter,Baneado igual
+M_0159,255,255,2026-10-19T19:42:29,P_ATHLETE,banter,0,banter,Si pero pke la wea se supone que era aprobao AAAAA
+M_0160,256,256,2026-10-19T19:44:12,P_RESEARCHER,banter,0,non_athlete_sender,Ctm wn q paja
+M_0161,257,257,2026-10-19T19:47:05,P_ATHLETE,banter,0,banter,A la calma nomas
+M_0162,258,258,2026-10-19T19:47:16,P_ATHLETE,banter,0,banter,Recurso de proteccion pa que gasten plata en abogao los culiaos noma
+M_0163,259,259,2026-10-19T19:47:22,P_ATHLETE,banter,0,banter,Yanoma
+M_0164,260,260,2026-10-19T20:03:08,P_COACH,banter,0,non_athlete_sender,Aweonao shuek xd
+M_0165,261,261,2026-10-19T20:06:57,P_ATHLETE,media_omitted,0,media_omitted,<imagen omitida>
+M_0166,262,262,2026-10-19T20:17:34,P_COACH,banter,0,non_athlete_sender,Shuek ipf no tiene push pull
+M_0167,263,263,2026-10-19T20:18:16,P_ATHLETE,banter,0,banter,Only dl tampoco y el año pasado no me banearon
+M_0168,264,264,2026-10-19T20:41:38,P_COACH,banter,0,non_athlete_sender,Shuek
+M_0169,265,265,2026-10-19T21:58:14,P_COACH,banter,0,non_athlete_sender,Como van xuxesumare
+M_0170,266,266,2026-10-19T22:07:30,P_RESEARCHER,banter,0,non_athlete_sender,Alo weong
+M_0171,267,267,2026-10-19T22:07:52,P_RESEARCHER,banter,0,non_athlete_sender,Shreks debe estar muerto en un dolor
+M_0172,268,268,2026-10-19T22:08:01,P_COACH,banter,0,non_athlete_sender,que le paso?
+M_0173,269,269,2026-10-19T22:08:33,P_RESEARCHER,banter,0,non_athlete_sender,Ban
+M_0174,270,270,2026-10-19T22:08:47,P_ATHLETE,banter,0,banter,Ya me colgue
+M_0175,271,271,2026-10-19T22:09:09,P_COACH,banter,0,non_athlete_sender,"cada vez que hagai algo, teni que pensar que haria Paul Atriedes"
+M_0176,272,272,2026-10-19T22:09:21,P_ATHLETE,banter,0,banter,Puta se atraso la once que le hicimos a mi hermana chica y recien empezo dou
+M_0177,273,273,2026-10-19T22:09:56,P_COACH,banter,0,non_athlete_sender,lo movemos entonces para otro momento
+M_0178,274,274,2026-10-19T22:10:45,P_RESEARCHER,banter,0,non_athlete_sender,Oka
+M_0179,275,275,2026-10-19T22:10:59,P_ATHLETE,banter,0,banter,Lo siento mis reyes
+M_0180,276,290,2026-10-20T20:34:52,P_ATHLETE,training_log,1,,"19-10
+Dia 1 semana 3
+Previas: normal, un poco de fatiga general pero fresh
+200x5@7 
+170 3x5 
+Bench
+140x5@8
+120 5x5@6
+Close grip
+100 3x8 @6
+Vuelos laterales 
+Discos de 10 3 sets @10
+Biceps 
+16kg 3x10@10
+Intra y Post: la squat se siente mejor, sin molestias post squat"
+M_0181,291,301,2026-10-20T20:57:11,P_ATHLETE,training_log,1,,"20-10
+Previas: cansancio general y doms por la squat, cadena posterior y cuad 4/10
+Agarre medio
+120 3x5 @6
+Jalon al pecho agarre neutro y cerrado 
+75kg 3x8,10,8 @8-9
+Remo en polea 
+80kg 3x8@9
+Face pull
+3x12,10,10@9
+Post: cansaito, falta sueño"
+M_0182,302,312,2026-10-21T20:42:26,P_ATHLETE,training_log,1,,"14-10
+Previas : doms 3/10, air squat tensas
+Sumo beltless
+200 3x5 @<6
+Hack squat 
+105 3x10@7
+Ext de rodilla unilateral
+20kg 3x10
+Ext de rodilla
+3x 10, 11 ,10 @10  90kg
+Post: normal, calentando senti un dolor en la rodilla der pero se paso en el momento"
+M_0183,313,320,2026-10-22T18:21:47,P_ATHLETE,training_log,1,,"22-10
+Previas: normal, algo de doms, una molestia rara en la espalda
+Banca 2ct 
+125x4@7 132.5x4@8 120x4@6 120x4@6
+Inclinado con mancuernas 
+35x10@8 35x11@9 35x12@10
+Elev laterales
+15x8@9 12.5x11@10 12.5x9@10"
+M_0184,321,327,2026-10-23T21:43:02,P_ATHLETE,training_log,1,,"23-10
+Sensaciones previas: no hay fatiga que aguante 200mg de cafeina
+Entreno: conve 250x5@6.5 + 220 3x5 @<6
+Belt squat 4x12 con 120 @7
+Isquio de pie 3x 15, 15, 11 con 20 kg @9
+Cuad ext3x@10 95 kg (12,11,10)
+Sensaxiones post: quiero ser el n1"
+M_0185,328,328,2026-10-25T21:12:26,P_RESEARCHER,banter,0,non_athlete_sender,Q sucedeeee
+M_0186,329,337,2026-10-30T11:38:42,P_ATHLETE,training_log,1,,"26-10
+Previas: solido, comodo en SQ
+Squat
+210x5@7.5
+170 3x5@6 beltless
+Comp Bench
+140x5@7
+120 5x5 @>6
+Post: bien"
+M_0187,338,347,2026-10-30T11:41:40,P_ATHLETE,training_log,1,,"27-10
+Previas: doms 3/10
+Agarre medio
+130x5 @7.5 120 2x5@6
+Close grip larsen 
+105 3x8
+Jalon al pecho
+90 3x10@9
+Remo con barra
+90 3x10@9"
+M_0188,348,359,2026-10-30T11:45:19,P_ATHLETE,training_log,1,,"28-10
+Previas : algo de doms, cansancio general
+Sumo beltless
+220 3x5@6
+250 1x1 @7 
+Hack squat
+120 3x10@7-8
+Ext de rodilla unilateral
+30 3x10 @8
+Ext de rodilla 
+100 3x10@10 
+Post: sanito"
+M_0189,360,365,2026-10-30T11:46:56,P_ATHLETE,training_log,1,,"29-10
+Banca 2ct
+132.5 x4 @7 
+Inclinado con mancuernas
+35x 12,11,12 @8
+Pull up 3x10 @8"
+M_0190,366,366,2026-10-30T11:47:33,P_ATHLETE,training_intent,1,,Hoy comp dl 🫪
+M_0191,367,377,2026-10-30T16:41:14,P_ATHLETE,training_log,1,,"30-10
+Previas: dolor raro en el  hombro, air squat bien 7/10
+Conve
+255kg x5@7 225 3x5 @6
+Bulgaras
+70kg x10 70kg x10 100kg x8 cada pata
+Esquio de pie
+30kg 3x12@9
+Extension de rodilla
+100kg x 12, 12, 10 @9 
+Post: se viene el ttp"
+M_0192,378,383,2026-11-02T23:06:26,P_ATHLETE,training_log,1,,"02-11
+Previas: dolor/fatiga en el cuadro lumbar todo el finde, cadera medio tomada, ire muy a la baja en squat
+Squat: 170x5 + 120 3x5 beltless
+Banca feet up 120x5 + 100 4x5
+
+Post:adapte a lo que no doliera, se tendra que ir solo el dolor maraco"
+M_0193,384,390,2026-11-04T19:38:11,P_ATHLETE,training_log,1,,"03-11
+Previas: mejor de la espalda, harto meme de cadera y rotacion
+Banca agarre medio 120kg 3x5@6
+Close grip larsen 100kg 3x8-10 @7
+Dominadas 3xbw 12,10,10 @9
+Remo en polea 3x10 70kg
+Biceps 3x15"
+M_0194,391,391,2026-11-04T19:48:44,P_ATHLETE,deleted,0,deleted_message,Eliminaste este mensaje.
+M_0195,392,400,2026-11-04T21:01:09,P_ATHLETE,training_log,1,,"04-10
+Previas: mejor de la espalda, molestia al estar mucho rato sentado
+Hack squat 3x 10,10,8 130kg
+Hiper extension unilateral bw
+3x12 @8-9
+Extension de rodilla unilateral
+35kg x 12,12 @8, 9
+Extension de rodilla
+100kg 3x 11, 13, 12 @10"
+M_0196,401,401,2026-11-08T15:42:32,P_RESEARCHER,banter,0,non_athlete_sender,@Luis Luarte cuando sssw
+M_0197,402,402,2026-11-08T15:42:45,P_ATHLETE,banter,0,banter,Luis jev.
+M_0198,403,403,2026-11-23T00:10:09,P_ATHLETE,banter,0,banter,Kuando
+M_0199,404,404,2026-11-23T00:10:37,P_COACH,banter,0,non_athlete_sender,podria ser el sabado
+M_0200,405,405,2026-11-23T00:10:45,P_COACH,banter,0,non_athlete_sender,tengo lleno de kk hasta el viernes
+M_0201,406,406,2026-11-23T00:10:50,P_COACH,banter,0,non_athlete_sender,quizas el viernes tambn
+M_0202,407,407,2026-11-23T00:10:59,P_COACH,banter,0,non_athlete_sender,vie-sab podria
+M_0203,408,408,2026-11-23T00:44:04,P_ATHLETE,banter,0,banter,Demosleeee
+M_0204,409,409,2026-12-06T23:19:18,P_ATHLETE,banter,0,banter,Alo
+M_0205,410,410,2026-12-06T23:19:26,P_ATHLETE,banter,0,banter,@Nashiet @Luis Luarte
+M_0206,411,411,2026-12-06T23:19:30,P_ATHLETE,banter,0,banter,Hay tiempo
+M_0207,412,412,2026-12-06T23:19:40,P_COACH,banter,0,non_athlete_sender,manana pueden?
+M_0208,413,413,2026-12-06T23:19:44,P_RESEARCHER,banter,0,non_athlete_sender,Buen día
+M_0209,414,414,2026-12-06T23:19:49,P_RESEARCHER,banter,0,non_athlete_sender,A q hora mñn perús
+M_0210,415,415,2026-12-06T23:20:00,P_ATHLETE,banter,0,banter,S
+M_0211,416,416,2026-12-06T23:20:05,P_RESEARCHER,banter,0,non_athlete_sender,Yo am toy libretón
+M_0212,417,417,2026-12-06T23:20:09,P_ATHLETE,banter,0,banter,No puedo en la noche nms
+M_0213,418,418,2026-12-06T23:20:13,P_ATHLETE,banter,0,banter,Seria cosits
+M_0214,419,419,2026-12-06T23:20:15,P_RESEARCHER,banter,0,non_athlete_sender,ME DESPIERTO DESOCUPAO
+M_0215,420,420,2026-12-06T23:20:19,P_COACH,banter,0,non_athlete_sender,11 AM
+M_0216,421,421,2026-12-06T23:20:20,P_COACH,banter,0,non_athlete_sender,?
+M_0217,422,422,2026-12-06T23:20:24,P_RESEARCHER,banter,0,non_athlete_sender,Sexo
+M_0218,423,423,2026-12-06T23:20:38,P_ATHLETE,banter,0,banter,S
+M_0219,424,424,2026-12-06T23:20:44,P_COACH,banter,0,non_athlete_sender,yap manana 11 AM
+M_0220,425,425,2026-12-07T10:45:46,P_ATHLETE,banter,0,banter,Estan los perus
+M_0221,426,426,2026-12-07T11:02:11,P_COACH,banter,0,non_athlete_sender,toi en 15
+M_0222,427,427,2026-12-07T11:14:37,P_ATHLETE,banter,0,banter,@Nashiet
+M_0223,428,428,2026-12-07T11:18:11,P_COACH,banter,0,non_athlete_sender,https://meet.google.com/gfh-diry-ern
+M_0224,429,429,2026-12-07T11:19:58,P_COACH,banter,0,non_athlete_sender,la alpaca esta dentro

@@ -1,0 +1,190 @@
+{
+  "chat_integrity_status": "PASS",
+  "chat_sha256": "403d2de003a7bae17074297418d22ffd20e1a0ea662af5af9a8db827234322cf",
+  "checked_at_utc": "2026-12-07T16:35:50Z",
+  "gate_r1": {
+    "matched_files": 9,
+    "mismatched_files": [],
+    "sha256_run_a": {
+      "lift_entries.csv": "91f9054ef1400ec9551f80558d5d070d0d1eac72e6e7b60bfc6badf539ffc6e3",
+      "lift_sets.csv": "11981747dfb75a6c55f3c97c51327cd374a808f971f7e5b7ec86e61a4d3536ca",
+      "messages.csv": "950022a9c50c7bfa285dc2d1195d8e46b827d9b9db5c9407d8c562c44e934be2",
+      "movements_lexicon.csv": "5160a5ae6144349079fac5ef870bc63f117c2d6f2d1e14e563e9da4dbb6a9c63",
+      "multiplex_cross_layer_edges.csv": "3fd0f0f8c0146f5ce5315e7fa31b22db196dc01b45e531cebf556e5ee9df130a",
+      "multiplex_weekly_layers.csv": "5bac984b8bb1a403473cf69ff4b3fba18ee92642e2ed0b61ace9d7ff84bb4496",
+      "participants.csv": "30d8de3dbe81392618d730d17ec1a653da0f5be652d2806c281185130e1fb15e",
+      "sessions.csv": "7d5401eca3b401dfaf7221361d7e991808e0f8d1e97ecaaed487ab94f4f6d8a7",
+      "subjective_annotations.csv": "566daca8d3d516c7a02ee4933c41f065897f8e7ee2e19947ff2fc86734e60ae4"
+    },
+    "sha256_run_a_prime": {
+      "lift_entries.csv": "91f9054ef1400ec9551f80558d5d070d0d1eac72e6e7b60bfc6badf539ffc6e3",
+      "lift_sets.csv": "11981747dfb75a6c55f3c97c51327cd374a808f971f7e5b7ec86e61a4d3536ca",
+      "messages.csv": "950022a9c50c7bfa285dc2d1195d8e46b827d9b9db5c9407d8c562c44e934be2",
+      "movements_lexicon.csv": "5160a5ae6144349079fac5ef870bc63f117c2d6f2d1e14e563e9da4dbb6a9c63",
+      "multiplex_cross_layer_edges.csv": "3fd0f0f8c0146f5ce5315e7fa31b22db196dc01b45e531cebf556e5ee9df130a",
+      "multiplex_weekly_layers.csv": "5bac984b8bb1a403473cf69ff4b3fba18ee92642e2ed0b61ace9d7ff84bb4496",
+      "participants.csv": "30d8de3dbe81392618d730d17ec1a653da0f5be652d2806c281185130e1fb15e",
+      "sessions.csv": "7d5401eca3b401dfaf7221361d7e991808e0f8d1e97ecaaed487ab94f4f6d8a7",
+      "subjective_annotations.csv": "566daca8d3d516c7a02ee4933c41f065897f8e7ee2e19947ff2fc86734e60ae4"
+    },
+    "status": "PASS",
+    "total_files": 9
+  },
+  "gate_r2": {
+    "blocker_count": 0,
+    "discrepancy_count": 51,
+    "metrics": {
+      "canonical_movement_id_match_pct": 100.0,
+      "primary_multiplex_layer_match_pct": 100.0,
+      "reps_match_pct": 100.0,
+      "resolved_session_date_match_pct": 100.0,
+      "scope_type_match_pct": 100.0,
+      "session_count_match_pct": 100.0,
+      "sets_match_pct": 100.0,
+      "weight_kg_equivalent_match_pct": 100.0
+    },
+    "secondary_audit": {
+      "lift_sets_estimated_1rm_kg_match_pct": 100.0,
+      "lift_sets_tonnage_kg_match_pct": 100.0,
+      "multiplex_cross_layer_edges_coupling_mechanism_match_pct": 100.0,
+      "multiplex_weekly_layers_layer_status_match_pct": 100.0,
+      "subjective_alignment_notes": "Exact normalized (resolved_session_date, message_id, raw_excerpt) alignment yields 61/64 (95.3125%). Fallback substring alignment within (resolved_session_date, message_id) aligns Run A L152 ('neutro, sin molestias', general_pre) with Run B's split pair ('neutro' + 'sin molestias', both general_pre), yielding 62/62 (100.0%).",
+      "subjective_strict_exact_key_scope_type_match_pct": 95.3125
+    },
+    "status": "PASS",
+    "warning_count": 51
+  },
+  "mcp_checks": {
+    "check_lexicon_coverage_run_a": "PASS",
+    "check_lexicon_coverage_run_b": "PASS",
+    "validate_sqlite_schema_ddl_run_a": "PASS",
+    "validate_sqlite_schema_ddl_run_b": "PASS",
+    "validate_sqlite_schema_ddl_spec": "PASS",
+    "verify_chat_integrity": "PASS"
+  },
+  "overall_status": "PASS",
+  "sqlite_csv_checks": {
+    "run_a": {
+      "csv_dir": "data/processed",
+      "csv_parity": {
+        "lift_entries": {
+          "rows": 117,
+          "status": "PASS"
+        },
+        "lift_sets": {
+          "rows": 255,
+          "status": "PASS"
+        },
+        "messages": {
+          "rows": 224,
+          "status": "PASS"
+        },
+        "movements_lexicon": {
+          "rows": 30,
+          "status": "PASS"
+        },
+        "multiplex_cross_layer_edges": {
+          "rows": 27,
+          "status": "PASS"
+        },
+        "multiplex_weekly_layers": {
+          "rows": 15,
+          "status": "PASS"
+        },
+        "participants": {
+          "rows": 4,
+          "status": "PASS"
+        },
+        "sessions": {
+          "rows": 21,
+          "status": "PASS"
+        },
+        "subjective_annotations": {
+          "rows": 62,
+          "status": "PASS"
+        }
+      },
+      "db_path": "data/powerlifting.sqlite",
+      "errors": [],
+      "foreign_key_violations": 0,
+      "foreign_keys_enabled": true,
+      "integrity_check": "ok",
+      "missing_tables": [],
+      "non_strict_tables": [],
+      "pii_leaks": [],
+      "status": "PASS",
+      "table_counts": {
+        "lift_entries": 117,
+        "lift_sets": 255,
+        "messages": 224,
+        "movements_lexicon": 30,
+        "multiplex_cross_layer_edges": 27,
+        "multiplex_weekly_layers": 15,
+        "participants": 4,
+        "sessions": 21,
+        "subjective_annotations": 62
+      }
+    },
+    "run_b": {
+      "csv_dir": "data/replication_run_b/processed",
+      "csv_parity": {
+        "lift_entries": {
+          "rows": 117,
+          "status": "PASS"
+        },
+        "lift_sets": {
+          "rows": 255,
+          "status": "PASS"
+        },
+        "messages": {
+          "rows": 224,
+          "status": "PASS"
+        },
+        "movements_lexicon": {
+          "rows": 30,
+          "status": "PASS"
+        },
+        "multiplex_cross_layer_edges": {
+          "rows": 27,
+          "status": "PASS"
+        },
+        "multiplex_weekly_layers": {
+          "rows": 15,
+          "status": "PASS"
+        },
+        "participants": {
+          "rows": 4,
+          "status": "PASS"
+        },
+        "sessions": {
+          "rows": 21,
+          "status": "PASS"
+        },
+        "subjective_annotations": {
+          "rows": 63,
+          "status": "PASS"
+        }
+      },
+      "db_path": "data/replication_run_b/powerlifting.sqlite",
+      "errors": [],
+      "foreign_key_violations": 0,
+      "foreign_keys_enabled": true,
+      "integrity_check": "ok",
+      "missing_tables": [],
+      "non_strict_tables": [],
+      "pii_leaks": [],
+      "status": "PASS",
+      "table_counts": {
+        "lift_entries": 117,
+        "lift_sets": 255,
+        "messages": 224,
+        "movements_lexicon": 30,
+        "multiplex_cross_layer_edges": 27,
+        "multiplex_weekly_layers": 15,
+        "participants": 4,
+        "sessions": 21,
+        "subjective_annotations": 63
+      }
+    }
+  }
+}

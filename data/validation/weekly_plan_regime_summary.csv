@@ -1,0 +1,4 @@
+"regime_id","assimilated_F_sq","assimilated_F_bp","assimilated_F_dl","total_target_dose","total_decoded_dose","sq_weekly_sets","bp_weekly_sets","dl_weekly_sets","axial_quad_spike_idx","week6_pain_hazard","horizon_3wk_gain_kg","kl_trust_nats","kkt_projected_norm","G_U_kappa","roundtrip_dose_rmse","roundtrip_xi_rmse"
+"Regime_A_Baseline_Recovered",0.4361,0.3234,0.3164,5.4871,5.3732,25,23,18,0.2367,1.1377,4.28,0.4053,1.55094250760641e-05,19.24,0.0458,0.1531
+"Regime_B_Lingering_Lumbar_Stiffness",1.1131,0.3234,0.9231,5.3661,5.5105,26,25,18,0.1521,1.5418,18.31,0.5,0.000284795570335629,19.39,0.0397,0.1379
+"Regime_C_Acute_Shoulder_Soreness",0.4213,0.961,0.305,5.3593,5.3955,25,28,18,0.2382,1.3658,8.42,0.416,1.48454366172297e-05,19.24,0.043,0.1543

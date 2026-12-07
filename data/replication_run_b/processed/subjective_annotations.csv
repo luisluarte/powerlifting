@@ -1,0 +1,64 @@
+annotation_id,session_id,message_id,scope_type,linked_entry_id,linked_multiplex_layer,dimension,anatomical_site,laterality,severity_numeric_0_10,polarity,raw_excerpt
+A_0001,S_01,M_0108,lift_specific,E_0003,bench,pain_discomfort,shoulder,unspecified,,negative,Incomodidad en el hombro
+A_0002,S_01,M_0109,general_post,,systemic,stiffness,systemic,,,negative,Tieso como palo
+A_0003,S_02,M_0113,general_pre,,systemic,stiffness,systemic,,,negative,tieso
+A_0004,S_02,M_0113,general_pre,,bench,pain_discomfort,shoulder,unspecified,,negative,dolor en el hombro/pec superior
+A_0005,S_02,M_0113,general_post,,bench,pain_discomfort,shoulder,unspecified,,positive,"desaparecio el dolor con movilidad y ejercicios de hombro (lu raises, rot de hombro con bandita pre bp )"
+A_0006,S_02,M_0113,lift_specific,E_0008,bench,pain_discomfort,shoulder,unspecified,,positive,"desaparecio el dolor con movilidad y ejercicios de hombro (lu raises, rot de hombro con bandita pre bp )"
+A_0007,S_02,M_0113,lift_specific,E_0005,bench,pain_discomfort,shoulder,unspecified,,positive,"desaparecio el dolor con movilidad y ejercicios de hombro (lu raises, rot de hombro con bandita pre bp )"
+A_0008,S_03,M_0114,general_pre,,systemic,fatigue,,,,negative,cansaito
+A_0009,S_03,M_0114,general_pre,,systemic,doms,posterior_chain,left,,negative,"doms en la cadena posterior, mas al lado izquierdo"
+A_0010,S_03,M_0114,general_post,,systemic,readiness,,,,positive,"bien, manejando volumen e intensidad pa que no duela nada en ejecución"
+A_0011,S_04,M_0115,general_pre,,systemic,doms,posterior_chain,unspecified,3.0,negative,doms en 3/10 de cadena posterior
+A_0012,S_04,M_0115,general_pre,,squat,readiness,,,,positive,Air sq bien
+A_0013,S_04,M_0115,general_post,,systemic,mood_motivation,,,,positive,quiero ser el n1
+A_0014,S_05,M_0116,general_pre,,systemic,readiness,,,,neutral,neutro
+A_0015,S_05,M_0116,general_pre,,systemic,pain_discomfort,,,,positive,sin molestias
+A_0016,S_05,M_0116,lift_specific,E_0018,squat,session_note,,,,neutral,menos en vola
+A_0017,S_05,M_0116,general_intra_post,,squat,pain_discomfort,knee,unspecified,,negative,"senti un pinchazito en la rodilla, en las algunas reps no todas de squat"
+A_0018,S_05,M_0116,lift_specific,E_0018,squat,pain_discomfort,knee,unspecified,,negative,"senti un pinchazito en la rodilla, en las algunas reps no todas de squat"
+A_0019,S_05,M_0116,general_intra_post,,systemic,readiness,,,,positive,Despues bien
+A_0020,S_06,M_0117,general_pre,,systemic,fatigue,,,,negative,cansaito
+A_0021,S_06,M_0117,general_pre,,systemic,session_note,,,,positive,me mande siestita express antes
+A_0022,S_06,M_0117,general_post,,systemic,session_note,,,,neutral,apurao a estudiar
+A_0023,S_07,M_0118,general_pre,,systemic,doms,,,4.0,negative,doms y cansancio (4/10)
+A_0024,S_07,M_0118,general_post,,squat,stiffness,knee,unspecified,,mixed,"menos doms, no dolor en la rodilla, si “tension”"
+A_0025,S_08,M_0120,general_pre,,systemic,doms,,,2.0,positive,piola doms 2/10
+A_0026,S_09,M_0180,general_pre,,systemic,readiness,,,,neutral,normal
+A_0027,S_09,M_0180,general_pre,,systemic,fatigue,,,,mixed,un poco de fatiga general pero fresh
+A_0028,S_09,M_0180,general_intra_post,,squat,readiness,,,,positive,"la squat se siente mejor, sin molestias post squat"
+A_0029,S_09,M_0180,lift_specific,E_0051,squat,readiness,,,,positive,"la squat se siente mejor, sin molestias post squat"
+A_0030,S_10,M_0181,general_pre,,squat,doms,,,,negative,cansancio general y doms por la squat
+A_0031,S_10,M_0181,general_pre,,systemic,doms,posterior_chain,unspecified,4.0,negative,cadena posterior y cuad 4/10
+A_0032,S_10,M_0181,general_post,,systemic,fatigue,,,,negative,cansaito
+A_0033,S_10,M_0181,general_post,,systemic,sleep,,,,negative,falta sueño
+A_0034,S_11,M_0182,general_pre,,systemic,doms,,,3.0,negative,doms 3/10
+A_0035,S_11,M_0182,general_pre,,squat,readiness,,,,negative,air squat tensas
+A_0036,S_11,M_0182,general_post,,systemic,readiness,,,,neutral,normal
+A_0037,S_11,M_0182,general_post,,squat,pain_discomfort,knee_right,right,,mixed,calentando senti un dolor en la rodilla der pero se paso en el momento
+A_0038,S_12,M_0183,general_pre,,systemic,readiness,,,,neutral,normal
+A_0039,S_12,M_0183,general_pre,,systemic,doms,,,,negative,algo de doms
+A_0040,S_12,M_0183,general_pre,,systemic,pain_discomfort,lumbar_back,unspecified,,negative,una molestia rara en la espalda
+A_0041,S_13,M_0184,general_pre,,systemic,mood_motivation,,,,positive,no hay fatiga que aguante 200mg de cafeina
+A_0042,S_13,M_0184,general_post,,systemic,mood_motivation,,,,positive,quiero ser el n1
+A_0043,S_14,M_0186,general_pre,,systemic,readiness,,,,positive,solido
+A_0044,S_14,M_0186,general_pre,,squat,readiness,,,,positive,comodo en SQ
+A_0045,S_14,M_0186,lift_specific,E_0081,squat,readiness,,,,positive,comodo en SQ
+A_0046,S_14,M_0186,general_post,,systemic,readiness,,,,positive,bien
+A_0047,S_15,M_0187,general_pre,,systemic,doms,,,3.0,negative,doms 3/10
+A_0048,S_16,M_0188,general_pre,,systemic,doms,,,,negative,algo de doms
+A_0049,S_16,M_0188,general_pre,,systemic,fatigue,,,,negative,cansancio general
+A_0050,S_16,M_0188,general_post,,systemic,readiness,,,,positive,sanito
+A_0051,S_18,M_0190,training_intent,,deadlift,intent,,,,positive,Hoy comp dl 🫪
+A_0052,S_18,M_0191,general_pre,,bench,pain_discomfort,shoulder,unspecified,,negative,dolor raro en el  hombro
+A_0053,S_18,M_0191,general_pre,,squat,readiness,,,7.0,positive,air squat bien 7/10
+A_0054,S_18,M_0191,general_post,,systemic,mood_motivation,,,,positive,se viene el ttp
+A_0055,S_19,M_0192,general_pre,,systemic,pain_discomfort,lumbar_back,unspecified,,negative,dolor/fatiga en el cuadro lumbar todo el finde
+A_0056,S_19,M_0192,general_pre,,systemic,stiffness,hip,unspecified,,negative,cadera medio tomada
+A_0057,S_19,M_0192,general_pre,,squat,readiness,,,,negative,ire muy a la baja en squat
+A_0058,S_19,M_0192,lift_specific,E_0105,squat,readiness,,,,negative,ire muy a la baja en squat
+A_0059,S_19,M_0192,general_post,,systemic,pain_discomfort,lumbar_back,unspecified,,negative,"adapte a lo que no doliera, se tendra que ir solo el dolor maraco"
+A_0060,S_20,M_0193,general_pre,,systemic,pain_discomfort,lumbar_back,unspecified,,positive,mejor de la espalda
+A_0061,S_20,M_0193,general_pre,,systemic,session_note,hip,unspecified,,neutral,harto meme de cadera y rotacion
+A_0062,S_21,M_0195,general_pre,,systemic,pain_discomfort,lumbar_back,unspecified,,positive,mejor de la espalda
+A_0063,S_21,M_0195,general_pre,,systemic,pain_discomfort,lumbar_back,unspecified,,negative,molestia al estar mucho rato sentado

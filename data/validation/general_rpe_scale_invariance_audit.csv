@@ -1,0 +1,7 @@
+"scale_kappa","virtual_base_total_kg","mode","peaked_gain_kg","peaked_gain_pct","expected_pain_events","expected_omit_events","risk_adj_utility_pct"
+0.6,430.2,"Static_RPE_PctBackoff",39.041,9.0750797,7.12692,1.949939,0.6165874
+0.6,430.2,"Autoregulated_General_RPE",37.9667,8.82535896,6.796027,1.862464,0.75489077
+1,717,"Static_RPE_PctBackoff",65.0683,9.0750797,7.12692,1.949939,0.6165874
+1,717,"Autoregulated_General_RPE",63.2778,8.82535896,6.796027,1.862464,0.75489077
+1.4,1003.8,"Static_RPE_PctBackoff",91.0957,9.0750797,7.12692,1.949939,0.6165874
+1.4,1003.8,"Autoregulated_General_RPE",88.589,8.82535896,6.796027,1.862464,0.75489077

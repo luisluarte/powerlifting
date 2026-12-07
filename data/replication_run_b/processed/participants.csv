@@ -1,0 +1,5 @@
+participant_token,role,is_tracked_athlete,baseline_bodyweight_kg
+P_ATHLETE,athlete,1,96.0
+P_COACH,coach,0,
+P_RESEARCHER,researcher,0,
+P_SYSTEM,system,0,

@@ -1,0 +1,118 @@
+entry_id,session_id,message_id,resolved_session_date,exercise_order,prescription_order,raw_movement_text,movement_inferred_from_context,canonical_movement_id,movement_type,movement_category,primary_multiplex_layer,equipment_modifier,weight_value,weight_unit,weight_kg_equivalent,load_semantics,sets,reps,reps_per_set_json,target_rep_range,rpe_value,rpe_modifier,parse_warning_flag
+E_0001,S_01,M_0094,2026-10-05,1,1,Squat,0,competition_squat,competition_lift,squat_pattern,squat,,180.0,kg,180.0,total_barbell,1,5,,,,,none
+E_0002,S_01,M_0094,2026-10-05,1,2,Squat,0,competition_squat,competition_lift,squat_pattern,squat,,170.0,kg,170.0,total_barbell,2,5,,,,,none
+E_0003,S_01,M_0107,2026-10-05,2,1,Bp,0,competition_bench_press,competition_lift,horizontal_press,bench,,140.0,kg,140.0,total_barbell,1,5,,,,,none
+E_0004,S_01,M_0107,2026-10-05,2,2,Bp,0,competition_bench_press,competition_lift,horizontal_press,bench,,120.0,kg,120.0,total_barbell,3,5,,,,,none
+E_0005,S_02,M_0113,2026-10-06,1,1,banca mid grip,0,medium_grip_bench_press,close_variation,horizontal_press,bench,,120.0,kg,120.0,total_barbell,3,5,,,,,none
+E_0006,S_02,M_0113,2026-10-06,2,1,Chin up,0,chin_up,accessory,vertical_pull,bench,,10.0,kg,10.0,added_to_bw,2,8,,,,,none
+E_0007,S_02,M_0113,2026-10-06,2,2,Chin up,0,chin_up,accessory,vertical_pull,bench,,96.0,bw,96.0,bodyweight,2,8,,,,,none
+E_0008,S_02,M_0113,2026-10-06,3,1,Lu raises,0,lu_raise,mobility,mobility_warmup,bench,,,,,unloaded,,,,,,,unloaded_no_prescription
+E_0009,S_03,M_0114,2026-10-07,1,1,Sumo beltless,0,sumo_deadlift,close_variation,hinge_pattern,deadlift,beltless,220.0,kg,220.0,total_barbell,3,5,,,6.0,exact,none
+E_0010,S_03,M_0114,2026-10-07,2,1,Hack sq,0,hack_squat,accessory,squat_pattern,squat,,90.0,kg,90.0,total_barbell,3,10,,,6.0,exact,none
+E_0011,S_03,M_0114,2026-10-07,3,1,Ext de rodilla unilateral,0,leg_extension_unilateral,isolation,quad_isolation,squat,,20.0,kg,20.0,per_leg,2,10,,,,,none
+E_0012,S_03,M_0114,2026-10-07,4,1,Ext de rodilla,0,leg_extension_bilateral,isolation,quad_isolation,squat,,80.0,kg,80.0,total_barbell,3,,"[12,12,11]",,10.0,exact,none
+E_0013,S_04,M_0115,2026-10-09,1,1,conve,0,competition_deadlift,competition_lift,hinge_pattern,deadlift,,245.0,kg,245.0,total_barbell,1,5,,,7.0,exact,none
+E_0014,S_04,M_0115,2026-10-09,1,2,conve,0,competition_deadlift,competition_lift,hinge_pattern,deadlift,,225.0,kg,225.0,total_barbell,2,5,,,6.0,exact,none
+E_0015,S_04,M_0115,2026-10-09,2,1,Belt squat,0,belt_squat,accessory,squat_pattern,squat,,150.0,kg,150.0,total_barbell,4,10,,,7.0,exact,none
+E_0016,S_04,M_0115,2026-10-09,3,1,Isquio de pie,0,standing_leg_curl,isolation,hamstring_isolation,deadlift,,20.0,kg,20.0,per_leg,3,10,,,9.0,exact,none
+E_0017,S_04,M_0115,2026-10-09,4,1,Cuad ext,0,leg_extension_bilateral,isolation,quad_isolation,squat,,90.0,kg,90.0,total_barbell,3,,"[11,10,10]",,10.0,exact,none
+E_0018,S_05,M_0116,2026-10-12,1,1,Squat,0,competition_squat,competition_lift,squat_pattern,squat,,190.0,kg,190.0,total_barbell,1,5,,,7.0,exact,none
+E_0019,S_05,M_0116,2026-10-12,1,2,Squat,0,competition_squat,competition_lift,squat_pattern,squat,,170.0,kg,170.0,total_barbell,3,5,,,,,none
+E_0020,S_05,M_0116,2026-10-12,2,1,Bench,0,competition_bench_press,competition_lift,horizontal_press,bench,,140.0,kg,140.0,total_barbell,1,5,,,7.0,exact,none
+E_0021,S_05,M_0116,2026-10-12,2,2,Bench,0,competition_bench_press,competition_lift,horizontal_press,bench,,145.0,kg,145.0,total_barbell,1,5,,,8.5,exact,none
+E_0022,S_05,M_0116,2026-10-12,2,3,Bench,0,competition_bench_press,competition_lift,horizontal_press,bench,,120.0,kg,120.0,total_barbell,3,5,,,6.0,exact,none
+E_0023,S_05,M_0116,2026-10-12,3,1,Close grip,0,close_grip_bench_press,close_variation,horizontal_press,bench,,110.0,kg,110.0,total_barbell,2,8,,,,,none
+E_0024,S_05,M_0116,2026-10-12,3,2,Close grip,0,close_grip_bench_press,close_variation,horizontal_press,bench,,105.0,kg,105.0,total_barbell,1,8,,,,,none
+E_0025,S_05,M_0116,2026-10-12,4,1,Vuelos laterales,0,lateral_raise,isolation,shoulder_isolation,bench,,10.0,kg,10.0,per_hand,3,,,,10.0,exact,char_typo_inferred_sets
+E_0026,S_06,M_0117,2026-10-13,1,1,Chin up,0,chin_up,accessory,vertical_pull,bench,,20.0,kg,20.0,added_to_bw,1,6,,,8.5,exact,none
+E_0027,S_06,M_0117,2026-10-13,1,2,Chin up,0,chin_up,accessory,vertical_pull,bench,,15.0,kg,15.0,added_to_bw,2,6,,,8.0,exact,none
+E_0028,S_06,M_0117,2026-10-13,2,1,Remo en polea,0,cable_row,accessory,horizontal_pull,bench,,80.0,kg,80.0,total_barbell,3,,"[12,11,11]",10-12,10.0,exact,none
+E_0029,S_06,M_0117,2026-10-13,3,1,Rear delt fly’s,0,rear_delt_fly,isolation,shoulder_isolation,bench,,,,,unspecified,3,10,,,10.0,exact,unspecified_load
+E_0030,S_06,M_0117,2026-10-13,4,1,Biceps,0,biceps_curl,isolation,elbow_flexion,bench,,,,,unspecified,5,,,,10.0,exact,unspecified_load
+E_0031,S_07,M_0118,2026-10-14,1,1,Sumo beltless,0,sumo_deadlift,close_variation,hinge_pattern,deadlift,beltless,220.0,kg,220.0,total_barbell,3,5,,,6.0,exact,none
+E_0032,S_07,M_0118,2026-10-14,2,1,Agarre medio,0,medium_grip_bench_press,close_variation,horizontal_press,bench,,120.0,kg,120.0,total_barbell,4,6,,,6.0,exact,none
+E_0033,S_07,M_0118,2026-10-14,3,1,Hack squat,0,hack_squat,accessory,squat_pattern,squat,,100.0,kg,100.0,total_barbell,3,10,,,7.0,exact,none
+E_0034,S_07,M_0118,2026-10-14,4,1,Ext de rodilla unilateral,0,leg_extension_unilateral,isolation,quad_isolation,squat,,20.0,kg,20.0,per_leg,1,10,,,,,none
+E_0035,S_07,M_0118,2026-10-14,4,2,Ext de rodilla unilateral,0,leg_extension_unilateral,isolation,quad_isolation,squat,,25.0,kg,25.0,per_leg,1,10,,,,,none
+E_0036,S_07,M_0118,2026-10-14,5,1,Ext de rodilla,0,leg_extension_bilateral,isolation,quad_isolation,squat,,80.0,kg,80.0,total_barbell,3,,"[12,13,12]",,10.0,exact,none
+E_0037,S_08,M_0120,2026-10-15,1,1,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,120.0,kg,120.0,total_barbell,1,4,,,6.0,exact,none
+E_0038,S_08,M_0120,2026-10-15,1,2,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,125.0,kg,125.0,total_barbell,1,4,,,7.0,exact,none
+E_0039,S_08,M_0120,2026-10-15,1,3,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,130.0,kg,130.0,total_barbell,1,4,,,8.0,exact,none
+E_0040,S_08,M_0120,2026-10-15,1,4,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,120.0,kg,120.0,total_barbell,1,4,,,6.0,exact,none
+E_0041,S_08,M_0120,2026-10-15,2,1,Inclinado con mancuernas,0,incline_dumbbell_press,accessory,horizontal_press,bench,,40.0,kg,40.0,per_hand,1,10,,,9.0,exact,none
+E_0042,S_08,M_0120,2026-10-15,2,2,Inclinado con mancuernas,0,incline_dumbbell_press,accessory,horizontal_press,bench,,40.0,kg,40.0,per_hand,1,8,,,9.0,exact,none
+E_0043,S_08,M_0120,2026-10-15,2,3,Inclinado con mancuernas,0,incline_dumbbell_press,accessory,horizontal_press,bench,,40.0,kg,40.0,per_hand,1,,,,,,truncated_reps
+E_0044,S_08,M_0120,2026-10-15,3,1,Jalon al pecho neutro,0,lat_pulldown_neutral,accessory,vertical_pull,bench,neutral_grip,80.0,kg,80.0,total_barbell,1,11,,,,,none
+E_0045,S_08,M_0120,2026-10-15,3,2,Jalon al pecho neutro,0,lat_pulldown_neutral,accessory,vertical_pull,bench,neutral_grip,80.0,kg,80.0,total_barbell,1,8,,,,,none
+E_0046,S_08,M_0120,2026-10-15,3,3,Jalon al pecho neutro,0,lat_pulldown_neutral,accessory,vertical_pull,bench,neutral_grip,80.0,kg,80.0,total_barbell,1,9,,,,,none
+E_0047,S_08,M_0120,2026-10-15,4,1,Remo en polea,0,cable_row,accessory,horizontal_pull,bench,,80.0,kg,80.0,total_barbell,1,7,,,10.0,exact,none
+E_0048,S_08,M_0120,2026-10-15,4,2,Remo en polea,0,cable_row,accessory,horizontal_pull,bench,,70.0,kg,70.0,total_barbell,1,9,,,10.0,exact,none
+E_0049,S_08,M_0120,2026-10-15,4,3,Remo en polea,0,cable_row,accessory,horizontal_pull,bench,,70.0,kg,70.0,total_barbell,1,8,,,10.0,exact,none
+E_0050,S_08,M_0120,2026-10-15,5,1,Bicep polea,0,cable_biceps_curl,isolation,elbow_flexion,bench,,40.0,lbs,18.14,per_hand,3,,"[12,12,10]",,10.0,exact,none
+E_0051,S_09,M_0180,2026-10-19,1,1,[headless],1,competition_squat,competition_lift,squat_pattern,squat,,200.0,kg,200.0,total_barbell,1,5,,,7.0,exact,headless_movement_inferred
+E_0052,S_09,M_0180,2026-10-19,1,2,[headless],1,competition_squat,competition_lift,squat_pattern,squat,,170.0,kg,170.0,total_barbell,3,5,,,,,headless_movement_inferred
+E_0053,S_09,M_0180,2026-10-19,2,1,Bench,0,competition_bench_press,competition_lift,horizontal_press,bench,,140.0,kg,140.0,total_barbell,1,5,,,8.0,exact,none
+E_0054,S_09,M_0180,2026-10-19,2,2,Bench,0,competition_bench_press,competition_lift,horizontal_press,bench,,120.0,kg,120.0,total_barbell,5,5,,,6.0,exact,none
+E_0055,S_09,M_0180,2026-10-19,3,1,Close grip,0,close_grip_bench_press,close_variation,horizontal_press,bench,,100.0,kg,100.0,total_barbell,3,8,,,6.0,exact,none
+E_0056,S_09,M_0180,2026-10-19,4,1,Vuelos laterales,0,lateral_raise,isolation,shoulder_isolation,bench,,10.0,kg,10.0,per_hand,3,,,,10.0,exact,none
+E_0057,S_09,M_0180,2026-10-19,5,1,Biceps,0,biceps_curl,isolation,elbow_flexion,bench,,16.0,kg,16.0,per_hand,3,10,,,10.0,exact,none
+E_0058,S_10,M_0181,2026-10-20,1,1,Agarre medio,0,medium_grip_bench_press,close_variation,horizontal_press,bench,,120.0,kg,120.0,total_barbell,3,5,,,6.0,exact,none
+E_0059,S_10,M_0181,2026-10-20,2,1,Jalon al pecho agarre neutro y cerrado,0,lat_pulldown_neutral_close,accessory,vertical_pull,bench,neutral_close_grip,75.0,kg,75.0,total_barbell,3,,"[8,10,8]",,8.5,range,rpe_range_midpoint
+E_0060,S_10,M_0181,2026-10-20,3,1,Remo en polea,0,cable_row,accessory,horizontal_pull,bench,,80.0,kg,80.0,total_barbell,3,8,,,9.0,exact,none
+E_0061,S_10,M_0181,2026-10-20,4,1,Face pull,0,face_pull,isolation,shoulder_isolation,bench,,,,,unspecified,3,,"[12,10,10]",,9.0,exact,unspecified_load
+E_0062,S_11,M_0182,2026-10-21,1,1,Sumo beltless,0,sumo_deadlift,close_variation,hinge_pattern,deadlift,beltless,200.0,kg,200.0,total_barbell,3,5,,,5.5,less_than,none
+E_0063,S_11,M_0182,2026-10-21,2,1,Hack squat,0,hack_squat,accessory,squat_pattern,squat,,105.0,kg,105.0,total_barbell,3,10,,,7.0,exact,none
+E_0064,S_11,M_0182,2026-10-21,3,1,Ext de rodilla unilateral,0,leg_extension_unilateral,isolation,quad_isolation,squat,,20.0,kg,20.0,per_leg,3,10,,,,,none
+E_0065,S_11,M_0182,2026-10-21,4,1,Ext de rodilla,0,leg_extension_bilateral,isolation,quad_isolation,squat,,90.0,kg,90.0,total_barbell,3,,"[10,11,10]",,10.0,exact,none
+E_0066,S_12,M_0183,2026-10-22,1,1,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,125.0,kg,125.0,total_barbell,1,4,,,7.0,exact,none
+E_0067,S_12,M_0183,2026-10-22,1,2,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,132.5,kg,132.5,total_barbell,1,4,,,8.0,exact,none
+E_0068,S_12,M_0183,2026-10-22,1,3,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,120.0,kg,120.0,total_barbell,1,4,,,6.0,exact,none
+E_0069,S_12,M_0183,2026-10-22,1,4,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,120.0,kg,120.0,total_barbell,1,4,,,6.0,exact,none
+E_0070,S_12,M_0183,2026-10-22,2,1,Inclinado con mancuernas,0,incline_dumbbell_press,accessory,horizontal_press,bench,,35.0,kg,35.0,per_hand,1,10,,,8.0,exact,none
+E_0071,S_12,M_0183,2026-10-22,2,2,Inclinado con mancuernas,0,incline_dumbbell_press,accessory,horizontal_press,bench,,35.0,kg,35.0,per_hand,1,11,,,9.0,exact,none
+E_0072,S_12,M_0183,2026-10-22,2,3,Inclinado con mancuernas,0,incline_dumbbell_press,accessory,horizontal_press,bench,,35.0,kg,35.0,per_hand,1,12,,,10.0,exact,none
+E_0073,S_12,M_0183,2026-10-22,3,1,Elev laterales,0,lateral_raise,isolation,shoulder_isolation,bench,,15.0,kg,15.0,per_hand,1,8,,,9.0,exact,none
+E_0074,S_12,M_0183,2026-10-22,3,2,Elev laterales,0,lateral_raise,isolation,shoulder_isolation,bench,,12.5,kg,12.5,per_hand,1,11,,,10.0,exact,none
+E_0075,S_12,M_0183,2026-10-22,3,3,Elev laterales,0,lateral_raise,isolation,shoulder_isolation,bench,,12.5,kg,12.5,per_hand,1,9,,,10.0,exact,none
+E_0076,S_13,M_0184,2026-10-23,1,1,conve,0,competition_deadlift,competition_lift,hinge_pattern,deadlift,,250.0,kg,250.0,total_barbell,1,5,,,6.5,exact,none
+E_0077,S_13,M_0184,2026-10-23,1,2,conve,0,competition_deadlift,competition_lift,hinge_pattern,deadlift,,220.0,kg,220.0,total_barbell,3,5,,,5.5,less_than,none
+E_0078,S_13,M_0184,2026-10-23,2,1,Belt squat,0,belt_squat,accessory,squat_pattern,squat,,120.0,kg,120.0,total_barbell,4,12,,,7.0,exact,none
+E_0079,S_13,M_0184,2026-10-23,3,1,Isquio de pie,0,standing_leg_curl,isolation,hamstring_isolation,deadlift,,20.0,kg,20.0,per_leg,3,,"[15,15,11]",,9.0,exact,none
+E_0080,S_13,M_0184,2026-10-23,4,1,Cuad ext,0,leg_extension_bilateral,isolation,quad_isolation,squat,,95.0,kg,95.0,total_barbell,3,,"[12,11,10]",,10.0,exact,none
+E_0081,S_14,M_0186,2026-10-26,1,1,Squat,0,competition_squat,competition_lift,squat_pattern,squat,,210.0,kg,210.0,total_barbell,1,5,,,7.5,exact,none
+E_0082,S_14,M_0186,2026-10-26,1,2,Squat,0,competition_squat,competition_lift,squat_pattern,squat,beltless,170.0,kg,170.0,total_barbell,3,5,,,6.0,exact,none
+E_0083,S_14,M_0186,2026-10-26,2,1,Comp Bench,0,competition_bench_press,competition_lift,horizontal_press,bench,,140.0,kg,140.0,total_barbell,1,5,,,7.0,exact,none
+E_0084,S_14,M_0186,2026-10-26,2,2,Comp Bench,0,competition_bench_press,competition_lift,horizontal_press,bench,,120.0,kg,120.0,total_barbell,5,5,,,6.5,greater_than,none
+E_0085,S_15,M_0187,2026-10-27,1,1,Agarre medio,0,medium_grip_bench_press,close_variation,horizontal_press,bench,,130.0,kg,130.0,total_barbell,1,5,,,7.5,exact,none
+E_0086,S_15,M_0187,2026-10-27,1,2,Agarre medio,0,medium_grip_bench_press,close_variation,horizontal_press,bench,,120.0,kg,120.0,total_barbell,2,5,,,6.0,exact,none
+E_0087,S_15,M_0187,2026-10-27,2,1,Close grip larsen,0,close_grip_larsen_bench_press,close_variation,horizontal_press,bench,larsen,105.0,kg,105.0,total_barbell,3,8,,,,,none
+E_0088,S_15,M_0187,2026-10-27,3,1,Jalon al pecho,0,lat_pulldown_unspecified,accessory,vertical_pull,bench,,90.0,kg,90.0,total_barbell,3,10,,,9.0,exact,none
+E_0089,S_15,M_0187,2026-10-27,4,1,Remo con barra,0,barbell_row,accessory,horizontal_pull,bench,,90.0,kg,90.0,total_barbell,3,10,,,9.0,exact,none
+E_0090,S_16,M_0188,2026-10-28,1,1,Sumo beltless,0,sumo_deadlift,close_variation,hinge_pattern,deadlift,beltless,220.0,kg,220.0,total_barbell,3,5,,,6.0,exact,none
+E_0091,S_16,M_0188,2026-10-28,1,2,Sumo beltless,0,sumo_deadlift,close_variation,hinge_pattern,deadlift,beltless,250.0,kg,250.0,total_barbell,1,1,,,7.0,exact,none
+E_0092,S_16,M_0188,2026-10-28,2,1,Hack squat,0,hack_squat,accessory,squat_pattern,squat,,120.0,kg,120.0,total_barbell,3,10,,,7.5,range,rpe_range_midpoint
+E_0093,S_16,M_0188,2026-10-28,3,1,Ext de rodilla unilateral,0,leg_extension_unilateral,isolation,quad_isolation,squat,,30.0,kg,30.0,per_leg,3,10,,,8.0,exact,none
+E_0094,S_16,M_0188,2026-10-28,4,1,Ext de rodilla,0,leg_extension_bilateral,isolation,quad_isolation,squat,,100.0,kg,100.0,total_barbell,3,10,,,10.0,exact,none
+E_0095,S_17,M_0189,2026-10-29,1,1,Banca 2ct,0,two_count_pause_bench_press,close_variation,horizontal_press,bench,2ct,132.5,kg,132.5,total_barbell,1,4,,,7.0,exact,none
+E_0096,S_17,M_0189,2026-10-29,2,1,Inclinado con mancuernas,0,incline_dumbbell_press,accessory,horizontal_press,bench,,35.0,kg,35.0,per_hand,3,,"[12,11,12]",,8.0,exact,none
+E_0097,S_17,M_0189,2026-10-29,3,1,Pull up,0,pull_up,accessory,vertical_pull,bench,,96.0,bw,96.0,bodyweight,3,10,,,8.0,exact,none
+E_0098,S_18,M_0191,2026-10-30,1,1,Conve,0,competition_deadlift,competition_lift,hinge_pattern,deadlift,,255.0,kg,255.0,total_barbell,1,5,,,7.0,exact,none
+E_0099,S_18,M_0191,2026-10-30,1,2,Conve,0,competition_deadlift,competition_lift,hinge_pattern,deadlift,,225.0,kg,225.0,total_barbell,3,5,,,6.0,exact,none
+E_0100,S_18,M_0191,2026-10-30,2,1,Bulgaras,0,bulgarian_split_squat,accessory,squat_pattern,squat,,70.0,kg,70.0,per_leg,1,10,,,,,none
+E_0101,S_18,M_0191,2026-10-30,2,2,Bulgaras,0,bulgarian_split_squat,accessory,squat_pattern,squat,,70.0,kg,70.0,per_leg,1,10,,,,,none
+E_0102,S_18,M_0191,2026-10-30,2,3,Bulgaras,0,bulgarian_split_squat,accessory,squat_pattern,squat,,100.0,kg,100.0,per_leg,1,8,,,,,none
+E_0103,S_18,M_0191,2026-10-30,3,1,Esquio de pie,0,standing_leg_curl,isolation,hamstring_isolation,deadlift,,30.0,kg,30.0,per_leg,3,12,,,9.0,exact,none
+E_0104,S_18,M_0191,2026-10-30,4,1,Extension de rodilla,0,leg_extension_bilateral,isolation,quad_isolation,squat,,100.0,kg,100.0,total_barbell,3,,"[12,12,10]",,9.0,exact,none
+E_0105,S_19,M_0192,2026-11-02,1,1,Squat:,0,competition_squat,competition_lift,squat_pattern,squat,,170.0,kg,170.0,total_barbell,1,5,,,,,none
+E_0106,S_19,M_0192,2026-11-02,1,2,Squat:,0,competition_squat,competition_lift,squat_pattern,squat,beltless,120.0,kg,120.0,total_barbell,3,5,,,,,none
+E_0107,S_19,M_0192,2026-11-02,2,1,Banca feet up,0,feet_up_bench_press,close_variation,horizontal_press,bench,feet_up,120.0,kg,120.0,total_barbell,1,5,,,,,none
+E_0108,S_19,M_0192,2026-11-02,2,2,Banca feet up,0,feet_up_bench_press,close_variation,horizontal_press,bench,feet_up,100.0,kg,100.0,total_barbell,4,5,,,,,none
+E_0109,S_20,M_0193,2026-11-03,1,1,Banca agarre medio,0,medium_grip_bench_press,close_variation,horizontal_press,bench,,120.0,kg,120.0,total_barbell,3,5,,,6.0,exact,none
+E_0110,S_20,M_0193,2026-11-03,2,1,Close grip larsen,0,close_grip_larsen_bench_press,close_variation,horizontal_press,bench,larsen,100.0,kg,100.0,total_barbell,3,,,8-10,7.0,exact,none
+E_0111,S_20,M_0193,2026-11-03,3,1,Dominadas,0,pull_up,accessory,vertical_pull,bench,,96.0,bw,96.0,bodyweight,3,,"[12,10,10]",,9.0,exact,none
+E_0112,S_20,M_0193,2026-11-03,4,1,Remo en polea,0,cable_row,accessory,horizontal_pull,bench,,70.0,kg,70.0,total_barbell,3,10,,,,,none
+E_0113,S_20,M_0193,2026-11-03,5,1,Biceps,0,biceps_curl,isolation,elbow_flexion,bench,,,,,unspecified,3,15,,,,,unspecified_load
+E_0114,S_21,M_0195,2026-11-04,1,1,Hack squat,0,hack_squat,accessory,squat_pattern,squat,,130.0,kg,130.0,total_barbell,3,,"[10,10,8]",,,,none
+E_0115,S_21,M_0195,2026-11-04,2,1,Hiper extension unilateral bw,0,unilateral_back_extension,accessory,posterior_chain_accessory,deadlift,,96.0,bw,96.0,bodyweight,3,12,,,8.5,range,rpe_range_midpoint
+E_0116,S_21,M_0195,2026-11-04,3,1,Extension de rodilla unilateral,0,leg_extension_unilateral,isolation,quad_isolation,squat,,35.0,kg,35.0,per_leg,2,12,,,8.5,per_set_list,rpe_per_set_mean
+E_0117,S_21,M_0195,2026-11-04,4,1,Extension de rodilla,0,leg_extension_bilateral,isolation,quad_isolation,squat,,100.0,kg,100.0,total_barbell,3,,"[11,13,12]",,10.0,exact,none

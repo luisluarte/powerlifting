@@ -1,0 +1,34 @@
+# Isolated participant PII mapping (keep local only; see participant_pii_map.example.json)
+data/lexicon/participant_pii_map.json
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# R & Rcpp / C++ compilation temporaries
+*.o
+*.so
+*.dll
+*.dylib
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+Rplots.pdf
+
+# LaTeX build intermediates (keep main.tex, arxiv.sty, references.bib, main.bbl, main.pdf)
+paper/*.aux
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# OS & editor scratch files
+.DS_Store
+*~
+*.swp
